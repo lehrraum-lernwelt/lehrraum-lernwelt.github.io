@@ -6,5 +6,6 @@ Diese Seiten können Anmeldung, Klassen und Notenbuch der Startseite nicht lesen
 - Übersicht der Angebote: <https://kt-gymbruvi.github.io/lernen/>
 - Prüfung der Trennung: `/trennung.html`
 - Angebote übernehmen: `node werkzeug/uebernehmen.mjs <ordner> …` (kopiert aus dem Startseiten-Repo, Zweig `main`)
+- Übernommene Angebote werden ab dann nur noch hier geändert; auf der Startseite bleibt eine Weiterleitung.
 
 Keine Schülerdaten, keine Lösungen von Prüfungen, nichts von fremden Servern laden.

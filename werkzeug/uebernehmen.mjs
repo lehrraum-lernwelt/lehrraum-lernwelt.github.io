@@ -22,7 +22,11 @@ const git = (...a) => execFileSync('git', ['-C', QUELLE, ...a], { maxBuffer: 1e9
 // Bilder, die symbole.js nachlädt (gemeinsam/<name>-logo.svg)
 const LOGOS = git('ls-tree', '--name-only', 'main', 'gemeinsam/').toString().split('\n').filter((d) => d.endsWith('-logo.svg'))
 const dateien = git('ls-tree', '-r', '-z', '--name-only', 'main', '--', ...GEMEINSAM, ...LOGOS, ...ordner.map((o) => 'lernen/' + o)).toString().split('\0').filter(Boolean)
-for (const o of ordner) if (!dateien.includes(`lernen/${o}/index.html`)) throw new Error(`lernen/${o}/index.html fehlt auf main`)
+for (const o of ordner) {
+  if (!dateien.includes(`lernen/${o}/index.html`)) throw new Error(`lernen/${o}/index.html fehlt auf main`)
+  // schon umgezogen: auf main liegt nur noch die Weiterleitung, sie würde das Angebot hier überschreiben
+  if (git('show', `main:lernen/${o}/index.html`).includes('../weiterleitung.js')) throw new Error(`${o} ist schon umgezogen, bitte hier ändern`)
+}
 
 const ALT = "var z='/Lehrraum/#/tafel'"
 const NEU = "var z=(window.LEHRRAUM_START||'')+'/Lehrraum/#/tafel'"
