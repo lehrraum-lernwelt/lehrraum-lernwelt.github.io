@@ -11,7 +11,7 @@ const HIER = join(dirname(fileURLToPath(import.meta.url)), '..')
 const QUELLE = join(HIER, '..', '..', 'Kt-gymbruvi.github.io')
 const GEMEINSAM = [
   'favicon.svg', '.nojekyll', 'gemeinsam/tokens.css', 'gemeinsam/grundlage.css', 'gemeinsam/design.js', 'gemeinsam/symbole.js',
-  'werkzeuge/werkzeug.css', 'werkzeuge/werkzeug.js', 'lernen/lernstil.css', 'lernen/schriften', 'lernen/welt/spieler.js', 'lernen/welt/welt.css',
+  'werkzeuge/werkzeug.css', 'werkzeuge/werkzeug.js', 'lernen/lernstil.css', 'lernen/lernen.css', 'lernen/schriften', 'lernen/welt/spieler.js', 'lernen/welt/welt.css',
 ]
 const ordner = process.argv.slice(2)
 if (!ordner.length || ordner.some((o) => !/^[a-z0-9-]{1,60}$/.test(o))) {
@@ -35,8 +35,11 @@ for (const d of dateien) {
   if (/^lernen\/[^/]+\/index\.html$/.test(d)) {
     const html = inhalt.toString('utf8')
     if (!html.includes(ALT)) console.warn(`Achtung: ${d} hat keinen Rückweg zur Tafel`)
-    if (!html.includes('../lehrkraft.js')) console.warn(`Achtung: ${d} lädt lehrkraft.js nicht`)
     inhalt = html.replaceAll(ALT, () => NEU)
+    // lehrkraft.js wird hier immer gebraucht: kennt die Adresse der Startseite und räumt die Zusätze aus der Adresse.
+    // Direkt nach dem Titel, damit die Wahl hell/dunkel vor gemeinsam/design.js da ist.
+    if (!html.includes('../lehrkraft.js')) inhalt = inhalt.replace(/<\/title>/i, (m) => m + '\n<script src="../lehrkraft.js"></script>')
+    if (!inhalt.includes('../lehrkraft.js')) throw new Error(`${d}: lehrkraft.js ließ sich nicht einsetzen`)
   }
   const ziel = join(HIER, d)
   mkdirSync(dirname(ziel), { recursive: true })
