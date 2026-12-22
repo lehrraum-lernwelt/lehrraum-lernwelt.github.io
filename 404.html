@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Seite nicht gefunden</title>
+    <script src="/lernen/lehrkraft.js"></script>
+    <!-- Angebote, die noch nicht umgezogen sind (z. B. Verweise aus einer Lernwelt), liegen auf der Startseite.
+         Höchstens ein Versuch in 10 Sekunden je Adresse, damit sich beide Seiten nicht im Kreis verweisen. -->
+    <script>
+      ;(function () {
+        if (!/^\/lernen\/[a-z0-9-]{1,60}\/$/.test(location.pathname)) return
+        const merk = 'umweg:' + location.pathname
+        try {
+          if (Date.now() - Number(sessionStorage.getItem(merk) || 0) < 10000) return
+          sessionStorage.setItem(merk, String(Date.now()))
+        } catch {
+          return
+        }
+        location.replace(window.LEHRRAUM_START + location.pathname + location.search + location.hash)
+      })()
+    </script>
+  </head>
+  <body><h1>Seite nicht gefunden</h1><p><a href="https://kt-gymbruvi.github.io/lernen/">Zu den Lernangeboten</a></p></body>
+</html>

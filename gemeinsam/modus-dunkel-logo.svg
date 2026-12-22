@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dunkler Modus">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="#ffffff" stroke="#d9e2ec" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <path d="M316 82A178 178 0 1 0 430 332A140 140 0 0 1 316 82Z" fill="#ff8a14" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M396 92L406.08 117.92L432 128L406.08 138.08L396 164L385.92 138.08L360 128L385.92 117.92Z" fill="#0f5c47" stroke-linejoin="round"/>
+    <path d="M446 222L451.04 234.96L464 240L451.04 245.04L446 258L440.96 245.04L428 240L440.96 234.96Z" fill="#0f5c47" stroke-linejoin="round"/>
+    <path d="M120 98L125.6 112.4L140 118L125.6 123.6L120 138L114.4 123.6L100 118L114.4 112.4Z" fill="#0f5c47" stroke-linejoin="round"/>
+  </g>
+  
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Timer">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="#ffffff" stroke="#d9e2ec" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <path d="M392 136L420 108" fill="none" stroke="#0f5c47" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="218" y="62" width="76" height="42" rx="12" fill="#ff8a14" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="242" y="100" width="28" height="44" fill="#0f5c47" stroke-linejoin="round"/>
+    <circle cx="256" cy="296" r="152" fill="#0f5c47" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="256" cy="296" r="118" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M256 296V192A104 104 0 0 1 346 244Z" fill="#ff8a14" stroke-linejoin="round"/>
+    <path d="M256 296V212M256 296L314 330" fill="none" stroke="#0f5c47" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="296" r="14" fill="#0f5c47" stroke-linejoin="round"/>
+  </g>
+  
+</svg>

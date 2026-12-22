@@ -1,0 +1,254 @@
+/*
+ * Lehrraum – gemeinsame Gestaltungswerte (Farben, Abstände, Schrift) für alle Seiten ohne Build-Schritt.
+ * Farben aus dem Logo: Dunkelgrün (#0f5c47) und Orange (#ff8a14), seit 20.11.2026.
+ * Achtung: Die Namen --navy und --tuerkis stammen aus der früheren Fassung (Dunkelblau/Türkis);
+ * --navy ist heute Dunkelgrün, --tuerkis Orange. Umbenennen erst, wenn Tafel und Notenbuch mitziehen.
+ * Heller Modus ist die Grundlage; der dunkle Modus gilt, wenn das Gerät ihn verlangt oder wenn
+ * <html data-design="dunkel"> gesetzt ist (Umschalter: gemeinsam/design.js).
+ * Wer hier eine Farbe ändert, muss sie im dunklen Block zweimal ändern (Gerät und Umschalter).
+ *
+ * Diese Datei ist die Quelle für das Aussehen der ganzen Plattform. Tafel (Repo Lehrraum, src/index.css) und
+ * Notenbuch (Repo Notenbuch, index.html) haben eine Kopie derselben Werte, weil sie eigene Repos sind.
+ * Wer hier etwas ändert, gleicht es dort an (Liste der Entsprechungen: docs/DECISIONS.md, 2026-11-18).
+ *
+ * Stil: ruhig und hell wie ein Werkzeug von Apple – Systemschrift, weiße Flächen mit Haarlinie und weichem
+ * Schatten, schwebende Leisten aus „Glas“, Pillenknöpfe. Dunkelgrün zeigt das Gewählte, Orange den Fokus.
+ */
+:root {
+  color-scheme: light;
+
+  /* Marke (in beiden Modi gleich) */
+  --navy: #0f5c47;
+  --navy-hell: #16745a;
+  --navy-dunkel: #0a3d30;
+  --tuerkis: #ff8a14; /* Logo, Flächen, Schmuck */
+  --tuerkis-hell: #ffb067;
+  --tuerkis-kraeftig: #0f5c47; /* Knöpfe mit weißer Schrift, Text auf Hell */
+
+  /* Flächen und Text (wie Tafel und Notenbuch) */
+  --seite: #f3f6f2; /* Hintergrund der Seite */
+  --flaeche: #ffffff; /* Karten, Fenster, Aufklappfelder */
+  --flaeche-2: #e8efeb; /* Eingabefelder, ruhige Knöpfe */
+  --flaeche-hoch: #ffffff; /* gewähltes Segment, über --flaeche-2 */
+  --glas: rgb(255 255 255 / 0.78); /* schwebende Leisten, mit Unschärfe dahinter */
+  --glas-filter: blur(24px) saturate(180%); /* Unschärfe hinter Glas (aus bei „Transparenz reduzieren“) */
+  --schwebe: rgb(15 92 71 / 0.07); /* Fläche unter der Maus */
+  --druecken: rgb(15 92 71 / 0.12); /* Fläche beim Drücken */
+  --text: #0c3d31;
+  --text-2: #5b6f68;
+  --haarlinie: rgb(15 92 71 / 0.1); /* feine Ränder um Karten und Leisten, Trenner in Listen */
+  --linie: #d9e4de; /* feste Linie, z. B. Fuß */
+  --linie-stark: #a3b8ae;
+  --verweis: #0f5c47;
+  --akzent: #0f5c47; /* Hauptknopf */
+  --akzent-schwebe: #0a4636;
+  --akzent-text: #ffffff;
+  --akzent-hell: #fff1e0;
+  --gewaehlt: #0f5c47; /* gewählter Punkt in Leisten und Segmenten */
+  --gewaehlt-text: #ffffff;
+  --fokus: #d96d00;
+  --fehler: #c4291f;
+  --fehler-hell: #fde8e6; /* Fläche zu Fehler (z. B. Stufe F in der Berufe-Tier-List) */
+  --schatten: 0 1px 2px rgb(15 92 71 / 0.06), 0 8px 28px rgb(15 92 71 / 0.1);
+  --schatten-hoch: 0 2px 6px rgb(15 92 71 / 0.08), 0 18px 48px rgb(15 92 71 / 0.18);
+  --schatten-klein: 0 1px 2px rgb(15 92 71 / 0.06), 0 2px 8px rgb(15 92 71 / 0.05);
+  --abdunkeln: rgb(5 30 24 / 0.45); /* hinter Fenstern */
+
+  /* Seitenleiste und einfache Kopfleiste (in beiden Modi dunkelgrün) */
+  --kopf: #0f5c47;
+  --kopf-text: #ffffff;
+  --kopf-text-2: #b6d3c7;
+
+  /* Akzentfarben der Bereiche: kräftig (Text, Symbol) und hell (Fläche) */
+  --tafel: #0f5c47;
+  --tafel-hell: #e3f1ec;
+  --unterrichten: #1d4fc4;
+  --unterrichten-hell: #e6eefc;
+  --interaktion: #6a3fb8;
+  --interaktion-hell: #efe9fb;
+  --lernen: #b25a00;
+  --lernen-hell: #fff0dc;
+  --bibliothek: #2d6a2f;
+  --bibliothek-hell: #e6f4e3;
+
+  /* Eigene Farben der Anwendungen (bleiben in beiden Modi gleich) */
+  --quizzo: #0f5c47;
+  --quizzo-text: #ff8a14;
+  --klassenfunk: #0f5c47;
+  --klassenfunk-text: #ff8a14;
+
+  /* Signalfarben (Ampel, Warnungen) – in beiden Modi gleich, wie die Systemfarben von Apple */
+  --signal-rot: #ff3b30;
+  --signal-gelb: #ffcc00;
+  --signal-gruen: #34c759;
+
+  /* Schrift: die des Geräts (SF Pro auf iPad/Mac, Segoe UI Variable unter Windows) */
+  --schrift: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI Variable Text', 'Segoe UI', Roboto, Arial, sans-serif;
+  --gewicht-titel: 700; /* Überschriften */
+  --gewicht-betont: 600; /* Knöpfe, Namen, Gewähltes */
+  --abstand-titel: -0.02em; /* große Schrift etwas enger, wie bei Apple */
+
+  /* Maße */
+  --radius: 0.75rem; /* kleine Flächen: Listenpunkte, Felder */
+  --radius-gross: 1.25rem; /* Karten */
+  --rund: 1.375rem; /* schwebende Leisten, Fenster (wie die Tafel) */
+  --tippflaeche: 3rem;
+  --breite: 76rem;
+  --leiste: 14.5rem;
+  --rand: 0.5rem; /* Abstand schwebender Leisten zum Rand */
+
+  /* Bewegung */
+  --schnell: 160ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --sanft: 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-design='hell']) {
+    color-scheme: dark;
+    --seite: #07241c;
+    --flaeche: #0d3329;
+    --flaeche-2: #144536;
+    --flaeche-hoch: #1d5a47;
+    --glas: rgb(13 51 41 / 0.92);
+    --schwebe: rgb(255 255 255 / 0.08);
+    --druecken: rgb(255 255 255 / 0.14);
+    --text: #ffffff;
+    --text-2: #b6d3c7;
+    --haarlinie: rgb(255 255 255 / 0.1);
+    --linie: #215545;
+    --linie-stark: #3f7d68;
+    --verweis: #ffb067;
+    --akzent: #ff8a14;
+    --akzent-schwebe: #ffb067;
+    --akzent-text: #2b1500;
+    --akzent-hell: #3a2410;
+    --gewaehlt: #ff8a14;
+    --gewaehlt-text: #2b1500;
+    --fokus: #ffb067;
+    --fehler: #ffb4ab;
+    --fehler-hell: #4a1714;
+    --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.35);
+    --schatten-hoch: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 48px rgb(0 0 0 / 0.5);
+    --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.2);
+    --abdunkeln: rgb(0 0 0 / 0.6);
+    --kopf: #05281f;
+    --tafel: #ffb067;
+    --tafel-hell: #3a2410;
+    --unterrichten: #a9c5ff;
+    --unterrichten-hell: #17357a;
+    --interaktion: #cdbbff;
+    --interaktion-hell: #36257a;
+    --lernen: #ffc980;
+    --lernen-hell: #4d3105;
+    --bibliothek: #a6dba2;
+    --bibliothek-hell: #1c4320;
+  }
+}
+
+:root[data-design='dunkel'] {
+  color-scheme: dark;
+  --seite: #07241c;
+  --flaeche: #0d3329;
+  --flaeche-2: #144536;
+  --flaeche-hoch: #1d5a47;
+  --glas: rgb(13 51 41 / 0.92);
+  --schwebe: rgb(255 255 255 / 0.08);
+  --druecken: rgb(255 255 255 / 0.14);
+  --text: #ffffff;
+  --text-2: #b6d3c7;
+  --haarlinie: rgb(255 255 255 / 0.1);
+  --linie: #215545;
+  --linie-stark: #3f7d68;
+  --verweis: #ffb067;
+  --akzent: #ff8a14;
+  --akzent-schwebe: #ffb067;
+  --akzent-text: #2b1500;
+  --akzent-hell: #3a2410;
+  --gewaehlt: #ff8a14;
+  --gewaehlt-text: #2b1500;
+  --fokus: #ffb067;
+  --fehler: #ffb4ab;
+  --fehler-hell: #4a1714;
+  --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.35);
+  --schatten-hoch: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 48px rgb(0 0 0 / 0.5);
+  --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.2);
+  --abdunkeln: rgb(0 0 0 / 0.6);
+  --kopf: #05281f;
+  --tafel: #ffb067;
+  --tafel-hell: #3a2410;
+  --unterrichten: #a9c5ff;
+  --unterrichten-hell: #17357a;
+  --interaktion: #cdbbff;
+  --interaktion-hell: #36257a;
+  --lernen: #ffc980;
+  --lernen-hell: #4d3105;
+  --bibliothek: #a6dba2;
+  --bibliothek-hell: #1c4320;
+}
+
+/* Einstellungen des Geräts für Barrierefreiheit (Apple: „Transparenz reduzieren“, „Kontrast erhöhen“).
+   !important, weil sie in hell und dunkel gelten und die Modus-Blöcke oben übertreffen müssen. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glas: var(--flaeche) !important; /* Glas wird zur festen Fläche */
+    --glas-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --glas: var(--flaeche) !important;
+    --glas-filter: none !important;
+    --haarlinie: var(--linie-stark) !important; /* deutliche Ränder um Karten und Leisten */
+    --text-2: var(--text) !important; /* kein blasser Nebentext */
+  }
+}
+
+/* Farben der Gruppenspiele (spielen/gruppe.js und die Spiele dort) – in beiden Modi gleich, wie die Signalfarben.
+   Spielerfarben: Figuren, Steine, Kartenfarben. Felder: Landschaften und Plättchen. */
+:root {
+  --spieler-1: #e0352b; /* Rot */
+  --spieler-2: #1f62d6; /* Blau */
+  --spieler-3: #f2b705; /* Gelb */
+  --spieler-4: #2a9a48; /* Grün */
+  --spieler-5: #8a45c8; /* Lila */
+  --spieler-6: #ee7a10; /* Orange */
+  --spieler-rand: rgb(0 0 0 / 0.45); /* Umriss um Figuren */
+  --spieler-hell: #ffffff; /* Schrift auf Spielerfarben */
+  --spieler-dunkel: #1b1b1b; /* Schrift auf Gelb */
+  --karte-grau: #8d969e; /* graue Strecke, Karten ohne Farbe */
+  --karte-joker: #2f3438; /* Joker-/Wechselkarten */
+
+  --feld-wald: #2f7d3a;
+  --feld-lehm: #c0623a;
+  --feld-weide: #9fd067;
+  --feld-korn: #ecc94b;
+  --feld-erz: #8b95a1;
+  --feld-wueste: #e6d3a3;
+  --feld-meer: #3d86c6;
+  --feld-zahl: #fbf6e9; /* Zahlenchips */
+  --feld-text: #1b1b1b;
+  /* Inselhandel: dunklere Töne für Bildchen auf den Feldern, Strand, tiefes Meer, Waren und Zünfte */
+  --feld-wald-dunkel: #1d5426;
+  --feld-lehm-dunkel: #8e4024;
+  --feld-weide-dunkel: #6c9e3c;
+  --feld-korn-dunkel: #b8901c;
+  --feld-erz-dunkel: #5a636e;
+  --feld-wueste-dunkel: #c9ad6d;
+  --feld-sand: #f1dfae;
+  --feld-meer-tief: #1f5f99;
+  --feld-schaum: #e8f4fb;
+  --ware-papier: #e9e2cf;
+  --ware-tuch: #c2577e;
+  --ware-muenze: #d9a62b;
+  --zunft-handel: #e0a81a;
+  --zunft-politik: #2f63c4;
+  --zunft-wissen: #2f8f4e;
+  --pirat: #3b2a1e;
+  --pirat-segel: #f4efe3;
+
+  --kachel-wiese: #8cbf63;
+  --kachel-weg: #f5efdf;
+  --kachel-stadt: #c98b4c;
+  --kachel-kapelle: #b34a3c;
+  --kachel-linie: #45643a;
+}

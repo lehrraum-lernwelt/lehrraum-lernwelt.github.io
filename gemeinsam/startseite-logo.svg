@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Startseite">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="#ffffff" stroke="#d9e2ec" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <rect x="124" y="236" width="264" height="190" rx="22" fill="#0f5c47" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M66 254L256 84L446 254Z" fill="#ff8a14" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="218" y="320" width="76" height="106" rx="14" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="150" y="270" width="46" height="46" rx="10" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="316" y="270" width="46" height="46" rx="10" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  
+</svg>

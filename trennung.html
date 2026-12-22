@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Prüfung der Trennung</title>
+    <link rel="stylesheet" href="gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="gemeinsam/grundlage.css" />
+    <style>main{max-width:640px;margin:24px auto;padding:0 16px}li{margin:10px 0}</style>
+  </head>
+  <body>
+    <main>
+      <h1>Prüfung der Trennung</h1>
+      <p>Sucht auf dieser Adresse nach Anmeldung, Klassen, Schlüssel und Notenbuch. Es werden keine Inhalte gelesen oder gesendet.</p>
+      <ul id="liste"></ul>
+      <p id="fazit" role="status"><b>Wird geprüft …</b></p>
+    </main>
+    <script>
+      ;(async function () {
+        const namen = Object.keys(localStorage)
+        const dbs = indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : null
+        const punkte = [
+          ['Anmeldung der Lehrkraft', namen.some((n) => /^sb-.*-auth-token$/.test(n))],
+          ['Notenbuch im Browserspeicher', namen.includes('nb_vault_v1')],
+          ['Klassen und Tafeln', dbs && dbs.includes('lehrraum')],
+          ['Schlüsselbund', dbs && dbs.includes('lehrraum-schluessel')],
+        ]
+        for (const [was, da] of punkte) {
+          const li = document.createElement('li')
+          li.textContent = was + ': ' + (da === null ? 'in diesem Browser nicht prüfbar' : da ? 'GEFUNDEN' : 'nicht vorhanden')
+          document.getElementById('liste').append(li)
+        }
+        const schlecht = punkte.some((p) => p[1]), offen = punkte.some((p) => p[1] === null)
+        document.getElementById('fazit').textContent = schlecht ? 'Nicht getrennt.' : offen ? 'Nur teilweise prüfbar.' : 'Getrennt: Von hier ist nichts davon erreichbar.'
+      })()
+    </script>
+  </body>
+</html>

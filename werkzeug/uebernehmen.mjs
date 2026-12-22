@@ -1,0 +1,41 @@
+// Übernimmt Lernangebote aus dem Startseiten-Repo (Zweig main) auf die getrennte Lernseite.
+//   node werkzeug/uebernehmen.mjs enzymaktivitaet spur-des-kohlenstoffs
+// Kopiert die Ordner und die gemeinsamen Dateien unverändert; nur der Rückweg zur Tafel bekommt die Adresse der
+// Startseite davor. lernen/lehrkraft.js, lernen/index.html und 404.html gehören der Lernseite und werden nicht überschrieben.
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HIER = join(dirname(fileURLToPath(import.meta.url)), '..')
+const QUELLE = join(HIER, '..', '..', 'Kt-gymbruvi.github.io')
+const GEMEINSAM = [
+  'favicon.svg', '.nojekyll', 'gemeinsam/tokens.css', 'gemeinsam/grundlage.css', 'gemeinsam/design.js', 'gemeinsam/symbole.js',
+  'werkzeuge/werkzeug.css', 'werkzeuge/werkzeug.js', 'lernen/lernstil.css', 'lernen/schriften', 'lernen/welt/spieler.js', 'lernen/welt/welt.css',
+]
+const ordner = process.argv.slice(2)
+if (!ordner.length || ordner.some((o) => !/^[a-z0-9-]{1,60}$/.test(o))) {
+  console.error('Aufruf: node werkzeug/uebernehmen.mjs <ordner> …')
+  process.exit(1)
+}
+const git = (...a) => execFileSync('git', ['-C', QUELLE, ...a], { maxBuffer: 1e9 })
+// Bilder, die symbole.js nachlädt (gemeinsam/<name>-logo.svg)
+const LOGOS = git('ls-tree', '--name-only', 'main', 'gemeinsam/').toString().split('\n').filter((d) => d.endsWith('-logo.svg'))
+const dateien = git('ls-tree', '-r', '-z', '--name-only', 'main', '--', ...GEMEINSAM, ...LOGOS, ...ordner.map((o) => 'lernen/' + o)).toString().split('\0').filter(Boolean)
+for (const o of ordner) if (!dateien.includes(`lernen/${o}/index.html`)) throw new Error(`lernen/${o}/index.html fehlt auf main`)
+
+const ALT = "var z='/Lehrraum/#/tafel'"
+const NEU = "var z=(window.LEHRRAUM_START||'')+'/Lehrraum/#/tafel'"
+for (const d of dateien) {
+  let inhalt = git('show', 'main:' + d)
+  if (/^lernen\/[^/]+\/index\.html$/.test(d)) {
+    const html = inhalt.toString('utf8')
+    if (!html.includes(ALT)) console.warn(`Achtung: ${d} hat keinen Rückweg zur Tafel`)
+    if (!html.includes('../lehrkraft.js')) console.warn(`Achtung: ${d} lädt lehrkraft.js nicht`)
+    inhalt = html.replaceAll(ALT, () => NEU)
+  }
+  const ziel = join(HIER, d)
+  mkdirSync(dirname(ziel), { recursive: true })
+  writeFileSync(ziel, inhalt)
+}
+console.log(`${ordner.length} Lernangebote, ${dateien.length} Dateien übernommen.`)

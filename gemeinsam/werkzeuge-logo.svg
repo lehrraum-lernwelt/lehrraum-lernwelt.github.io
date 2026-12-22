@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Werkzeuge">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="#ffffff" stroke="#d9e2ec" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <g transform="rotate(-45 256 256)"><rect x="234" y="150" width="44" height="300" rx="18" fill="#ff8a14" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/><rect x="146" y="86" width="220" height="88" rx="26" fill="#0f5c47" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/></g>
+    <g transform="rotate(45 256 256)"><rect x="236" y="290" width="40" height="164" rx="20" fill="#0f5c47" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/><rect x="246" y="70" width="20" height="232" rx="8" fill="#ff8a14" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/></g>
+  </g>
+  
+</svg>
