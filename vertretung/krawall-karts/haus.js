@@ -780,5 +780,6 @@ const HAUS = (() => {
     const [x, z] = umweg(k, T.px[j], T.pz[j])
     return Math.atan2(x - k.x, z - k.z)
   }
-  return { abstand, umweg, ausweg, strecke, grundriss, fahrbahn, einrichten, grund, fahren, trifft: (p) => trifft(p) || fest(p), kamera, karte, spur }
+  const bau = { at, tube, ball, box, rund, ding, tex, matt, boden, koernung } // auch für fiete.js
+  return { bau, abstand, umweg, ausweg, strecke, grundriss, fahrbahn, einrichten, grund, fahren, trifft: (p) => trifft(p) || fest(p), kamera, karte, spur }
 })()
