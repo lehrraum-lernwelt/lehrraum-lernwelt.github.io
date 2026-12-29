@@ -7,7 +7,7 @@
 <meta name="description" content="Chemische Synapse (motorische Endplatte): Ablauf Schritt für Schritt, Synapsengifte, Gegengifte mit Bewertung und Frequenzdiagramm der postsynaptischen Aktionspotenziale.">
 <style>
 :root{
-  --bg:#EDF1F6; --panel:#FFFFFF; --panel-2:#F3F6FA; --ink:#17202E; --ink-soft:#4B586C; --line:#CBD4E1; --nav:#1B2A4A; --nav-ink:#FFFFFF;
+  --bg:#EDF1F6; --panel:#FFFFFF; --panel-2:#F3F6FA; --ink:#17202E; --ink-soft:#4B586C; --line:#CBD4E1; --nav:#0f5c47; --nav-ink:#FFFFFF;
   --focus:#0B57D0;
   --sc-bg1:#FFF4BE; --sc-bg2:#D4ECE6; --sc-pre1:#EAF7F8; --sc-pre2:#B7DCE5; --sc-post1:#C3D4EB; --sc-post2:#D4EBE6; --sc-cleft:#FFF3B8; --sc-mem:#2F6DB5; --sc-memL:#C9E6F8; --sc-ves1:#FFF5D2; --sc-ves2:#F0D69A; --sc-vesS:#CDAE5C; --sc-ach1:#FFD9EA; --sc-ach2:#E0488A; --sc-achS:#F59E3F; --sc-g1:#8ED08E; --sc-g2:#2E9B4F; --sc-gS:#1D6A33; --sc-y1:#E2EA79; --sc-y2:#A3B530; --sc-yS:#5E6C14; --sc-lum:#C2E6F7; --sc-ache:#3FAF5B; --sc-acheS:#1F7A3A; --sc-arr1:#FFFBD2; --sc-arr2:#F4D24E; --sc-arrS:#D9B93A; --sc-sq:#1D4E89; --sc-cur:#F2A900;
   --ach:#E4571B; --ca:#2260D6; --na:#8A3FB5; --ache:#C92A66; --cht:#2B8A3E; --rec:#7A4FB0; --ap:#E8A400;
@@ -18,14 +18,14 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0E1520; --panel:#162131; --panel-2:#1C2A3D; --ink:#E8EDF5; --ink-soft:#A5B2C6; --line:#2C3C54; --nav:#DCE6F7; --nav-ink:#0E1520; --focus:#8AB4FF;
+    --bg:#0E1520; --panel:#162131; --panel-2:#1C2A3D; --ink:#E8EDF5; --ink-soft:#A5B2C6; --line:#2C3C54; --nav:#0f5c47; --nav-ink:#FFFFFF; --focus:#8AB4FF;
     --sc-bg1:#1B2433; --sc-bg2:#0F2F35; --sc-pre1:#2E6272; --sc-pre2:#1F4655; --sc-post1:#34456C; --sc-post2:#244048; --sc-cleft:#4B4526; --sc-mem:#86B8F2; --sc-memL:#1B2B45; --sc-ves1:#7D6D40; --sc-ves2:#5E5230; --sc-vesS:#D6B968; --sc-ach1:#FFD0E4; --sc-ach2:#E0488A; --sc-achS:#FFB35C; --sc-g1:#6FCF86; --sc-g2:#2E9B4F; --sc-gS:#A8E8B6; --sc-y1:#D9E463; --sc-y2:#97AC2B; --sc-yS:#E4F08B; --sc-lum:#8EC5E6; --sc-ache:#4CC26C; --sc-acheS:#A8E8B6; --sc-arr1:#FFF3A6; --sc-arr2:#E8B92E; --sc-arrS:#FFE27A; --sc-sq:#DCE6F7; --sc-cur:#FFC53D;
     --ach:#FF8A4C; --ca:#6EA0FF; --na:#C58AE6; --ache:#FF7BA8; --cht:#5FD07A; --rec:#B58CF0; --ap:#FFC53D;
     --tox:#FF8F85; --tox-bg:#4A1E1C; --ant:#4FD1BF; --ant-bg:#10382F; --warn:#F2C25B; --warn-bg:#3A2F12; --info:#9DB7FF; --info-bg:#1E2C5C;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0E1520; --panel:#162131; --panel-2:#1C2A3D; --ink:#E8EDF5; --ink-soft:#A5B2C6; --line:#2C3C54; --nav:#DCE6F7; --nav-ink:#0E1520; --focus:#8AB4FF;
+  --bg:#0E1520; --panel:#162131; --panel-2:#1C2A3D; --ink:#E8EDF5; --ink-soft:#A5B2C6; --line:#2C3C54; --nav:#0f5c47; --nav-ink:#FFFFFF; --focus:#8AB4FF;
   --sc-bg1:#1B2433; --sc-bg2:#0F2F35; --sc-pre1:#2E6272; --sc-pre2:#1F4655; --sc-post1:#34456C; --sc-post2:#244048; --sc-cleft:#4B4526; --sc-mem:#86B8F2; --sc-memL:#1B2B45; --sc-ves1:#7D6D40; --sc-ves2:#5E5230; --sc-vesS:#D6B968; --sc-ach1:#FFD0E4; --sc-ach2:#E0488A; --sc-achS:#FFB35C; --sc-g1:#6FCF86; --sc-g2:#2E9B4F; --sc-gS:#A8E8B6; --sc-y1:#D9E463; --sc-y2:#97AC2B; --sc-yS:#E4F08B; --sc-lum:#8EC5E6; --sc-ache:#4CC26C; --sc-acheS:#A8E8B6; --sc-arr1:#FFF3A6; --sc-arr2:#E8B92E; --sc-arrS:#FFE27A; --sc-sq:#DCE6F7; --sc-cur:#FFC53D;
   --ach:#FF8A4C; --ca:#6EA0FF; --na:#C58AE6; --ache:#FF7BA8; --cht:#5FD07A; --rec:#B58CF0; --ap:#FFC53D;
   --tox:#FF8F85; --tox-bg:#4A1E1C; --ant:#4FD1BF; --ant-bg:#10382F; --warn:#F2C25B; --warn-bg:#3A2F12; --info:#9DB7FF; --info-bg:#1E2C5C;
@@ -44,23 +44,55 @@ button,input,select,textarea{ font-family:inherit; font-size:inherit; color:inhe
 .tab{ flex:none; border:2px solid var(--line); background:var(--panel); border-radius:12px; padding:.35em 1em; font-weight:700; font-size:.95rem; cursor:pointer; min-height:46px; color:var(--ink-soft); }
 .tab[aria-selected="true"]{ background:var(--nav); border-color:var(--nav); color:var(--nav-ink); }
 
-/* Schema-Betrachter (angeheftet) */
-.viewer{ position:sticky; top:0; z-index:20; max-width:1000px; margin:10px auto 0; padding:0 clamp(12px,3vw,24px); }
-.vbox{ background:var(--panel); border:2px solid var(--ink); border-radius:14px; overflow:hidden; box-shadow:0 6px 0 -2px color-mix(in srgb,var(--ink) 16%,transparent); }
-.vbar{ display:flex; gap:6px; padding:6px 8px; border-bottom:1px solid var(--line); align-items:center; background:var(--panel-2); }
-.vbar .btn{ min-height:40px; padding:.1em .7em; font-size:.9rem; min-width:40px; }
-.vbar .lbl{ flex:1; min-width:0; font-weight:700; font-size:.92rem; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.vbar .lbl small{ display:block; font-weight:400; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; }
-.vwrap{ display:flex; justify-content:center; background:var(--panel); }
-.viewer.collapsed .vwrap,.viewer.collapsed .vinfo{ display:none; }
-#schema{ display:block; width:100%; height:auto; max-height:min(60vh,620px); }
-@media (max-width:700px){ #schema{ max-height:38vh; } .vinfo{ font-size:.8rem; padding:4px 10px; min-height:28px; } .vbar .lbl{ font-size:.85rem; } }
-.vinfo{ padding:6px 12px; font-size:.88rem; min-height:32px; border-top:1px solid var(--line); background:var(--panel); color:var(--ink-soft); }
-.vinfo b{ color:var(--ink); }
-.vinfo .tg{ display:inline-block; border-radius:99px; padding:0 9px; font-weight:700; font-size:.78rem; margin-right:4px; }
+/* Bühne: 3D-Szene, Messgerät, Erklärtext, Steuerung */
+.top,.tabs{ max-width:1280px; }
+.rahmen{ max-width:1280px; margin:0 auto; }
+.viewer{ margin:10px auto 0; padding:0 clamp(12px,3vw,24px); scroll-margin-top:52px; min-width:0; }
+.vbox{ background:var(--panel); border:1px solid var(--ls-haarlinie,var(--line)); border-radius:20px; overflow:hidden; box-shadow:var(--ls-schatten,none); display:flex; flex-direction:column; }
+.vbar{ display:flex; gap:10px; padding:10px 14px 6px; align-items:center; }
+.vbar .lbl{ flex:1; min-width:0; font-weight:700; font-size:1.2rem; line-height:1.2; letter-spacing:-.01em; }
+.vbar .lbl small{ display:block; font-weight:400; font-size:.88rem; color:var(--ink-soft); letter-spacing:0; }
+.vwahl{ display:flex; gap:6px; align-items:center; flex:none; }
+.btn.ico{ width:44px; min-height:44px; padding:0; display:grid; place-items:center; } .btn.ico svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.segs{ display:flex; gap:4px; padding:4px 14px 10px; touch-action:pan-y; }
+.sg{ flex:1; min-width:0; min-height:44px; border:0; border-radius:10px; background:var(--panel-2); padding:4px 4px 8px; position:relative; overflow:hidden; cursor:pointer; color:var(--ink-soft); font-size:.78rem; line-height:1.15; }
+.sg b{ display:block; font-size:.95rem; } .sg i{ position:absolute; left:0; bottom:0; height:5px; width:0; background:var(--sc-cur); }
+.sg.cur{ background:var(--ls-gruen-hell,#e3f1ec); color:var(--ink); box-shadow:0 0 0 2px var(--nav) inset; }
+.sg.bad i{ background:var(--tox); } .sg.bad{ color:var(--tox); }
+.buehne{ position:relative; height:clamp(290px,calc(100vh - 372px),660px); background:linear-gradient(#f3f8f5,#d9e8e2); overflow:hidden; }
+#szene{ position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; } #szene:active{ cursor:grabbing; }
+.sz-texte{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.sz-label{ position:absolute; left:0; top:0; background:#fff; color:#0c3d31; border-radius:99px; padding:3px 12px; font-size:15px; font-weight:700; line-height:1.35; white-space:nowrap; box-shadow:0 1px 5px rgb(12 61 49 / .22); }
+.sz-label.an{ background:#0f5c47; color:#fff; } .sz-label.gift{ background:#b3201a; color:#fff; } .sz-label.gegen{ background:#0a6f5d; color:#fff; }
+.sz-linien{ position:absolute; inset:0; width:100%; height:100%; } .sz-linien line{ stroke:#0c3d31; stroke-width:1.6; } .sz-linien circle{ fill:#0c3d31; stroke:#fff; stroke-width:1.2; }
+.messgeraet{ position:absolute; right:10px; top:10px; width:clamp(126px,22%,230px); background:#fff; border-radius:14px; padding:7px 10px 6px; box-shadow:0 1px 6px rgb(12 61 49 / .18); pointer-events:none; }
+.mg-kopf{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:0 8px; font-size:.8rem; line-height:1.25; color:var(--ink-soft); } .mg-kopf b{ color:var(--ink); font-variant-numeric:tabular-nums; }
+#mgBild{ display:block; width:100%; height:clamp(48px,9vw,92px); margin-top:3px; }
+.zoomer{ position:absolute; left:10px; bottom:10px; display:flex; gap:6px; } .zoomer button{ min-width:40px; height:40px; border:0; border-radius:99px; background:rgb(255 255 255 / .92); color:var(--ink); font-weight:700; font-size:1.05rem; padding:0 12px; cursor:pointer; box-shadow:0 1px 5px rgb(12 61 49 / .2); } #ansichtZurueck{ font-size:.88rem; }
+.teilinfo{ position:absolute; left:10px; right:10px; bottom:58px; max-width:430px; background:#fff; border-radius:14px; padding:9px 14px; font-size:.95rem; line-height:1.35; box-shadow:0 2px 12px rgb(12 61 49 / .28); } .teilinfo b{ display:block; }
+.vwrap{ display:flex; justify-content:center; background:var(--panel); } .vwrap[hidden]{ display:none; }
+#schema{ display:block; width:100%; height:clamp(290px,calc(100vh - 372px),660px); }
+.vinfo{ padding:10px 16px 4px; font-size:1.05rem; line-height:1.4; color:var(--ink-soft); }
+.vinfo p{ margin:0 0 4px; } .vinfo b{ color:var(--ink); }
+.saetze{ list-style:none; margin:0; padding:0; display:grid; gap:4px 18px; } @media (min-width:860px){ .saetze{ grid-auto-flow:column; grid-auto-columns:1fr; } }
+.saetze li{ border-left:4px solid var(--line); padding:2px 0 2px 10px; transition:border-color .25s; } .saetze li.jetzt{ border-color:var(--sc-cur); color:var(--ink); } .saetze li.war{ border-color:var(--nav); }
+.vinfo .tg{ display:inline-block; border-radius:99px; padding:0 10px; font-weight:700; font-size:.85rem; margin:0 4px 6px 0; }
 .tg.tox{ background:var(--tox-bg); color:var(--tox); } .tg.ant{ background:var(--ant-bg); color:var(--ant); }
+.vtl{ display:flex; gap:8px; align-items:center; padding:8px 14px 12px; } .vtl .btn{ white-space:nowrap; } .vtl .weiter{ margin-left:auto; min-width:128px; }
+@media (max-width:700px){ .nurbreit{ display:none; } }
+@media (max-width:860px){ .sg span{ display:none; } .sg{ min-height:40px; padding:6px 0 10px; } }
+@media (max-width:700px){ .vbar{ padding:9px 12px 4px; gap:4px 6px; flex-wrap:wrap; } .vbar .lbl{ font-size:1.08rem; flex-basis:100%; } .vbar .lbl small{ font-size:.82rem; } .vwahl{ margin-left:auto; } .vtl [data-v="prev"]{ min-width:44px; } .segs{ padding:4px 8px 8px; gap:3px; } .buehne,#schema{ height:clamp(270px,calc(100vh - 470px),420px); } .sz-label{ font-size:13px; padding:2px 9px; } .vinfo{ padding:9px 12px 2px; font-size:1rem; } .vtl{ padding:8px 8px 10px; gap:5px; } .vtl .btn{ padding:.3em .7em; font-size:.9rem; } .vtl .weiter{ min-width:92px; } .messgeraet{ right:6px; top:6px; padding:5px 8px 4px; } }
+/* Gift, Gegengift und Reihenfolge-Aufgabe: Bühne links, Auswahl rechts */
+@media (min-width:980px){ .rahmen:is([data-tab="tox"],[data-tab="anti"],.ordnen){ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:start; } .rahmen:is([data-tab="tox"],[data-tab="anti"],.ordnen) .viewer{ position:sticky; top:54px; width:100%; margin:10px 0 0; padding-right:0; } .rahmen:is([data-tab="tox"],[data-tab="anti"],.ordnen) .wrap{ width:100%; padding-top:10px; padding-left:16px; } .rahmen:is([data-tab="tox"],[data-tab="anti"]) .sg span{ display:none; } .rahmen:is([data-tab="tox"],[data-tab="anti"]) .saetze{ grid-auto-flow:row; } .rahmen:is([data-tab="tox"],[data-tab="anti"]) :is(.buehne,#schema){ height:clamp(280px,calc(100vh - 480px),560px); } .rahmen:is([data-tab="tox"],[data-tab="anti"]) .cgrid{ grid-template-columns:1fr; } }
+.sv .sq6{ transform:translate(-62px,64px); } /* sonst verdeckt Nummer 7 die 6 */
+.ordnen .sv .sq,.ordnen .segs,.ordnen .vinfo,.ordnen .vtl,.ordnen .vwahl,.ordnen .messgeraet{ display:none; }
+@media (max-width:979px){ .ordnen .viewer{ position:sticky; top:44px; z-index:20; } .ordnen .buehne{ height:clamp(190px,30vh,320px); } .ordliste .ok{ order:2; } .ordtipp{ display:none; } }
+.ordliste{ display:grid; gap:7px; margin:10px 0; } .ordk{ display:flex; gap:10px; align-items:center; width:100%; text-align:left; min-height:46px; border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:6px 12px; font-weight:600; cursor:pointer; } .ordk:hover{ background:var(--panel-2); } .ordk .z{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--panel-2); } .ordk.ok{ background:var(--ls-gruen-hell,#e3f1ec); border-color:var(--nav); cursor:default; } .ordk.ok .z{ background:var(--nav); color:#fff; } .ordk.falsch{ border-color:var(--tox); animation:ruck .35s; }
+@keyframes ruck{ 25%{ transform:translateX(-6px); } 75%{ transform:translateX(6px); } } @media (prefers-reduced-motion:reduce){ .ordk.falsch{ animation:none; } }
+/* Große Ansicht (Beamer) */
+.vbox.gross{ position:fixed; inset:0; z-index:100; border-radius:0; border:0; } .vbox.gross .buehne,.vbox.gross #schema{ flex:1; height:auto; min-height:0; } .vbox.gross #schemaHost:not([hidden]){ flex:1; min-height:0; } .vbox.gross .vinfo{ font-size:clamp(1.05rem,1.7vw,1.7rem); } .vbox.gross .vbar .lbl{ font-size:clamp(1.2rem,2vw,2rem); } @media (min-width:1200px){ .vbox.gross .sz-label{ font-size:clamp(15px,1.35vw,26px); } .vbox.gross .sg{ font-size:clamp(.78rem,1vw,1.1rem); } }
 
-.wrap{ max-width:1000px; margin:0 auto; padding:12px clamp(12px,3vw,24px) 40px; }
+.wrap{ max-width:1280px; margin:0 auto; padding:12px clamp(12px,3vw,24px) 40px; }
 .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:14px; }
 .card h2{ font-family:var(--display); font-weight:800; font-size:1.25rem; margin:0 0 8px; line-height:1.2; }
 .card h3{ font-family:var(--display); font-weight:800; font-size:1.05rem; margin:14px 0 4px; line-height:1.25; }
@@ -90,12 +122,12 @@ label.fl{ display:block; font-weight:700; font-size:.9rem; color:var(--ink-soft)
 .badge.ok{ background:var(--ant-bg); color:var(--ant); border-color:transparent; } .badge.no{ background:var(--tox-bg); color:var(--tox); border-color:transparent; } .badge.tip{ background:var(--warn-bg); color:var(--warn); border-color:transparent; } .badge.info{ background:var(--info-bg); color:var(--info); border-color:transparent; }
 
 /* Schrittliste */
-.steps{ list-style:none; margin:8px 0 0; padding:0; position:relative; }
+.slist{ list-style:none; margin:8px 0 0; padding:0; position:relative; }
 .stp{ display:flex; gap:12px; padding:0 0 12px; position:relative; }
 .stp::before{ content:""; position:absolute; left:17px; top:36px; bottom:0; width:3px; background:var(--line); }
 .stp:last-child::before{ display:none; }
 .stp .n{ flex:none; width:36px; height:36px; border-radius:50%; background:var(--panel); border:3px solid var(--nav); font-family:var(--display); font-weight:800; display:grid; place-items:center; cursor:pointer; z-index:1; }
-.stp .b{ flex:1; min-width:0; border:2px solid var(--line); border-radius:12px; padding:8px 12px; background:var(--panel); cursor:pointer; text-align:left; }
+.stp .b{ flex:1; min-width:0; border:1px solid var(--line); border-radius:12px; padding:8px 12px; background:var(--panel); cursor:pointer; text-align:left; }
 .stp.cur .b{ border-color:var(--nav); box-shadow:0 0 0 2px var(--nav) inset; }
 .stp.cur .n{ background:var(--nav); color:var(--nav-ink); }
 .stp.bad .n{ border-color:var(--tox); } .stp.bad.cur .n{ background:var(--tox); border-color:var(--tox); color:#fff; }
@@ -151,7 +183,7 @@ ul.plain{ margin:4px 0 0; padding-left:1.2em; } ul.plain li{ margin:3px 0; }
 .sw{ flex:none; width:18px; height:18px; border-radius:5px; border:2px solid var(--ink); margin-top:2px; }
 .case{ border:2px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:10px; background:var(--panel); }
 .sym{ background:var(--panel-2); border-radius:10px; padding:8px 12px; font-size:.95rem; }
-@media print{ .tabs,.btnrow,.viewer .vbar{ display:none !important; } .viewer{ position:static; } }
+@media print{ .tabs,.btnrow,.viewer .vbar{ display:none !important; } .viewer{ display:none; } }
 
 /* ===== Schema (Lehrbuchstil) ===== */
 .sv text{ font-family:var(--body); fill:var(--ink); }
@@ -252,16 +284,6 @@ ul.plain{ margin:4px 0 0; padding-left:1.2em; } ul.plain li{ margin:3px 0; }
 .sv .acet{ fill:var(--sc-ves2); stroke:var(--sc-vesS); stroke-width:1.2; }
 .sv .zip{ stroke:var(--sc-cur); stroke-width:3; fill:none; }
 .sv text.mvT{ font-size:11px; font-weight:800; fill:var(--ink); paint-order:stroke; stroke:var(--panel); stroke-width:3px; }
-.vtl{ display:flex; gap:6px; align-items:center; padding:5px 8px; border-bottom:1px solid var(--line); background:var(--panel-2); }
-.segs{ flex:1; display:flex; gap:3px; min-width:0; }
-.sg{ flex:1; min-width:0; height:30px; border:1px solid var(--line); border-radius:7px; background:var(--panel); padding:0; position:relative; overflow:hidden; cursor:pointer; font-weight:700; font-size:.8rem; color:var(--ink-soft); }
-.sg i{ position:absolute; left:0; bottom:0; height:5px; width:0; background:var(--sc-cur); }
-.sg span{ position:relative; }
-.sg.cur{ border-color:var(--nav); color:var(--ink); box-shadow:0 0 0 1px var(--nav) inset; }
-.sg.bad i{ background:var(--tox); } .sg.bad{ color:var(--tox); }
-.vtl .spd{ min-height:32px; padding:0 .6em; font-size:.85rem; white-space:nowrap; }
-.vinfo .cap{ color:var(--ink); }
-@media (max-width:700px){ .sg{ height:26px; font-size:.72rem; } }
 @media (prefers-reduced-motion: reduce){ .sv *{ transition:none !important; animation:none !important; } }
 </style>
 <link rel="stylesheet" href="../schriften/schriften.css">
@@ -272,7 +294,7 @@ ul.plain{ margin:4px 0 0; padding-left:1.2em; } ul.plain li{ margin:3px 0; }
 <nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><script>if(/[?&]blatt(=|&|$)/.test(location.search))document.currentScript.parentNode.style.setProperty('display','none','important')</script><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a><script data-rueckweg>(function(){var m=/[?&]tafel=(frei|[0-9a-f]{8,64})(&|$)/.exec(location.search);if(!m)return;var z=(window.LEHRRAUM_START||'')+'/Lehrraum/#/tafel'+(m[1]==='frei'?'':'?klasse='+m[1]);function los(){var a=document.querySelector('a[href="../"]');if(!a)return;a.href=z;a.setAttribute('aria-label','Zurück zur Tafel');var w=document.createTreeWalker(a,4),t;while((t=w.nextNode()))t.nodeValue=t.nodeValue.replace(/Lernangebote/,'Tafel');a.addEventListener('click',function(e){e.preventDefault();window.close();setTimeout(function(){location.href=z},300)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',los):los()})()</script></nav>
 <header class="top">
   <h1>Erregungsübertragung an der Synapse</h1>
-  <p>Chemische Synapse an der motorischen Endplatte: Ablauf in neun Schritten, Synapsengifte, Gegengifte mit Bewertung und das Frequenzdiagramm der postsynaptischen Aktionspotenziale.</p>
+  <p>Wie kommt ein Signal vom Nerv zum Muskel, obwohl dazwischen ein Spalt liegt? Sieh es dir in neun Schritten in 3D an.</p>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche">
   <button type="button" class="tab" role="tab" data-tab="flow" aria-selected="true">Ablauf</button>
@@ -283,18 +305,33 @@ ul.plain{ margin:4px 0 0; padding-left:1.2em; } ul.plain li{ margin:3px 0; }
   <button type="button" class="tab" role="tab" data-tab="info" aria-selected="false">Info und Aufgaben</button>
 </nav>
 
+<div class="rahmen" id="rahmen" data-tab="flow">
 <div class="viewer" id="viewer">
-  <div class="vbox">
-    <div class="vbar" role="toolbar" aria-label="Schritte steuern">
-      <button type="button" class="btn" data-v="prev" aria-label="Vorheriger Schritt">◀</button>
-      <button type="button" class="btn" data-v="play" aria-label="Alle Schritte abspielen" aria-pressed="false">▶</button>
-      <button type="button" class="btn" data-v="next" aria-label="Nächster Schritt">▶|</button>
+  <div class="vbox" id="vbox">
+    <div class="vbar">
       <div class="lbl" id="vlbl" aria-live="polite"></div>
-      <button type="button" class="btn" data-v="fold" aria-pressed="false" aria-label="Schema ein- oder ausklappen">▲</button>
+      <div class="vwahl" role="toolbar" aria-label="Darstellung">
+        <div class="seg" id="ansichtWahl" role="group" aria-label="Ansicht"><button type="button" data-v="a3d" aria-pressed="true">3D</button><button type="button" data-v="a2d" aria-pressed="false">Schema</button></div>
+        <button type="button" class="btn ico" data-v="text" aria-pressed="true" aria-label="Beschriftung zeigen" title="Beschriftung zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11l5 7-5 7H4z M8 12h5"/></svg></button>
+        <button type="button" class="btn ico" data-v="gross" aria-pressed="false" aria-label="Große Ansicht" title="Große Ansicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg></button>
+      </div>
     </div>
-    <div class="vtl"><div class="segs" id="segs" role="group" aria-label="Schritte abspielen"></div><button type="button" class="btn spd" data-v="speed" aria-label="Tempo ändern">Tempo 1×</button></div>
-    <div class="vwrap"><div id="schemaHost" style="width:100%"></div></div>
+    <div class="segs" id="segs" role="group" aria-label="Schritte abspielen"></div>
+    <div class="buehne" id="buehne">
+      <canvas id="szene" role="img" aria-label="3D-Modell einer Synapse: aufgeschnittenes Endknöpfchen mit Vesikeln über der gefalteten Membran einer Muskelfaser. Was im gewählten Schritt geschieht, steht im Text unter dem Bild."></canvas>
+      <div class="sz-texte" id="szTexte" aria-hidden="true"></div>
+      <div class="messgeraet" id="messgeraet"><div class="mg-kopf"><span id="mgName"></span><b id="mgWert"></b></div><canvas id="mgBild" aria-hidden="true"></canvas></div>
+      <div class="zoomer" role="toolbar" aria-label="Ansicht ändern"><button type="button" data-v="plus" aria-label="Näher heran">+</button><button type="button" data-v="minus" aria-label="Weiter weg">−</button><button type="button" data-v="zurueck" id="ansichtZurueck" hidden>Ansicht zurücksetzen</button></div>
+      <div class="teilinfo" id="teilinfo" role="status" hidden></div>
+    </div>
+    <div class="vwrap" id="schemaHost" hidden></div>
     <div class="vinfo" id="vinfo" aria-live="polite"></div>
+    <div class="vtl" role="toolbar" aria-label="Schritte steuern">
+      <button type="button" class="btn" data-v="prev" aria-label="Vorheriger Schritt">‹<span class="nurbreit"> Zurück</span></button>
+      <button type="button" class="btn" data-v="play" aria-pressed="false">Alles abspielen</button>
+      <button type="button" class="btn spd" data-v="speed" aria-label="Tempo ändern"><span class="nurbreit">Tempo </span><span id="tempo">1×</span></button>
+      <button type="button" class="btn primary weiter" data-v="next">Los geht’s ›</button>
+    </div>
   </div>
 </div>
 
@@ -306,7 +343,10 @@ ul.plain{ margin:4px 0 0; padding-left:1.2em; } ul.plain li{ margin:3px 0; }
   <section id="pane-train" hidden></section>
   <section id="pane-info" hidden></section>
 </main>
+</div>
 
+<script src="three.min.js"></script>
+<script src="szene.js"></script>
 <script>
 (function(){
 'use strict';
@@ -330,7 +370,7 @@ const STEPS=[
  {n:5,t:'Diffusion durch den Spalt',where:'Synaptischer Spalt',
   d:'ACh diffundiert durch den nur etwa 20 bis 50 nm breiten synaptischen Spalt. Die Strecke ist so kurz, dass es nur Bruchteile einer Millisekunde dauert.',key:'Diffusion'},
  {n:6,t:'ACh bindet, Na⁺-Kanäle öffnen',where:'Postsynaptische Membran',
-  d:'ACh bindet an die nikotinischen Rezeptoren, die zugleich ligandengesteuerte Na⁺-Kanäle sind. Die Kanäle öffnen, Na⁺ strömt ein (K⁺ strömt aus).',key:'nikotinischer ACh-Rezeptor'},
+  d:'Je zwei ACh-Moleküle binden an einen nikotinischen Rezeptor, der zugleich ein ligandengesteuerter Ionenkanal ist. Der Kanal öffnet, Na⁺ strömt ein (etwas K⁺ strömt aus).',key:'nikotinischer ACh-Rezeptor'},
  {n:7,t:'EPSP und postsynaptisches Aktionspotenzial',where:'Postsynaptische Membran (Muskelfaser)',
   d:'Der Na⁺-Einstrom depolarisiert die Membran: Endplattenpotenzial (EPP, an Nervenzellen EPSP). Überschreitet es den Schwellenwert, öffnen spannungsgesteuerte Na⁺-Kanäle und ein Aktionspotenzial läuft über die Muskelfaser.',key:'Schwellenwert, Na⁺-Kanäle'},
  {n:8,t:'Abbau des ACh',where:'Synaptischer Spalt',
@@ -837,7 +877,8 @@ function updateSchema(){
 }
 /* =============== Animation der Schritte =============== */
 const SETTLE=0.86;
-const DUR=[3.8,4,4,3.4,3.8,4.6,4.6,4.4,5];
+const DUR=[9,9,11,7.5,8,11,11,13,12];
+const KURZ=['Aktions\u00ADpotenzial kommt an','Ca²⁺ strömt ein','Vesikel ver\u00ADschmilzt','ACh wird frei','ACh verteilt sich','ACh bindet, Na⁺ strömt ein','Muskel wird erregt','ACh wird gespalten','Recycling'];
 const SPEEDS=[1,0.5,0.25,2], SPEEDNAME=['1×','0,5×','0,25×','2×'];
 const A={f:1,raf:0,mode:null,last:0,sp:0,rm:0,svg:'',cap:'',vinfo:''};
 const P1L='M72 -70 C70 50 94 100 98 170', P1R='M210 -70 C210 8 206 36 220 40 C262 52 308 35 356 26 C410 16 468 22 496 58';
@@ -877,11 +918,14 @@ function gaugeAt(k,f,G){
 }
 const CAPS={
  1:{ok:[[0,'Ein Aktionspotenzial läuft über das Axon zur Endigung.'],[.3,'Na⁺-Kanäle öffnen nacheinander, Na⁺ strömt ein, die Membran wird depolarisiert.'],[.7,'Die Depolarisation erreicht die ganze Membran der Endigung.']],
+    schwach:[[0,'Ein Aktionspotenzial läuft über das Axon zur Endigung.'],[.3,'Ein Teil der Na⁺-Kanäle ist verschlossen: Es strömt weniger Na⁺ ein.'],[.7,'Nur ein schwaches Signal erreicht die Endigung.']],
     aus:[[0,'Ein Aktionspotenzial läuft über das Axon.'],[.3,'Die Na⁺-Kanäle sind blockiert: Das Aktionspotenzial erlischt, bevor es die Endigung erreicht.']]},
  2:{ok:[[0,'Die Depolarisation öffnet spannungsgesteuerte Ca²⁺-Kanäle.'],[.25,'Ca²⁺ strömt in die Endigung, denn außen ist die Konzentration viel höher.'],[.6,'Die Ca²⁺-Ionen gelangen zu den Vesikeln an der Membran.']],
+    schwach:[[0,'Die Membran wird depolarisiert, aber die Ca²⁺-Kanäle arbeiten nur eingeschränkt.'],[.25,'Es strömt weniger Ca²⁺ ein als sonst.'],[.6,'Nur wenige Vesikel bekommen genug Ca²⁺.']],
     aus:[[0,'Ca²⁺-Ionen erreichen die Kanäle.'],[.3,'Die Kanäle sind blockiert: Ca²⁺ kann nicht einströmen.']],
     folge:[[0,'Ohne Aktionspotenzial öffnen die Ca²⁺-Kanäle nicht. Kein Ca²⁺ strömt ein.']]},
  3:{ok:[[0,'Ca²⁺ bindet an den Ca-Sensor der Vesikel (Synaptotagmin).'],[.28,'SNARE-Proteine ziehen Vesikel und Membran zusammen.'],[.6,'Vesikel und präsynaptische Membran verschmelzen (Exozytose).']],
+    schwach:[[0,'Ca²⁺ bindet nur bei einem Teil der Vesikel, oder ihre SNARE-Proteine sind zerstört.'],[.28,'Nur wenige Vesikel werden an die Membran gezogen.'],[.6,'Nur wenige Vesikel verschmelzen mit der Membran.']],
     aus:[[0,'Ca²⁺ bindet an den Ca-Sensor der Vesikel.'],[.3,'Die SNARE-Proteine sind zerstört: Die Vesikel können nicht verschmelzen.']],
     folge:[[0,'Ohne Ca²⁺-Einstrom verschmelzen die Vesikel nicht mit der Membran.']]},
  4:{ok:[[0,'Die verschmolzenen Vesikel öffnen sich zum synaptischen Spalt.'],[.3,'Acetylcholin (ACh) gelangt in den Spalt.']],
@@ -889,12 +933,12 @@ const CAPS={
     folge:[[0,'Kein Vesikel hat sich geöffnet: Es wird kein ACh freigesetzt.']]},
  5:{ok:[[0,'ACh-Moleküle bewegen sich zufällig durch den Spalt (Diffusion).'],[.45,'Der Spalt ist nur 20 bis 50 nm breit. In Wirklichkeit dauert das weniger als 1 ms.']],
     folge:[[0,'Im Spalt ist kein ACh, das diffundieren könnte.']]},
- 6:{ok:[[0,'ACh bindet an die nikotinischen Rezeptoren.'],[.42,'Die Rezeptorkanäle öffnen: Na⁺ strömt in die Muskelfaser.'],[.8,'Die Membran unter den Rezeptoren wird depolarisiert.']],
+ 6:{ok:[[0,'Je zwei ACh-Moleküle binden an einen Rezeptor – wie Schlüssel ins Schloss.'],[.42,'Die Rezeptorkanäle öffnen: Na⁺ strömt in die Muskelfaser.'],[.8,'Die Membran unter den Rezeptoren wird depolarisiert.']],
     schwach:[[0,'ACh erreicht die Rezeptoren, ein Teil der Bindestellen ist besetzt.'],[.42,'Nur ein Teil der Kanäle öffnet, wenig Na⁺ strömt ein.']],
     aus:[[0,'ACh erreicht die Rezeptoren, aber die Bindestellen sind besetzt.'],[.42,'ACh kann nicht binden: Die Kanäle bleiben geschlossen.']],
     dauer:[[0,'ACh und der Giftstoff binden an die Rezeptoren.'],[.42,'Die Kanäle öffnen, Na⁺ strömt ein.'],[.8,'Die Kanäle bleiben dauerhaft offen.']],
     folge:[[0,'Kein ACh erreicht die Rezeptoren: Die Kanäle bleiben geschlossen.']]},
- 7:{fire:[[0,'Die Depolarisation (Endplattenpotenzial, EPSP) breitet sich aus.'],[.35,'Der Schwellenwert wird überschritten.'],[.45,'Spannungsgesteuerte Na⁺-Kanäle öffnen: Ein Aktionspotenzial läuft über die Muskelfaser.']],
+ 7:{fire:[[0,'Die Depolarisation (Endplattenpotenzial, EPSP) breitet sich aus.'],[.35,'Der Schwellenwert wird überschritten.'],[.45,'Spannungsgesteuerte Na⁺-Kanäle öffnen: Ein Aktionspotenzial läuft über die Muskelfaser, sie verkürzt sich.']],
     nofire:[[0,'Die Depolarisation (Endplattenpotenzial, EPSP) breitet sich aus.'],[.35,'Der Schwellenwert wird nicht erreicht: Es entsteht kein Aktionspotenzial.']],
     plateauAP:[[0,'Die Depolarisation breitet sich aus, ein Aktionspotenzial entsteht.'],[.4,'Danach bleibt die Membran depolarisiert. Die Na⁺-Kanäle sind inaktiviert (Depolarisationsblock).']],
     plateau:[[0,'Die Membran bleibt dauerhaft depolarisiert.'],[.4,'Die Na⁺-Kanäle sind inaktiviert: Es entsteht kein Aktionspotenzial (Depolarisationsblock).']],
@@ -1037,14 +1081,14 @@ function animFrame(k,f,sig){
   out.svg=s; return out;
 }
 function setSegs(){
-  const h=$('#segs'); if(!h) return; const sig=schemaState().sig;
-  if(!h.children.length) h.innerHTML=STEPS.map(x=>`<button type="button" class="sg" data-v="seg" data-n="${x.n}" aria-label="Schritt ${x.n} abspielen: ${esc(x.t)}"><i></i><span>${x.n}</span></button>`).join('');
+  const h=$('#segs'); if(!h) return; const sig=curSig();
+  if(!h.children.length) h.innerHTML=STEPS.map(x=>`<button type="button" class="sg" data-v="seg" data-n="${x.n}" aria-label="Schritt ${x.n} abspielen: ${esc(x.t)}"><i></i><b>${x.n}</b><span>${KURZ[x.n-1]}</span></button>`).join('');
   $$('.sg',h).forEach((b,i)=>{ const n=i+1; const w=S.step===0?0:n<S.step?100:n>S.step?0:Math.round(A.f*100);
     b.firstChild.style.width=w+'%'; b.classList.toggle('cur',n===S.step); const bs=sig.st[i]; b.classList.toggle('bad',!!(S.poison||S.anti)&&(bs==='aus'||bs==='folge'||bs==='dauer')); });
 }
-function frame(){ updateSchema(); setSegs(); updVinfo(); }
+function frame(){ if(S.ansicht==='2d') updateSchema(); setSegs(); updVinfo(); }
 function tick(now){
-  A.raf=0; const dt=Math.min(0.1,(now-A.last)/1000); A.last=now;
+  A.raf=0; const dt=Math.min(0.25,(now-A.last)/1000); A.last=now;
   A.f+=dt*SPEEDS[A.sp]/DUR[S.step-1];
   if(A.f>=1){
     if(A.mode==='all'&&S.step<9){ S.step++; A.f=0; stepChanged(); }
@@ -1063,7 +1107,7 @@ function runAnim(mode){
 function stepChanged(){ updateViewer(); if(S.tab==='flow'||S.tab==='tox'){ $$('.stp').forEach(el=>{ const n=+el.querySelector('.n').dataset.n; el.classList.toggle('cur',n===S.step); }); } fillCharts(); }
 function playStep(n){ stopPlay(); S.step=clamp(n,0,9); A.f=S.step===0?1:0; stepChanged(); if(S.step>0) runAnim('one'); }
 /* =============== Zustand =============== */
-const S={tab:'flow',step:0,play:false,poison:null,dose:1,anti:null,timing:0,freq:20,proto:'const',zoom:false,zoomAt:0,trSel:'poison',case:null,score:{ok:0,pts:0,n:0},timer:null};
+const S={tab:'flow',step:0,play:false,ansicht:'3d',ord:null,poison:null,dose:1,anti:null,timing:0,freq:20,proto:'const',zoom:false,zoomAt:0,trSel:'poison',case:null,score:{ok:0,pts:0,n:0},timer:null};
 const DOSENAME=['niedrig','mittel','hoch'];
 function pa(){ return makeParams(S.poison,S.dose,S.anti,S.timing); }
 function curSig(){ return singleImpulse(pa()); }
@@ -1087,7 +1131,7 @@ const BESTANTI={TTX:'BEA',CTX:'BEA',MG:'CAL',BoNT:'AS',CUR:'NEO',BGT:'AS',SUX:'B
 /* =============== Aufgaben, Glossar =============== */
 const ITASKS=[
  {afb:'I',t:'Ablauf benennen',p:6,op:'Nenne',text:'Nenne die neun Schritte der Erregungsübertragung an der Synapse in der richtigen Reihenfolge und ordne jedem Schritt eine Struktur zu.',load:'flow',sol:['1 Aktionspotenzial in der Endigung (Na⁺-Kanäle)','2 Ca²⁺-Einstrom (Ca²⁺-Kanäle)','3 Vesikel verschmelzen mit der Membran (SNARE-Proteine)','4 Freisetzung von ACh in den Spalt','5 Diffusion des ACh durch den Spalt','6 Bindung an nikotinische Rezeptoren, Na⁺-Kanäle öffnen','7 EPSP (EPP), bei Überschreiten der Schwelle Aktionspotenzial','8 Abbau des ACh durch AChE','9 Cholin-Wiederaufnahme und Recycling (Reihenfolge je 0,5 P, Strukturen insgesamt 1,5 P)']},
- {afb:'II',t:'Wirkort eines Gifts',p:6,op:'Erkläre',text:'Erkläre am Schema, an welchem Schritt Curare angreift und wie die Lähmung zustande kommt. Begründe, warum das Aktionspotenzial der Endigung unverändert bleibt.',load:'tox:CUR',sol:['Schritt 6: Curare besetzt die ACh-Bindestellen der nikotinischen Rezeptoren (kompetitive Hemmung). (2 P)','Es öffnen zu wenige Kanäle, das EPP bleibt unter dem Schwellenwert, in der Muskelfaser entsteht kein Aktionspotenzial. (2 P)','Schritte 1 bis 5 laufen normal, denn Curare wirkt nicht präsynaptisch. (2 P)']},
+ {afb:'II',t:'Wirkort eines Gifts',p:6,op:'Erkläre',text:'Erkläre am Modell, an welchem Schritt Curare angreift und wie die Lähmung zustande kommt. Begründe, warum das Aktionspotenzial der Endigung unverändert bleibt.',load:'tox:CUR',sol:['Schritt 6: Curare besetzt die ACh-Bindestellen der nikotinischen Rezeptoren (kompetitive Hemmung). (2 P)','Es öffnen zu wenige Kanäle, das EPP bleibt unter dem Schwellenwert, in der Muskelfaser entsteht kein Aktionspotenzial. (2 P)','Schritte 1 bis 5 laufen normal, denn Curare wirkt nicht präsynaptisch. (2 P)']},
  {afb:'II',t:'Gegengift begründen',p:7,op:'Erkläre … und begründe',text:'Curare-Vergiftung: Erkläre, warum Neostigmin hilft, Atropin allein aber nicht. Vergleiche das Frequenzdiagramm ohne und mit Neostigmin.',load:'anti:CUR:NEO',sol:['Neostigmin hemmt die AChE, ACh bleibt länger und in höherer Konzentration im Spalt. (2 P)','Das verdrängt das konkurrierende Curare vom Rezeptor, die Übertragung wird wieder zuverlässig. (2 P)','Atropin wirkt an muskarinischen Rezeptoren, die Endplatte hat nikotinische. (2 P)','Im Diagramm steigt die Antwortfrequenz mit Neostigmin deutlich an. (1 P)']},
  {afb:'II',t:'Kompetitiv oder fest gebunden',p:6,op:'Vergleiche',text:'Vergleiche Curare und α-Bungarotoxin. Warum hilft Neostigmin im ersten Fall ursächlich, im zweiten nur lindernd?',load:'anti:BGT:NEO',sol:['Beide besetzen den nikotinischen Rezeptor. (1 P)','Curare bindet reversibel und konkurriert mit ACh, mehr ACh verschiebt das Gleichgewicht. (2 P)','α-Bungarotoxin bindet fast irreversibel, auch viel ACh verdrängt es nicht. Neostigmin lindert nur, indem es die ACh-Wirkung an den übrigen Rezeptoren verlängert. (2 P)','Die Ursache beseitigt ein Antiserum, das freies Toxin bindet. (1 P)']},
  {afb:'III',t:'Organophosphat-Vergiftung bewerten',p:8,op:'Beurteile',text:'Beurteile die Maßnahmen Neostigmin, Atropin und Obidoxim bei einer Organophosphat-Vergiftung. Berücksichtige den Zeitpunkt der Gabe.',load:'anti:OP:OXI',sol:['Neostigmin: gefährlich, hemmt die AChE zusätzlich. (2 P)','Atropin: lindert muskarinische Symptome, wirkt aber nicht an der Endplatte. (2 P)','Obidoxim: reaktiviert die AChE und beseitigt die Ursache, aber nur früh, bevor das Enzym „altert“. (3 P)','Beatmung sichert das Überleben. (1 P)']},
@@ -1141,15 +1185,17 @@ function fillCharts(){
   });
 }
 function stepStatusList(sig){
-  return `<ul class="steps">`+STEPS.map((s,i)=>{ const st=sig.st[i], bad=['aus','folge','dauer','schwach'].includes(st); const isA=S.poison&&POI[S.poison].step===s.n;
+  return `<ul class="slist">`+STEPS.map((s,i)=>{ const st=sig.st[i], bad=['aus','folge','dauer','schwach'].includes(st); const isA=S.poison&&POI[S.poison].step===s.n;
     return `<li class="stp${S.step===s.n?' cur':''}${bad&&st!=='schwach'?' bad':''}"><button type="button" class="n" data-act="step" data-n="${s.n}" aria-label="Schritt ${s.n} zeigen">${s.n}</button><button type="button" class="b" data-act="step" data-n="${s.n}"><h3>${esc(s.t)}${isA?'<span class="st-chip ang">Angriffspunkt</span>':''}${S.poison||S.anti?chip(i,st):''}</h3><p>${esc(s.d)}</p><span class="key">${esc(s.where)} · ${esc(s.key)}</span>${S.poison||S.anti?`<div class="bar" aria-hidden="true"><i style="width:${Math.round(clamp(sig.f[i],0,1)*100)}%"></i></div>`:''}</button></li>`; }).join('')+'</ul>';
 }
 
 /* =============== Reiter: Ablauf =============== */
 function renderFlow(){
+  if(S.ord){ renderOrdnen(); return; }
   const sig=curSig();
-  let h=`<div class="card"><h2>Neun Schritte der Erregungsübertragung</h2><p class="lead">Tippe einen Schritt an: Das Schema oben spielt ihn als Animation ab, die Zeile darunter erklärt, was gerade passiert. Mit ▶ läuft der ganze Ablauf durch. Mit „Tempo“ wird die Animation langsamer. Ist unter „Gift“ ein Gift gewählt, siehst du hier, welche Schritte gestört sind.</p>
-  <div class="btnrow"><button type="button" class="btn primary" data-act="playall">Ablauf abspielen</button><button type="button" class="btn" data-act="step" data-n="0">Zurück zum Überblick</button></div>${stepStatusList(sig)}</div>`;
+  let h=`<div class="card"><h2>Neun Schritte der Erregungsübertragung</h2><p class="lead">Tippe einen Schritt an, dann spielt ihn das Modell oben ab. Ist unter „Gift“ ein Gift gewählt, siehst du hier, welche Schritte gestört sind.</p>
+  ${stepStatusList(sig)}<div class="btnrow"><button type="button" class="btn" data-act="step" data-n="0">Zurück zum Überblick</button></div></div>`;
+  h=`<div class="card"><h2>Kannst du es ohne Hilfe?</h2><p class="lead">Bringe die neun Schritte in die richtige Reihenfolge. Für jeden richtigen Schritt läuft das Modell weiter.</p><button type="button" class="btn primary" data-act="ordstart">Reihenfolge üben</button></div>`+h;
   h+=`<div class="card"><h2>Zeitlicher Verlauf eines einzelnen Impulses</h2><p class="lead">Dieselben Schritte als Kurven. Die Nummern oben sind mit dem Zeitpunkt verbunden, an dem der Schritt beginnt. Der gewählte Schritt ist hervorgehoben.</p><div class="chartbox" data-chart="timeline"></div><p class="note">Die Zeitachse ist vereinfacht (Millisekunden). Schritt 9 läuft danach über Sekunden weiter. Rote Nummern: gestörter Schritt.</p></div>`;
   $('#pane-flow').innerHTML=h;
 }
@@ -1157,7 +1203,7 @@ function renderFlow(){
 /* =============== Reiter: Gift =============== */
 function renderTox(){
   const sig=curSig(); const P=S.poison?POI[S.poison]:null;
-  let h=`<div class="card"><h2>Gift wählen</h2><p class="lead">Wähle ein Gift und eine Dosis. Das Schema zeigt die Wirkstelle. Die Schritte darunter zeigen, was ausfällt, und das Diagramm zeigt die Folge für die Muskelmembran.</p><div class="cgrid">`;
+  let h=`<div class="card"><h2>Gift wählen</h2><p class="lead">Wähle ein Gift und eine Dosis. Das Modell fährt zur Wirkstelle: Gift ist immer rot. Die Schritte darunter zeigen, was ausfällt, und das Diagramm zeigt die Folge für die Muskelmembran.</p><div class="cgrid">`;
   POISONS.forEach(p=>{ h+=`<button type="button" class="opt tox" data-act="poison" data-id="${p.id}" aria-pressed="${S.poison===p.id}"><b>${esc(p.name)}</b><span>Schritt ${p.step}: ${esc(p.art)}</span></button>`; });
   h+=`</div><div class="btnrow"><button type="button" class="btn" data-act="poison" data-id="">Kein Gift (normale Synapse)</button></div>`;
   if(P){
@@ -1250,7 +1296,7 @@ function renderTrain(){
       <div class="btnrow"><button type="button" class="btn primary" data-act="checka" ${c.fbA?'disabled':''}>Maßnahme prüfen</button></div>`;
       if(c.fbA){ const r=RATE[c.p][c.ga]; const cat=CAT[r[0]]; const best=BESTANTI[c.p];
         h+=`<div class="rate ${r[0]}"><h3>${esc(ANT[c.ga].name)}: ${cat.t}</h3><p style="margin:4px 0">${esc(r[1])}</p><p style="margin:6px 0"><b>Beste Wahl hier:</b> ${esc(ANT[best].name)}${best==='BEA'?' (unterstützend, ein ursächliches Gegengift gibt es nicht)':''}.${c.p==='OP'?' Üblich ist zusätzlich Atropin gegen die muskarinischen Symptome.':''}</p><p style="margin:6px 0"><b>Punkte für diesen Fall:</b> ${c.pts} von 5.</p></div>`;
-        h+=`<div class="btnrow"><button type="button" class="btn" data-act="showcase">Am Schema ansehen</button></div>`; }
+        h+=`<div class="btnrow"><button type="button" class="btn" data-act="showcase">Am Modell ansehen</button></div>`; }
       h+='</div>';
     }
   }
@@ -1259,14 +1305,15 @@ function renderTrain(){
 
 /* =============== Reiter: Info und Aufgaben =============== */
 function renderInfo(){
+  const sw3=[['#f26a0a','Cholin','großer Teil des Acetylcholins (ACh)'],['#ffd02e','Acetat','kleiner Teil des Acetylcholins (ACh)'],['#1f66e0','Ca²⁺ und Ca²⁺-Kanäle','blau'],['#8d2fc0','Na⁺, Na⁺-Kanäle, ACh-Rezeptoren','violett: Alles, was Na⁺ durchlässt'],['#1e8f5c','Acetylcholinesterase (AChE)','grün, mit Tasche für ACh'],['#4fa6ae','Endknöpfchen (Präsynapse)','türkis'],['#d9806c','Muskelfaser (Postsynapse)','rot-braun'],['#ffb400','depolarisierte Membran','leuchtet gelb-orange'],['#d0231c','Gift','rot']];
   const sw=[['--pre','Präsynapse (Axonendigung)'],['--cleft','Synaptischer Spalt'],['--post','Postsynapse (Muskelfaser)'],['--ach','Acetylcholin (ACh), Vesikelinhalt'],['--ca','Ca²⁺-Kanäle und Ca²⁺-Ionen'],['--na','Na⁺-Kanäle und Na⁺-Ionen'],['--rec','nikotinischer ACh-Rezeptor (Kationenkanal)'],['--ache','Acetylcholinesterase (AChE)'],['--cht','Cholin-Transporter und Cholin'],['--tox','Gift (rot)'],['--ant','Gegengift (grün)'],['--ap','Aktionspotenzial (gelb)']];
-  let h=`<div class="card"><h2>Legende zum Schema</h2><div class="legend">${sw.map(([v,t])=>`<div><span class="sw" style="background:var(${v})"></span><span>${t}</span></div>`).join('')}</div><p class="note">Die Nummern 1 bis 9 im Schema entsprechen den Schritten. Der gelbe Balken rechts unten zeigt das Membranpotenzial der Muskelfaser mit dem Schwellenwert. Die Darstellung folgt einer Lehrbuchabbildung: Wellenpfeile stehen für Aktionspotenzial (1) und EPSP (7).</p></div>`;
+  let h=`<div class="card"><h2>Farben im 3D-Modell</h2><p class="lead">Ziehe am Bild, um das Modell zu drehen. Tippe ein Teil an, um zu erfahren, was es ist.</p><div class="legend">${sw3.map(([c,t,d])=>`<div><span class="sw" style="background:${c}"></span><span><b>${t}</b><br>${d}</span></div>`).join('')}</div></div><div class="card"><h2>Farben im Schema</h2><div class="legend">${sw.map(([v,t])=>`<div><span class="sw" style="background:var(${v})"></span><span>${t}</span></div>`).join('')}</div><p class="note">Die Nummern 1 bis 9 im Schema entsprechen den Schritten. Der gelbe Balken rechts unten zeigt das Membranpotenzial der Muskelfaser mit dem Schwellenwert. Die Darstellung folgt einer Lehrbuchabbildung: Wellenpfeile stehen für Aktionspotenzial (1) und EPSP (7).</p></div>`;
   h+=`<div class="card"><h2>Begriffe</h2><dl class="gl">${GLOS.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div>`;
-  h+=`<div class="card"><h2>Annahmen und Grenzen des Modells</h2><ul class="plain"><li>Es wird eine einzelne Synapse der motorischen Endplatte simuliert, nicht eine ganze Muskelfaser oder ein Nerv.</li><li>Die Freisetzung von ACh ist zufällig (Quanten), die Rechnung ist aber mit festem Startwert wiederholbar.</li><li>Dosisstufen und Zeitfenster der Gegengifte sind Modellannahmen. Sie sollen Prinzipien zeigen, keine echten Mengen oder Zeiten.</li><li>Atropin wirkt an muskarinischen Rezeptoren. Weil nur die Endplatte simuliert wird, zeigt das Diagramm dafür keine Wirkung. Die Bewertung berücksichtigt den Nutzen an anderen Synapsen.</li><li>Mitochondrien, Ionenpumpen, Nervenleitung im Axon und Wechselwirkungen mit anderen Giften sind nicht enthalten.</li><li>Die Zuordnung der Gifte und Gegengifte ist auf Schulbuchniveau vereinfacht. Die App ersetzt keine medizinische Beratung und gibt keine Therapieempfehlung.</li></ul></div>`;
+  h+=`<div class="card"><h2>Annahmen und Grenzen des Modells</h2><ul class="plain"><li>Es wird eine einzelne Synapse der motorischen Endplatte simuliert, nicht eine ganze Muskelfaser oder ein Nerv.</li><li>Die Freisetzung von ACh ist zufällig (Quanten), die Rechnung ist aber mit festem Startwert wiederholbar.</li><li>Dosisstufen und Zeitfenster der Gegengifte sind Modellannahmen. Sie sollen Prinzipien zeigen, keine echten Mengen oder Zeiten.</li><li>Atropin wirkt an muskarinischen Rezeptoren. Weil nur die Endplatte simuliert wird, zeigt das Diagramm dafür keine Wirkung. Die Bewertung berücksichtigt den Nutzen an anderen Synapsen.</li><li>Mitochondrien, Ionenpumpen und Wechselwirkungen mit anderen Giften rechnet das Modell nicht mit.</li><li>Das 3D-Modell ist nicht maßstabsgetreu: Ionen und ACh sind stark vergrößert, ihre Zahl ist viel kleiner. In Wirklichkeit setzt ein Vesikel mehrere Tausend ACh-Moleküle frei, und an einer Endplatte verschmelzen viele Vesikel gleichzeitig.</li><li>Alles läuft stark verlangsamt: In Wirklichkeit dauern die Schritte 1 bis 7 nur wenige Millisekunden.</li><li>Nicht gezeigt sind der K⁺-Ausstrom durch den Rezeptor und die Natrium-Kalium-Pumpe. Neue Vesikel entstehen in Wirklichkeit eher am Rand der Freisetzungsstelle.</li><li>Die Zuordnung der Gifte und Gegengifte ist auf Schulbuchniveau vereinfacht. Die App ersetzt keine medizinische Beratung und gibt keine Therapieempfehlung.</li></ul></div>`;
   h+=`<div class="card"><h2>Aufgaben</h2><p class="note" data-lehrkraft>Die Punktzahlen sind ein Vorschlag. Notengebung und Bewertungsmaßstab richten sich nach den Beschlüssen eurer Fachkonferenz.</p>`;
-  ITASKS.forEach((t,i)=>{ h+=`<details class="task"><summary><span class="badge">AFB ${t.afb}</span>${i+1}. ${esc(t.t)} <span class="badge">${t.p} P</span></summary><p><b>${t.op}:</b> ${esc(t.text)}</p>${t.load?`<div class="btnrow"><button type="button" class="btn" data-act="itask" data-load="${t.load}">Passende Einstellung laden</button></div>`:''}<details><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700">Erwartungshorizont</summary><div class="sol"><ul class="plain">${t.sol.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details></details>`; });
+  ITASKS.forEach((t,i)=>{ h+=`<details class="task"><summary><span class="badge">AFB ${t.afb}</span>${i+1}. ${esc(t.t)} <span class="badge">${t.p} P</span></summary><p><b>${t.op}:</b> ${esc(t.text)}</p>${t.load?`<div class="btnrow"><button type="button" class="btn" data-act="itask" data-load="${t.load}">Passende Einstellung laden</button></div>`:''}<details data-lehrkraft><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700">Erwartungshorizont</summary><div class="sol"><ul class="plain">${t.sol.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details></details>`; });
   h+='</div>';
-  h+=`<div class="card"><details class="mode teacher"><summary>Hinweise für die Lehrkraft</summary><p><b>Einsatz:</b> Einstieg mit dem Ablauf (Reiter Ablauf), Erarbeitung eines Gifts je Gruppe (Reiter Gift), Bewertung der Gegengifte im Plenum (Matrix im Reiter Gegengift), Transfer mit den Notfall-Fällen.</p>
+  h+=`<div class="card"><details class="mode teacher"><summary>Hinweise für die Lehrkraft</summary><p><b>Einsatz:</b> Einstieg mit dem Ablauf (Reiter Ablauf, am Beamer „Große Ansicht“; ohne Beschriftung lässt sich der Ablauf von der Klasse kommentieren), Sicherung mit „Reihenfolge üben“, Erarbeitung eines Gifts je Gruppe (Reiter Gift), Bewertung der Gegengifte im Plenum (Matrix im Reiter Gegengift), Transfer mit den Notfall-Fällen.</p>
   <p><b>Typische Fehlvorstellungen:</b> „Ein Gegengift hebt jedes Gift auf“; „mehr ACh hilft immer“; „Atropin hilft an der Muskelendplatte“; „der Muskel fällt aus, weil das Aktionspotenzial im Nerv fehlt“. Das Frequenzdiagramm macht sichtbar, ob und ab welcher Frequenz die Übertragung zusammenbricht.</p>
   <p><b>Einordnung:</b> Die Zuordnung zu Kompetenzbereichen (Fachwissen, Erkenntnisgewinnung, Bewertung) und zu den Themenschwerpunkten des Zentralabiturs musst du am aktuellen Kerncurriculum und an den Vorgaben auf nibis.de prüfen.</p>
   <p><b>Bewertung:</b> Die Punktevorschläge sind unverbindlich. Notengebung bleibt deine Verantwortung und folgt den Fachkonferenzbeschlüssen.</p></details></div>`;
@@ -1275,7 +1322,7 @@ function renderInfo(){
 
 /* =============== Steuerung =============== */
 function setStep(n){ S.step=clamp(n,0,9); A.f=1; refresh(false); }
-function setPlayBtn(on){ S.play=on; const b=$('[data-v="play"]'); if(b){ b.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'⏸':'▶'; b.setAttribute('aria-label',on?'Anhalten':'Ablauf abspielen'); } }
+function setPlayBtn(on){ S.play=on; const b=$('[data-v="play"]'); if(b){ b.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'Anhalten':'Alles abspielen'; } }
 function stopPlay(){ if(A.raf){ cancelAnimationFrame(A.raf); A.raf=0; } if(A.rm){ clearTimeout(A.rm); A.rm=0; } A.mode=null; setPlayBtn(false); }
 function startPlay(){ stopPlay();
   if(S.step===0||(S.step>=9&&A.f>=1)){ S.step=1; A.f=0; stepChanged(); }
@@ -1283,27 +1330,30 @@ function startPlay(){ stopPlay();
   runAnim('all'); }
 function reduceMotion(){ return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 function updVinfo(){
-  const k=S.step; const sig=schemaState().sig;
-  let tags=''; if(S.poison) tags+=`<span class="tg tox">Gift: ${esc(POI[S.poison].name)}, ${DOSENAME[S.dose]}</span>`; if(S.anti) tags+=`<span class="tg ant">Gegengift: ${esc(ANT[S.anti].name)}</span>`;
-  let txt=''; if(k>0){ const st=sig.st[k-1]; if(S.poison||S.anti) txt=` <b>${esc(stLabel(k-1,st))}.</b> ${S.poison&&POI[S.poison].step===k?'Hier greift das Gift an. ':''}`; txt+=` <span class="cap">${esc(A.cap)}</span>`; }
-  const h=tags+txt+(!tags&&k===0?'Normale Synapse ohne Gift. Tippe ▶ für den ganzen Ablauf oder eine Nummer für einen einzelnen Schritt.':'');
+  const k=S.step; const sig=curSig();
+  let h=''; if(S.poison) h+=`<span class="tg tox">Gift: ${esc(POI[S.poison].name)}, ${DOSENAME[S.dose]}</span>`; if(S.anti) h+=`<span class="tg ant">Gegengift: ${esc(ANT[S.anti].name)}</span>`;
+  if(S.anti==='ATR') h+='<p><b>Atropin wirkt nicht an dieser Synapse:</b> Es bindet nur an muskarinische Rezeptoren, zum Beispiel am Herzen.</p>'; if(S.anti==='BEA') h+='<p><b>Beatmung wirkt nicht an der Synapse:</b> Sie überbrückt die Zeit, bis das Gift abgebaut ist.</p>';
+  if(k>0){ const st=sig.st[k-1]; if(S.poison||S.anti) h+=`<p><b>${esc(stLabel(k-1,st)).replace(/^./,c=>c.toUpperCase())}.</b>${S.poison&&POI[S.poison].step===k?(st==='ok'?(S.anti?' Das Gift greift hier an, das Gegengift gleicht es aus.':' Das Gift greift hier an, der Schritt gelingt aber noch.'):' Hier greift das Gift an.'):''}</p>`;
+    const arr=CAPS[k][capKey(k,sig.st,sig,gaugeEnds(sig))]; let jetzt=0; arr.forEach(([a],i)=>{ if(A.f>=a) jetzt=i; });
+    h+=`<ol class="saetze">${arr.map(([a,x],i)=>`<li class="${i===jetzt?'jetzt':i<jetzt?'war':''}">${esc(x)}</li>`).join('')}</ol>`; }
+  else h+='<p>Ein Nerv soll einen Muskel zum Zucken bringen. Doch zwischen beiden liegt ein Spalt, und das elektrische Signal kann nicht einfach hinüberspringen. <b>Wie kommt es trotzdem an?</b></p>';
   if(h!==A.vinfo){ $('#vinfo').innerHTML=h; A.vinfo=h; }
 }
 function updateViewer(){
   const k=S.step;
-  const lbl=$('#vlbl'); if(k===0) lbl.innerHTML=`Überblick<small>▶ spielt alle Schritte ab</small>`; else lbl.innerHTML=`Schritt ${k}: ${esc(STEPS[k-1].t)}<small>${esc(STEPS[k-1].where)}</small>`;
+  const lbl=$('#vlbl'); if(S.ord) lbl.innerHTML=S.ord.tipp?`<span style="color:var(--warn)">${S.ord.tipp}</span>`:S.ord.n?`Schritt ${S.ord.n}: ${esc(STEPS[S.ord.n-1].t)}`:'Was passiert zuerst?'; else if(k===0) lbl.innerHTML='Überblick<small>Ziehen dreht das Modell, Antippen erklärt ein Teil</small>'; else lbl.innerHTML=`${k}. ${esc(STEPS[k-1].t)}<small>${esc(STEPS[k-1].where)}</small>`;
+  const w=$('[data-v="next"]'); w.textContent=k===0?'Los geht’s ›':k>=9?'Von vorn ›':'Weiter ›'; $('[data-v="prev"]').disabled=k===0; $('#teilinfo').hidden=true;
   frame();
 }
 function refresh(full){
   updateViewer(); if(full!==false) renderTab(); else { if(S.tab==='flow'||S.tab==='tox'){ $$('.stp').forEach(el=>{ const n=+el.querySelector('.n').dataset.n; el.classList.toggle('cur',n===S.step); }); } fillCharts(); }
 }
 function renderTab(){ ({flow:renderFlow,tox:renderTox,anti:renderAnti,meas:renderMeas,train:renderTrain,info:renderInfo}[S.tab])(); requestAnimationFrame(fillCharts); }
-function setFold(c){ const v=$('#viewer'); v.classList.toggle('collapsed',c); const b=$('[data-v="fold"]'); b.setAttribute('aria-pressed',c); b.textContent=c?'▼':'▲'; }
 function showTab(t){
-  if(t==='meas'&&window.innerWidth<700){ S.autoFold=true; setFold(true); } else if(S.autoFold){ S.autoFold=false; setFold(false); }
+  if(S.ord){ S.ord=null; S.step=0; A.f=1; } $('#rahmen').dataset.tab=t; $('#rahmen').classList.remove('ordnen');
   S.tab=t; $$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
   ['flow','tox','anti','meas','train','info'].forEach(k=>{ $('#pane-'+k).hidden=k!==t; });
-  $('#viewer').hidden=(t==='train'||t==='info'); if(t==='train'||t==='info') stopPlay();
+  const ohne=t==='train'||t==='info'||t==='meas'; $('#viewer').hidden=ohne; if(ohne) stopPlay();
   updateViewer(); renderTab(); window.scrollTo({top:0});
 }
 function applyLoad(l){
@@ -1315,18 +1365,21 @@ function applyLoad(l){
 }
 document.addEventListener('click',e=>{
   const v=e.target.closest('[data-v]'); if(v){ const k=v.dataset.v;
-    if(k==='next'){ playStep(S.step>=9?1:S.step+1); } else if(k==='prev'){ playStep(S.step<=1?9:S.step-1); }
-    else if(k==='play'){ if(S.play) stopPlay(); else startPlay(); }
-    else if(k==='seg'){ const n=+v.dataset.n; if(A.mode==='all'){ stopPlay(); S.step=n; A.f=0; stepChanged(); runAnim('all'); } else playStep(n); }
-    else if(k==='speed'){ A.sp=(A.sp+1)%SPEEDS.length; v.textContent='Tempo '+SPEEDNAME[A.sp]; }
-    else if(k==='fold'){ const c=$('#viewer').classList.toggle('collapsed'); v.setAttribute('aria-pressed',c); v.textContent=c?'▼':'▲'; }
+    if(k==='next'){ playStep(S.step>=9?1:S.step+1); zeigBuehne(); } else if(k==='prev'){ playStep(S.step-1); }
+    else if(k==='play'){ if(A.mode==='all'&&S.play) stopPlay(); else { startPlay(); zeigBuehne(); } }
+    else if(k==='seg'){ if(zieh.gerade) return; const n=+v.dataset.n; if(A.mode==='all'){ stopPlay(); S.step=n; A.f=0; stepChanged(); runAnim('all'); } else playStep(n); }
+    else if(k==='speed'){ A.sp=(A.sp+1)%SPEEDS.length; $('#tempo').textContent=SPEEDNAME[A.sp]; }
+    else if(k==='a3d'||k==='a2d') ansicht(k==='a3d'?'3d':'2d');
+    else if(k==='text'){ const an=v.getAttribute('aria-pressed')!=='true'; v.setAttribute('aria-pressed',an); if(sz) sz.beschriftung(an); const lb=$('#schema .lbls'); if(lb) lb.style.display=an?'':'none'; }
+    else if(k==='gross') gross(!$('#vbox').classList.contains('gross'));
+    else if(sz&&k==='plus') sz.zoom(1.3); else if(sz&&k==='minus') sz.zoom(1/1.3); else if(sz&&k==='zurueck') sz.zurueck();
     return; }
   const tb=e.target.closest('.tab'); if(tb){ showTab(tb.dataset.tab); return; }
   const a=e.target.closest('[data-act]'); if(!a) return; const act=a.dataset.act;
   switch(act){
-    case 'step': playStep(+a.dataset.n); if(a.dataset.n!=='0') window.scrollTo({top:0,behavior:reduceMotion()?'auto':'smooth'}); break;
-    case 'playall': window.scrollTo({top:0}); stopPlay(); S.step=1; A.f=0; stepChanged(); runAnim('all'); break;
-    case 'poison': S.poison=a.dataset.id||null; S.timing=0; stopPlay(); S.step=S.poison?POI[S.poison].step:0; A.f=S.step?0:1; updateViewer(); renderTab(); if(S.step) runAnim('one'); break;
+    case 'step': playStep(+a.dataset.n); zeigBuehne(); break;
+    case 'ordstart': S.poison=S.anti=null; ordStart(); break; case 'ordk': ordWahl(a); break; case 'ordende': S.ord=null; showTab('flow'); break;
+    case 'poison': S.poison=a.dataset.id||null; S.anti=null; S.timing=0; stopPlay(); S.step=S.poison?POI[S.poison].step:0; A.f=S.step?0:1; updateViewer(); renderTab(); if(S.step) runAnim('one'); if(window.innerWidth<980) zeigBuehne(); break;
     case 'dose': S.dose=+a.dataset.n; updateViewer(); renderTab(); break;
     case 'anti': S.anti=a.dataset.id||null; S.timing=0; if(S.anti&&S.poison){ const r=RATE[S.poison][S.anti]; } updateViewer(); renderTab(); break;
     case 'timing': S.timing=+a.dataset.n; updateViewer(); renderTab(); break;
@@ -1353,10 +1406,56 @@ document.addEventListener('input',e=>{
 });
 let rsz=null; window.addEventListener('resize',()=>{ clearTimeout(rsz); rsz=setTimeout(fillCharts,120); });
 
+/* =============== Reihenfolge üben =============== */
+const ORDTIPP=['Wie kommt das Signal im Endknöpfchen an?','Welche Ionenkanäle öffnen sich, wenn die Membran des Endknöpfchens depolarisiert wird?','Was löst das eingeströmte Ca²⁺ im Endknöpfchen aus?','Was passiert mit dem Inhalt der Vesikel?','Wie gelangt das ACh hinüber zur Muskelmembran?','Was macht ACh, wenn es die Muskelmembran erreicht?','Was bewirkt der Na⁺-Einstrom an der Muskelmembran?','Wie wird das Signal wieder beendet?','Was geschieht mit den Bruchstücken?'];
+function ordStart(){ const l=STEPS.map(s=>s.n); do{ for(let i=8;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [l[i],l[j]]=[l[j],l[i]]; } }while(l.filter((n,i)=>n===i+1).length>1);
+  stopPlay(); S.ord={l,n:0,f:0,tipp:''}; S.step=0; A.f=1; if(S.ansicht==='2d'&&sz) ansicht('3d'); $('#rahmen').classList.add('ordnen'); updateViewer(); renderOrdnen(); zeigBuehne(); }
+function renderOrdnen(){ const o=S.ord, fertig=o.n>=9;
+  $('#pane-flow').innerHTML=`<div class="card"><h2>Reihenfolge üben</h2>${fertig?`<div class="fb ok"><b>Geschafft!</b> Alle neun Schritte stimmen${o.f?`, mit ${o.f} ${o.f===1?'Fehlversuch':'Fehlversuchen'}. Schaffst du es ganz ohne?`:' – ohne einen einzigen Fehler.'}</div>`:`<p class="lead" style="margin:0">Tippe an, was als Nächstes passiert (Schritt ${o.n+1} von 9).</p>`}<div role="status" class="ordtipp">${o.tipp?`<div class="fb tip">${o.tipp}</div>`:''}</div>
+  <div class="ordliste">${(fertig?STEPS.map(s=>s.n):o.l.slice().sort((a,b)=>(a<=o.n?a:99)-(b<=o.n?b:99))).map(n=>n<=o.n?`<div class="ordk ok"><span class="z">${n}</span><span>${esc(STEPS[n-1].t)}</span></div>`:`<button type="button" class="ordk" data-act="ordk" data-n="${n}"><span class="z">?</span><span>${esc(STEPS[n-1].t)}</span></button>`).join('')}</div>
+  <div class="btnrow">${fertig?'<button type="button" class="btn primary" data-act="ordstart">Noch einmal</button>':''}<button type="button" class="btn" data-act="ordende">Zurück zum Ablauf</button></div></div>`; }
+function ordWahl(b){ const o=S.ord, n=+b.dataset.n; if(n===o.n+1){ o.n=n; o.tipp=''; playStep(n); renderOrdnen(); const w=$('.ordk[data-act]')||$('[data-act="ordstart"]'); if(w) w.focus({preventScroll:true}); } else { o.f++; o.tipp='Noch nicht. '+ORDTIPP[o.n]; updateViewer(); renderOrdnen(); const w=$(`.ordk[data-n="${n}"]`); w.classList.add('falsch'); w.focus({preventScroll:true}); } }
+
+/* =============== 3D-Bühne =============== */
+let sz=null;
+function zeigBuehne(){ if($('#vbox').classList.contains('gross')) return; const r=$('#viewer').getBoundingClientRect(); if(r.top<40||r.bottom>window.innerHeight) $('#viewer').scrollIntoView({block:'start',behavior:reduceMotion()?'auto':'smooth'}); }
+function ansicht(a){ S.ansicht=a; $('#buehne').hidden=a!=='3d'; $('#schemaHost').hidden=a==='3d'; $('[data-v="a3d"]').setAttribute('aria-pressed',a==='3d'); $('[data-v="a2d"]').setAttribute('aria-pressed',a==='2d'); frame(); }
+function gross(an){ const b=$('#vbox'); b.classList.toggle('gross',an); $('[data-v="gross"]').setAttribute('aria-pressed',an); document.documentElement.style.overflow=an?'hidden':''; if(an&&b.requestFullscreen) b.requestFullscreen().catch(()=>{}); else if(!an&&document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&$('#vbox').classList.contains('gross')) gross(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#vbox').classList.contains('gross')) gross(false); if($('#viewer').hidden||S.ord||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if(e.key==='ArrowRight') playStep(S.step>=9?1:S.step+1); else if(e.key==='ArrowLeft'&&S.step>0) playStep(S.step-1); });
+/* Mit dem Finger über die Schrittleiste ziehen: vor- und zurückspulen */
+const zieh={an:false,gerade:false,x:0};
+(function(){ const h=$('#segs'); h.addEventListener('pointerdown',e=>{ zieh.an=true; zieh.gerade=false; zieh.x=e.clientX; });
+  window.addEventListener('pointermove',e=>{ if(!zieh.an) return; if(!zieh.gerade&&Math.abs(e.clientX-zieh.x)<7) return; if(!zieh.gerade){ zieh.gerade=true; stopPlay(); }
+    const b=$$('.sg',h).map(x=>x.getBoundingClientRect()); let i=b.findIndex(r=>e.clientX<=r.right); if(i<0) i=8; const neu=i+1!==S.step; S.step=i+1; A.f=clamp((e.clientX-b[i].left)/b[i].width,0,1); if(neu) stepChanged(); else frame(); });
+  const aus=()=>{ zieh.an=false; setTimeout(()=>{ zieh.gerade=false; },0); }; window.addEventListener('pointerup',aus); window.addEventListener('pointercancel',aus); })();
+/* Messgerät: Potenzialverlauf passend zum gezeigten Augenblick */
+const mgC={};
+function mgVerlauf(sig){ if(!sig.mg){ const sp=x=>x<0?0:(x<0.4?x/0.4:Math.exp(-(x-0.4)/0.8)); sig.mg=sig.t.map((tm,i)=>{ let v=VR+vdisp(sig.V[i]); if(sig.apT!=null){ const x=tm-sig.apT; if(x>=0&&x<6) v=Math.max(v,VR+112*Math.max(0,sp(x))-4*clamp((x-1.2)/1.5,0,1)*(x<3?1:0)); } return v; }); } return sig.mg; }
+function mgZeit(k,f,sig){ const ap=sig.apT!=null?sig.apT:7, on=2.75; if(k===1) return lp(.8,2.45,f); if(k===2) return lp(2.45,3.6,f); if(k===3) return lp(3.6,5,f); if(k<6) return on; if(k===6) return lp(on,on+(ap-on)*.7,sg(f,.45,1)); if(k===7) return f<.42?lp(on+(ap-on)*.7,ap,f/.42):lp(ap,ap+3.2,sg(f,.42,.85)); if(k===8) return lp(ap+3.2,24,f); return 26; }
+function messgeraet(){ const k=S.step, el=$('#messgeraet'); el.style.visibility=k===0?'hidden':''; if(k===0) return; const sig=curSig(), vor=k<=3, c=$('#mgBild'), w=c.clientWidth, h=c.clientHeight; if(!w) return; const d=Math.min(2,window.devicePixelRatio||1); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); }
+  const g=c.getContext('2d'); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); const D=vor?sig.pre:mgVerlauf(sig), t0=vor?.6:2, T=vor?6:18, tz=mgZeit(k,A.f,sig), xs=t=>4+(w-10)*(t-t0)/(T-t0), ys=v=>h-5-(v+90)/140*(h-10);
+  g.lineWidth=1; g.strokeStyle='#d9e4de'; [-80,0].forEach(v=>{ g.beginPath(); g.moveTo(0,ys(v)); g.lineTo(w,ys(v)); g.stroke(); }); if(!vor){ g.setLineDash([5,4]); g.strokeStyle='#c4291f'; g.lineWidth=1.4; g.beginPath(); g.moveTo(0,ys(THR_MV)); g.lineTo(w,ys(THR_MV)); g.stroke(); g.setLineDash([]); if(w>150){ g.fillStyle='#b3201a'; g.font='600 11px system-ui,sans-serif'; g.textAlign='right'; g.fillText('Schwelle',w-3,ys(THR_MV)-4); } }
+  g.strokeStyle='#e07a00'; g.lineWidth=2.6; g.lineJoin='round'; g.beginPath(); let v=D[0], lx=0; sig.t.forEach((t,i)=>{ if(t<t0||t>Math.min(tz,T)) return; v=D[i]; lx=xs(t); g.lineTo(lx,ys(v)); }); g.stroke(); g.fillStyle='#0c3d31'; g.beginPath(); g.arc(Math.max(4,lx),ys(v),4.2,0,7); g.fill();
+  const n=vor?'Endknöpfchen':'Muskelmembran', z=Math.round(v/5)*5+' mV'; if(mgC.n!==n) $('#mgName').textContent=mgC.n=n; if(mgC.z!==z) $('#mgWert').textContent=mgC.z=z.replace('-','−'); }
+const GKURZ={TTX:'Tetrodotoxin',CTX:'ω-Conotoxin',MG:'Mg²⁺ konkurriert',BoNT:'Botulinumtoxin',CUR:'Curare',BGT:'α-Bungarotoxin',SUX:'Succinylcholin',OP:'Organophosphat'}, AKURZ={NEO:'Neostigmin',OXI:'Obidoxim',AS:'Antikörper',CAL:'zusätzliches Ca²⁺'};
+function lage(){ const sig=curSig(), G=gaugeEnds(sig), P=pa(); return {st:sig.st,gift:S.poison,gegen:S.anti,E:P.E,R:1-P.recBlock,pegel:S.step?gaugeAt(S.step,A.f,G):0.04,feuert:G.fire,einmal:sig.plateau&&sig.fired,dauer:sig.plateau,giftText:S.poison?GKURZ[S.poison]:'',gegenText:S.anti?AKURZ[S.anti]:''}; }
+(function buehne(){
+  try{ if(!window.THREE||!window.SynapsenSzene) throw 0; sz=SynapsenSzene($('#szene'),$('#szTexte')); }catch(e){ sz=null; $('#ansichtWahl').hidden=true; S.ansicht='2d'; return; }
+  sz.auf('teil',t=>{ const i=$('#teilinfo'); i.hidden=!t; if(t) i.innerHTML=`<b>${esc(t[0])}</b>${esc(t[1]||'')}`; }); sz.auf('ansicht',a=>{ $('#ansichtZurueck').hidden=!a; });
+  let zuletzt=performance.now(), sicht=true, langsam=0, bilder=0, aufl=Math.min(2,window.devicePixelRatio||1), ruhe=0, altK=-1; if(window.IntersectionObserver) new IntersectionObserver(e=>{ sicht=e[0].isIntersecting; }).observe($('#buehne'));
+  function bild(jetzt){ requestAnimationFrame(bild); if(!sicht||S.ansicht!=='3d'||$('#viewer').hidden){ zuletzt=jetzt; return; } if(!S.play&&!zieh.an&&(ruhe^=1)) return; const roh=(jetzt-zuletzt)/1000, dt=Math.min(.1,roh); zuletzt=jetzt; const still=reduceMotion();
+    if(altK!==S.step){ altK=S.step; sz.zurueck(); } const m=$('#messgeraet'); sz.sperre(S.step&&!S.ord?m.offsetWidth+10:0,m.offsetHeight+10);
+    sz.zeichne(S.step,S.step?A.f:0,lage(),still?0:jetzt/1000,dt,still||zieh.gerade); if(!S.ord) messgeraet();
+    /* langsame Geräte: Auflösung senken statt ruckeln */
+    if(S.play&&roh<1){ bilder++; if(roh>.045) langsam++; if(bilder>=40){ if(langsam>24&&aufl>.8){ aufl=Math.max(.75,aufl*.7); sz.aufloesung(aufl); } bilder=langsam=0; } } }
+  requestAnimationFrame(bild);
+})();
+
 /* =============== Start =============== */
 (function init(){
   $('#schemaHost').innerHTML=buildSchema();
-  showTab('flow');
+  ansicht(S.ansicht); showTab('flow');
 })();
 })();
 </script>
