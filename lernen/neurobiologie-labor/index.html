@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neurobiologie-Labor 3D</title>
+<meta name="description" content="Acht drehbare 3D-Modelle zur Neurobiologie: Nervenzelle, Ruhepotenzial, Aktionspotenzial, Erregungsleitung, Synapse, Muskel, Verrechnung und neuroaktive Stoffe, Schritt für Schritt erklärt.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script src="../lehrkraft.js"></script>
+<script>try{var d=localStorage.getItem('lehrraum-design');if(d==='hell'||d==='dunkel')document.documentElement.setAttribute('data-design',d)}catch(e){}</script>
+<style>
+:root{--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;--radius:.75rem;--radius-gross:1.1rem;color-scheme:light;--tuerkis:#ff8a14;--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.84);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.13);--text:#0c3d31;--text-2:#4f635c;--haarlinie:rgb(15 92 71/.12);--linie-stark:#a3b8ae;--verweis:#0f5c47;--akzent:#0f5c47;--akzent-schwebe:#0a4636;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--signal-rot:#d92d20;--linien:#0c3d31;--schwelle:#b85c00;
+--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.06);--schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.2);
+--buehne:radial-gradient(120% 90% at 42% 30%,#fdfefd 0,#edf4f1 45%,#d3e3dc 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]){color-scheme:dark;--tuerkis:#ff8a14;--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(10 44 35/.84);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.15);--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.12);--linie-stark:#5b937f;--verweis:#ffb067;--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#4a2e12;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--signal-rot:#ff7d6e;--linien:#e6f4ee;--schwelle:#ffb067;
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--buehne:radial-gradient(120% 90% at 42% 30%,#1a5444 0,#0b2f26 48%,#041813 100%)}}
+:root[data-design=dunkel]{color-scheme:dark;--tuerkis:#ff8a14;--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(10 44 35/.84);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.15);--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.12);--linie-stark:#5b937f;--verweis:#ffb067;--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#4a2e12;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--signal-rot:#ff7d6e;--linien:#e6f4ee;--schwelle:#ffb067;
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--buehne:radial-gradient(120% 90% at 42% 30%,#1a5444 0,#0b2f26 48%,#041813 100%)}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--seite);color:var(--text);font:1rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.nurlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.kopf{flex:none;display:flex;align-items:center;gap:.4rem;height:3.25rem;padding:0 .5rem}
+.kopf>a{display:inline-flex;align-items:center;gap:.15rem;min-height:2.5rem;padding:0 .8rem 0 .3rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.kopf>a:hover{background:var(--schwebe)}
+.kopf svg{width:1.3rem;height:1.3rem;flex:none}
+.modrahmen{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;display:flex}
+.modrahmen::-webkit-scrollbar{display:none}
+.module{display:flex;gap:.1rem;padding:.2rem;border-radius:999px;background:var(--flaeche-2);margin:0 auto}
+.module button{min-height:2.35rem;padding:0 .8rem;border:0;border-radius:999px;background:transparent;color:var(--text-2);font-weight:500;font-size:.9375rem;white-space:nowrap;cursor:pointer}
+.module button:hover{background:var(--schwebe)}
+.module button[aria-selected=true]{background:var(--akzent);color:var(--akzent-text);font-weight:600;box-shadow:var(--schatten-klein)}
+.rund{flex:none;width:2.75rem;height:2.75rem;border-radius:999px;border:0;background:transparent;color:var(--verweis);display:grid;place-items:center;cursor:pointer}
+.rund:hover{background:var(--schwebe)}.rund:active{transform:scale(.95)}
+
+.app{flex:1;min-height:0;display:flex;gap:.5rem;padding:0 .5rem .5rem}
+.buehne{flex:1;min-width:0;display:flex;flex-direction:column;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);overflow:hidden}
+.ansicht{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--buehne)}
+.ansicht canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;transition:opacity .45s}
+.ansicht canvas:active{cursor:grabbing}
+.ansicht.laedt canvas,.ansicht.laedt .beschriftungen{opacity:0}
+.ansicht::after{content:'Modell wird gebaut …';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--text-2);font-weight:500;opacity:0;pointer-events:none}
+.ansicht.laedt::after{opacity:1}
+.beschriftungen{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.linien{position:absolute;inset:0;width:100%;height:100%}
+.linien line{stroke:var(--linien);stroke-width:1.6;stroke-linecap:round}
+.linien circle{fill:var(--linien);stroke:var(--flaeche);stroke-width:1.5}
+.lbl{position:absolute;left:0;top:0;will-change:transform;pointer-events:auto;white-space:nowrap;min-height:2rem;padding:.1rem .7rem;border-radius:999px;border:1px solid var(--haarlinie);background:var(--glas);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--schatten-klein);font-size:.875rem;font-weight:600;color:var(--text);cursor:pointer}
+.lbl.zone{background:var(--akzent-hell);border-color:var(--tuerkis)}
+.lbl.an,.lbl:hover{border-color:var(--tuerkis);box-shadow:0 0 0 2px var(--tuerkis)}
+.legende{position:absolute;left:.5rem;top:.5rem;display:flex;flex-wrap:wrap;gap:.3rem;max-width:calc(100% - 7.5rem);pointer-events:none}
+.legende .chip{display:inline-flex;align-items:center;min-height:1.8rem;padding:0 .65rem;border-radius:999px;background:var(--glas);border:1px solid var(--haarlinie);font-size:.8125rem;font-weight:600}
+.legende i{width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem}
+.oben{position:absolute;right:.4rem;top:.4rem;display:flex;gap:.25rem}
+.unten{position:absolute;left:.4rem;bottom:.4rem;display:flex;align-items:center;gap:.2rem;padding:.1rem .8rem .1rem .1rem;border-radius:999px}
+.glas{background:var(--glas);border:1px solid var(--haarlinie);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--schatten-klein)}
+.oben .rund{width:2.5rem;height:2.5rem}
+.oben svg,.unten svg{width:1.2rem;height:1.2rem}
+#namen[aria-pressed=false]{opacity:.55}
+.unten .rund{width:2.5rem;height:2.5rem}
+#pause .weiterlauf{display:none}#pause.steht .weiterlauf{display:block}#pause.steht .halt{display:none}
+.unten input{width:6.5rem;height:2.5rem;margin:0;accent-color:var(--akzent)}
+.unten #tempoAus{min-width:2.9em;min-height:2.5rem;padding:0;border:0;background:transparent;cursor:pointer;font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
+.geste{position:absolute;right:.75rem;bottom:.6rem;font-size:.8125rem;color:var(--text-2);pointer-events:none}
+.infokarte{position:absolute;left:.5rem;bottom:.5rem;z-index:2;max-width:min(27rem,calc(100% - 1rem));padding:.85rem 3rem .9rem 1rem;border-radius:var(--radius-gross);background:var(--flaeche);border:1px solid var(--haarlinie);box-shadow:var(--schatten-hoch)}
+.infokarte h3{margin:0 0 .2rem;font-size:1rem}
+.infokarte p{margin:0;font-size:.9375rem;line-height:1.45}
+.infokarte .rund{position:absolute;right:.3rem;top:.3rem;width:2.5rem;height:2.5rem}
+.fehlschlag{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:2rem;text-align:center;color:var(--text-2)}
+
+.messleiste{flex:none;border-top:1px solid var(--haarlinie);padding:.55rem .75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem;background:var(--flaeche);max-height:46%;overflow-y:auto}
+.wert span{display:block;font-size:.75rem;color:var(--text-2);font-weight:500;white-space:nowrap}
+.wert strong{font-size:1.25rem;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wert strong.klein{font-size:1rem}
+.wert.fix strong{display:inline-block;min-width:4.6rem}
+.wert.fix.breit strong{min-width:8.6rem}
+.oszi{width:15rem;height:4.6rem;border-radius:var(--radius);background:var(--flaeche-2);display:block;flex:none}
+.oszi.gross{width:min(24rem,44%);height:6.6rem}
+.oszi.mittel{width:min(20rem,36%);height:6.2rem}
+.oszi.zieh{cursor:ew-resize;touch-action:none}
+.regler{display:flex;align-items:center;gap:.55rem;flex:1 1 14rem;font-size:.9375rem}
+.regler label{white-space:nowrap}
+.regler input{flex:1;min-width:5rem;height:2.5rem;margin:0;accent-color:var(--akzent)}
+.regler output{min-width:5.6em;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.knopf{min-height:2.6rem;padding:.35rem 1.05rem;border-radius:999px;border:0;background:var(--flaeche-2);color:var(--text);font-weight:600;font-size:.9375rem;cursor:pointer}
+.knopf:hover{background:var(--druecken)}.knopf:active{transform:scale(.97)}
+.knopf[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.wahl{min-height:2.6rem;padding:.35rem .8rem;border:0;border-radius:999px;background:var(--flaeche-2);font-weight:600;font-size:.9375rem;max-width:15rem;color:var(--text)}
+.wahl:disabled{opacity:.55}
+.info{font-size:.9375rem;line-height:1.5;padding:.75rem .9rem;border-radius:var(--radius);background:var(--flaeche-2);margin:1rem 0 0}
+
+.feld{flex:none;width:clamp(19.5rem,29vw,27rem);display:flex;flex-direction:column;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);overflow:hidden}
+.reiterrahmen{padding:.5rem .5rem 0}
+.reiter{display:flex;gap:.15rem;padding:.2rem;border-radius:999px;background:var(--flaeche-2)}
+.reiter button{flex:1 1 auto;min-height:2.25rem;border:0;border-radius:999px;background:transparent;color:var(--text-2);font-weight:500;font-size:.875rem;cursor:pointer;padding:0 .4rem;white-space:nowrap}
+.reiter button[aria-selected=true]{background:var(--flaeche-hoch);color:var(--text);font-weight:600;box-shadow:var(--schatten-klein)}
+.seite{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.9rem 1.1rem 1.1rem;display:none}
+.seite.an{display:block}
+.stand{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:var(--text-2);margin-bottom:.35rem}
+.stand b{color:var(--text);background:var(--akzent-hell);border-radius:999px;padding:.12rem .6rem;font-weight:600}
+.seite h2{font-size:1.3rem;line-height:1.2;margin:0 0 .55rem;text-wrap:balance}
+.seite p{margin:0 0 .75rem}
+.schritttext{line-height:1.55}
+.schritttext ol{margin:.1rem 0 .75rem;padding-left:1.25rem}
+.schritttext li{margin-bottom:.35rem}
+.hinweis{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--flaeche-2);font-size:.875rem;line-height:1.45;color:var(--text)}
+.hinweis strong{display:block;margin-bottom:.1rem}
+.livebox{margin:0 0 .85rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.livebox b{display:block;font-size:.9375rem;margin-bottom:.1rem}
+.livebox span{font-size:.9375rem;line-height:1.45;display:block}
+.kleintitel{margin:1.1rem 0 .4rem;font-size:.875rem;font-weight:600;color:var(--text-2)}
+.kleintitel:first-child{margin-top:0}
+.liste{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);overflow:hidden}
+.liste button{display:flex;align-items:center;width:100%;min-height:2.75rem;padding:.55rem 1rem;border:0;border-top:1px solid var(--haarlinie);background:transparent;text-align:left;cursor:pointer;font-weight:500}
+.liste button:first-child{border-top:0}
+.liste button:hover{background:var(--schwebe)}
+.liste button::after{content:'›';margin-left:auto;padding-left:.75rem;color:var(--linie-stark);font-size:1.3rem;line-height:1}
+.liste button i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.7rem;flex:none}
+.tabelle{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);overflow:hidden;font-size:.9375rem}
+.tabelle th,.tabelle td{padding:.5rem .7rem;text-align:left;border-top:1px solid var(--haarlinie)}
+.tabelle tr:first-child th{border-top:0;background:var(--flaeche-2);font-weight:600;font-size:.8125rem;color:var(--text-2)}
+.tabelle td.z,.tabelle th.z{font-variant-numeric:tabular-nums;text-align:right}
+.liste+div,.liste+.kleintitel,.tabelle+.kleintitel{margin-top:1.1rem}
+.grenzen{margin:0;padding-left:1.15rem}
+.grenzen li{margin-bottom:.55rem;font-size:.9375rem}
+.steuerung{flex:none;display:flex;align-items:center;gap:.4rem;padding:.5rem;border-top:1px solid var(--haarlinie)}
+.steuerung .primaer{background:var(--akzent);color:var(--akzent-text);min-height:2.9rem;padding:.4rem 1.3rem}
+.steuerung .primaer:hover{background:var(--akzent-schwebe)}
+.steuerung .knopf:disabled{opacity:.4;cursor:default;transform:none}
+.steuerung #zurueck{min-height:2.9rem;padding:.4rem .9rem}
+.punkte{flex:1;display:flex;justify-content:center;min-width:0}
+.punkte button{flex:0 1 1.25rem;min-width:.7rem;height:2.9rem;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.punkte button::before{content:'';width:.5rem;height:.5rem;border-radius:999px;background:var(--linie-stark);transition:width .2s,background .2s}
+.punkte .war::before{background:var(--akzent)}
+.punkte .jetzt::before{width:1.05rem;background:var(--tuerkis)}
+body.ohne3d .messleiste,body.ohne3d .unten,body.ohne3d .oben,body.ohne3d .geste{display:none}
+body.ohne3d #s-extra [data-teil]{cursor:default}
+@media (min-width:1500px){html{font-size:112.5%}}
+@media (max-width:820px),(orientation:portrait){
+  .app{flex-direction:column;gap:.4rem;padding:0 .4rem .4rem}
+  .buehne{flex:none;height:55%}
+  .feld{width:auto;flex:1;min-height:0}
+  .messleiste{gap:.3rem .8rem;padding:.4rem .55rem;max-height:45%}
+  .messleiste .knopf,.messleiste .wahl{min-height:2.5rem;padding:.3rem .85rem;font-size:.875rem}
+  .messleiste .wert strong{font-size:1rem}
+  .oszi,.oszi.gross,.oszi.mittel{width:100%;height:4.6rem}
+  .regler{flex:1 1 9rem;font-size:.875rem}
+  .lbl{font-size:.75rem;min-height:1.75rem;padding:.05rem .55rem}
+  .legende .chip{font-size:.75rem;min-height:1.6rem;padding:0 .5rem}
+  .module{margin:0}
+  .geste{display:none}
+  .messleiste .oszi{order:-2}.messleiste .knopf,.messleiste .regler,.messleiste .wahl{order:-1}
+}
+@media (min-width:600px) and (orientation:portrait){.oszi.gross,.oszi.mittel{width:min(24rem,48%)}}
+@media (max-width:560px){
+  .kopf>a span{display:none}.kopf>a{padding:0 .3rem}
+  .buehne{height:58%}
+  .messleiste{max-height:40%}
+  .unten input{display:none}.unten{padding-right:.5rem}
+  .oben{top:auto;bottom:.4rem}
+  .legende{left:0;top:0;max-width:100%;padding:.35rem .4rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
+  .legende::-webkit-scrollbar{display:none}
+  .legende .chip{flex:none;font-size:.6875rem;min-height:1.4rem}
+  .legende i{width:.65rem;height:.65rem;margin-right:.3rem}
+  .lbl{font-size:.6875rem;min-height:1.5rem;padding:0 .45rem}
+  .oszi,.oszi.gross,.oszi.mittel{height:4.1rem}
+  .infokarte{z-index:3}
+}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Lernangebote</span></a>
+  <h1 class="nurlesen">Neurobiologie-Labor 3D</h1>
+  <div class="modrahmen"><nav class="module" role="tablist" aria-label="Thema wählen">
+    <button type="button" role="tab" data-mod="nz" aria-selected="true">Nervenzelle</button>
+    <button type="button" role="tab" data-mod="rp" aria-selected="false">Ruhepotenzial</button>
+    <button type="button" role="tab" data-mod="ap" aria-selected="false">Aktionspotenzial</button>
+    <button type="button" role="tab" data-mod="ew" aria-selected="false">Erregungsleitung</button>
+    <button type="button" role="tab" data-mod="sy" aria-selected="false">Synapse</button>
+    <button type="button" role="tab" data-mod="mk" aria-selected="false">Muskel</button>
+    <button type="button" role="tab" data-mod="vr" aria-selected="false">Verrechnung</button>
+    <button type="button" role="tab" data-mod="na" aria-selected="false">Stoffe</button>
+  </nav></div>
+  <button class="rund" id="design" type="button" aria-label="Hell oder dunkel umschalten" title="Hell/Dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+</header>
+
+<main class="app">
+  <section class="buehne" aria-label="3D-Modell">
+    <div class="ansicht laedt" id="ansicht">
+      <canvas id="gl" aria-label="3D-Modell: mit Finger oder Maus drehen, mit zwei Fingern oder dem Mausrad zoomen"></canvas>
+      <div class="beschriftungen" id="beschriftungen"></div>
+      <div class="legende" id="legende" hidden></div>
+      <div class="oben">
+        <button class="rund glas" id="namen" type="button" aria-pressed="true" aria-label="Beschriftungen zeigen" title="Beschriftungen ein/aus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9l7 7-7 7H4z"/><path d="M8 12h4"/></svg></button>
+        <button class="rund glas" id="zentrieren" type="button" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2"/></svg></button>
+      </div>
+      <div class="unten glas">
+        <button class="rund" id="pause" type="button" aria-label="Anhalten"><svg class="halt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="weiterlauf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+        <label for="tempo" class="nurlesen">Tempo</label><input type="range" id="tempo" min="0.1" max="2" step="0.1" value="1"><button type="button" id="tempoAus" title="Tempo wechseln" aria-label="Tempo wechseln">1×</button>
+      </div>
+      <div class="geste" id="geste">Ziehen: drehen · Mausrad oder zwei Finger: zoomen · Antippen: erklären</div>
+      <div class="infokarte" id="infokarte" hidden role="status">
+        <h3 id="infotitel"></h3><p id="infotext"></p>
+        <button class="rund" id="infozu" type="button" aria-label="Erklärung schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="fehlschlag" id="fehlschlag"></div>
+    </div>
+    <div class="messleiste" id="rpleiste" hidden>
+      <div class="wert"><span>Membranpotenzial</span><strong id="vAnz">0 mV</strong></div>
+      <canvas class="oszi" id="oszi" aria-label="Spannungsverlauf der letzten Sekunden"></canvas>
+      <div class="wert" id="ladBox"><span>Ladungen außen · innen (Modell)</span><strong class="klein" id="ladAnz">–</strong></div>
+      <div class="wert" id="naiBox" hidden><span>Na⁺ innen (Richtwert)</span><strong class="klein" id="naiAnz">15 mmol/l</strong></div>
+      <div class="regler" id="naBox" hidden>
+        <label for="naAussen">Na⁺ außen</label>
+        <input type="range" id="naAussen" min="145" max="440" step="5" value="145">
+        <output id="naAus" for="naAussen">145 mmol/l</output>
+      </div>
+      <button class="knopf" id="atpKnopf" type="button" aria-pressed="false" hidden>ATP fehlt</button>
+      <button class="knopf" id="freiKnopf" type="button" aria-pressed="false" hidden>Membran frei durchlässig (außer A⁻)</button>
+      <button class="knopf leise" id="expZurueck" type="button" hidden>Ausgangswerte</button>
+    </div>
+    <div class="messleiste" id="apleiste" hidden>
+      <canvas class="oszi gross" id="apOszi" tabindex="0" role="slider" aria-label="Spannungsverlauf: ziehen, um den Ablauf zu durchfahren"></canvas>
+      <div class="wert fix"><span>Zeit</span><strong class="klein" id="apZeitAnz">0,50 ms</strong></div>
+      <div class="wert fix"><span>Membranpotenzial</span><strong id="apV">−70 mV</strong></div>
+      <div class="wert fix breit"><span>Phase</span><strong class="klein" id="apPhase">Ruhepotenzial</strong></div>
+      <div class="wert fix"><span>Aktivierungstore offen</span><strong class="klein" id="apTorAnz">2 %</strong></div>
+      <div class="wert fix"><span>Na⁺-Kanäle leitend</span><strong class="klein" id="apNaAnz">0 %</strong></div>
+      <div class="wert fix"><span>K⁺-Kanäle leitend</span><strong class="klein" id="apKAnz">0 %</strong></div>
+      <div class="wert" id="apFreq" hidden><span>Frequenz</span><strong class="klein" id="apFreqAnz">–</strong></div>
+      <div class="regler" id="apStaerkeBox" hidden>
+        <label for="apStaerke">Reizstärke</label>
+        <input type="range" id="apStaerke" min="0" max="400" step="5" value="150">
+        <output id="apStaerkeAus" for="apStaerke">150 %</output>
+      </div>
+      <div class="regler" id="apDauerBox" hidden>
+        <label for="apDauer">Reizdauer</label>
+        <input type="range" id="apDauer" min="0.1" max="4" step="0.1" value="0.5">
+        <output id="apDauerAus" for="apDauer">0,5 ms</output>
+      </div>
+      <div class="regler" id="apAbstandBox" hidden>
+        <label for="apAbstand">Abstand</label>
+        <input type="range" id="apAbstand" min="0.5" max="12" step="0.5" value="3">
+        <output id="apAbstandAus" for="apAbstand">3 ms</output>
+      </div>
+      <button class="knopf" id="apPolung" type="button" hidden>Polung: depolarisierend</button>
+      <button class="knopf" id="apAusloesen" type="button" hidden>Reiz auslösen</button>
+      <button class="knopf" id="apDoppel" type="button" hidden>Doppelreiz auslösen</button>
+      <button class="knopf" id="apDauerreiz" type="button" aria-pressed="false" hidden>Dauerreiz</button>
+      <button class="knopf" id="apPlay" type="button" aria-pressed="false" hidden>Ablauf abspielen</button>
+    </div>
+    <div class="messleiste" id="ewleiste" hidden>
+      <div class="wert"><span>Modellzeit</span><strong class="klein" id="ewZeitAnz">0,0 ms</strong></div>
+      <canvas class="oszi gross" id="ewOszi" aria-label="Membranpotenzial entlang des Axons"></canvas>
+      <div class="wert" id="ewZeiten" hidden><span>Messstelle 1 → 4 · oben / unten</span><strong class="klein" id="ewZeitenAnz">– / –</strong></div>
+      <div class="regler" id="ewDickeBox" hidden>
+        <label for="ewDicke">Durchmesser oben</label>
+        <input type="range" id="ewDicke" min="5" max="100" step="5" value="10">
+        <output id="ewDickeAus" for="ewDicke">dünn</output>
+      </div>
+      <button class="knopf" id="ewHuelle" type="button" aria-pressed="false" hidden>Hüllscheide entfernen</button>
+      <button class="knopf" id="ewNeu" type="button">Erregung neu auslösen</button>
+    </div>
+    <div class="messleiste" id="syleiste" hidden>
+      <canvas class="oszi gross" id="syOszi" aria-label="EPSP und Acetylcholin über der Zeit"></canvas>
+      <div class="wert" id="syCaW"><span>Ca²⁺ im Endknöpfchen</span><strong class="klein" id="syCaAnz">0 %</strong></div>
+      <div class="wert" id="syAchW"><span>Acetylcholin im Spalt</span><strong class="klein" id="syAchAnz">0 %</strong></div>
+      <div class="wert" id="syOffenW"><span>Na⁺-Kanäle offen</span><strong class="klein" id="syOffenAnz">0 %</strong></div>
+      <div class="wert" id="syEpspW"><span>EPSP</span><strong class="klein" id="syEpspAnz">+0,0 mV</strong></div>
+      <div class="wert"><span>Potenzial postsynaptisch</span><strong class="klein" id="syVAnz">−70 mV</strong></div>
+      <div class="regler" id="syFreqBox" hidden>
+        <label for="syFreq">Frequenz</label>
+        <input type="range" id="syFreq" min="2" max="80" step="2" value="20">
+        <output id="syFreqAus" for="syFreq">20 /s</output>
+      </div>
+      <button class="knopf" id="sySerie" type="button" aria-pressed="true" hidden>Reizserie</button>
+      <button class="knopf" id="syEster" type="button" aria-pressed="true" hidden>Acetylcholinesterase an</button>
+      <button class="knopf leise" id="syEinzel" type="button" hidden>Einzelreiz</button>
+    </div>
+    <div class="messleiste" id="mkleiste" hidden>
+      <canvas class="oszi gross" id="mkOszi" aria-label="Ca2+-Konzentration und Kontraktionskraft über der Zeit"></canvas>
+      <div class="wert" id="mkEpW"><span>Potenzial an der Endplatte</span><strong class="klein" id="mkEpAnz">−90 mV</strong></div>
+      <div class="wert" id="mkCaW"><span>Ca²⁺ im Cytoplasma</span><strong class="klein" id="mkCaAnz">0 %</strong></div>
+      <div class="wert" id="mkKraftW"><span>Kontraktionskraft</span><strong class="klein" id="mkKraftAnz">0 %</strong></div>
+      <div class="wert" id="mkLenW"><span>Sarkomerlänge</span><strong class="klein" id="mkLenAnz">100 %</strong></div>
+      <div class="regler" id="mkFreqBox" hidden>
+        <label for="mkFreq">Frequenz</label>
+        <input type="range" id="mkFreq" min="2" max="60" step="2" value="10">
+        <output id="mkFreqAus" for="mkFreq">10 /s</output>
+      </div>
+      <button class="knopf" id="mkSerie" type="button" aria-pressed="true" hidden>Reizserie</button>
+      <button class="knopf leise" id="mkEinzel" type="button" hidden>Einzelreiz</button>
+    </div>
+    <div class="messleiste" id="vrleiste" hidden>
+      <canvas class="oszi gross" id="vrOszi" aria-label="Eingänge, Potenzial am Axonhügel und Aktionspotenziale"></canvas>
+      <div class="wert"><span>Potenzial am Axonhügel</span><strong class="klein" id="vrVAnz">−70 mV</strong></div>
+      <div class="wert"><span>Spitzenwert am Axonhügel</span><strong class="klein" id="vrMaxAnz">−70 mV</strong></div>
+      <div class="wert"><span>Verrechnetes Potenzial</span><strong class="klein" id="vrSumAnz">+0,0 mV</strong></div>
+      <div class="wert"><span>Aktionspotenziale an E</span><strong class="klein" id="vrFreqAnz">0 /s</strong></div>
+      <div class="regler" id="vrF1Box" hidden>
+        <label for="vrF1">erregend fern</label>
+        <input type="range" id="vrF1" min="0" max="100" step="5" value="0">
+        <output id="vrF1Aus" for="vrF1">0 /s</output>
+      </div>
+      <div class="regler" id="vrF2Box" hidden>
+        <label for="vrF2">erregend nah</label>
+        <input type="range" id="vrF2" min="0" max="100" step="5" value="0">
+        <output id="vrF2Aus" for="vrF2">0 /s</output>
+      </div>
+      <div class="regler" id="vrFHBox" hidden>
+        <label for="vrFH">hemmend</label>
+        <input type="range" id="vrFH" min="0" max="100" step="5" value="0">
+        <output id="vrFHAus" for="vrFH">0 /s</output>
+      </div>
+      <div class="regler" id="vrAbstBox" hidden>
+        <label for="vrAbst">Abstand</label>
+        <input type="range" id="vrAbst" min="4" max="60" step="2" value="8">
+        <output id="vrAbstAus" for="vrAbst">8 ms</output>
+      </div>
+      <button class="knopf" id="vrR1" type="button" hidden>Reiz fern</button>
+      <button class="knopf" id="vrR2" type="button" hidden>Reiz nah</button>
+      <button class="knopf" id="vrBeide" type="button" hidden>beide gleichzeitig</button>
+      <button class="knopf" id="vrSerie" type="button" hidden>Reizfolge auslösen</button>
+    </div>
+    <div class="messleiste" id="naleiste" hidden>
+      <canvas class="oszi mittel" id="naOszi" aria-label="Potenzial der Zielzelle und Transmitter im Spalt"></canvas>
+      <div class="wert"><span>Transmitter im Spalt</span><strong class="klein" id="naTransAnz">0 %</strong></div>
+      <div class="wert"><span>Rezeptoren aktiviert</span><strong class="klein" id="naRezAnz">0 %</strong></div>
+      <div class="wert"><span>Potenzial der Zielzelle</span><strong class="klein" id="naVAnz">−70 mV</strong></div>
+      <div class="wert"><span>Zustand</span><strong class="klein" id="naFolgeAnz">normal</strong></div>
+      <select class="wahl" id="naStoff" aria-label="Stoff auswählen"></select>
+      <select class="wahl" id="naGegen" aria-label="Gegenmittel auswählen"></select>
+    </div>
+  </section>
+
+  <aside class="feld">
+    <div class="reiterrahmen">
+      <div class="reiter" role="tablist" aria-label="Seitenfeld">
+        <button type="button" role="tab" aria-selected="true" data-seite="s-text">Erklärung</button>
+        <button type="button" role="tab" aria-selected="false" data-seite="s-extra" id="extraReiter">Bauteile</button>
+        <button type="button" role="tab" aria-selected="false" data-seite="s-grenzen">Modellgrenzen</button>
+      </div>
+    </div>
+    <div class="seite an" id="s-text" role="tabpanel">
+      <div class="stand"><b id="phase"></b><span id="zaehler"></span></div>
+      <h2 id="schrittTitel"></h2>
+      <div class="livebox" id="apLive" hidden aria-live="polite"><b id="apLiveTitel"></b><span id="apLiveText"></span></div>
+      <div class="schritttext" id="schrittText"></div>
+      <p class="info" id="naInfo" hidden></p>
+      <div class="hinweis" id="hinweisBox"><strong>Hinweis zum Modell</strong><span id="hinweis"></span></div>
+    </div>
+    <div class="seite" id="s-extra" role="tabpanel"></div>
+    <div class="seite" id="s-grenzen" role="tabpanel">
+      <h2>Was dieses Modell vereinfacht</h2>
+      <ul class="grenzen" id="grenzen"></ul>
+    </div>
+    <footer class="steuerung">
+      <button class="knopf" id="zurueck" type="button" aria-label="Zurück">‹</button>
+      <div class="punkte" id="punkte"></div>
+      <button class="knopf primaer" id="weiter" type="button">Weiter ›</button>
+      <button id="neu" type="button" hidden>Zurücksetzen</button>
+    </footer>
+  </aside>
+</main>
+<script src="three.min.js"></script>
+<script src="kern.js"></script>
+<script src="bau-synapse.js"></script>
+<script src="m-nz.js"></script>
+<script src="m-rp.js"></script>
+<script src="m-ap.js"></script>
+<script src="m-ew.js"></script>
+<script src="m-sy.js"></script>
+<script src="m-mk.js"></script>
+<script src="m-vr.js"></script>
+<script src="m-na.js"></script>
+<script src="textansicht.js"></script>
+<script>if(!window.Labor.kaputt)window.Labor.start()</script>
+<script data-rueckweg>(function(){var m=/[?&]tafel=(frei|[0-9a-f]{8,64})(&|$)/.exec(location.search);if(!m)return;var z=(window.LEHRRAUM_START||'')+'/Lehrraum/#/tafel'+(m[1]==='frei'?'':'?klasse='+m[1]);function los(){var a=document.querySelector('a[href="../"]');if(!a)return;a.href=z;a.setAttribute('aria-label','Zurück zur Tafel');var w=document.createTreeWalker(a,4),t;while((t=w.nextNode()))t.nodeValue=t.nodeValue.replace(/Lernangebote/,'Tafel');a.addEventListener('click',function(e){e.preventDefault();window.close();setTimeout(function(){location.href=z},300)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',los):los()})()</script>
+</body>
+</html>
