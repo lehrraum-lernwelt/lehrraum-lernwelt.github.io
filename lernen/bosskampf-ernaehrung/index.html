@@ -97,8 +97,8 @@ footer{max-width:1100px;margin:0 auto;padding:1rem;color:var(--muted);font-size:
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top">
   <svg class="wave" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0 80 C100 30 200 130 300 80 S500 30 600 70 L600 120 L0 120 Z" fill="#E5EBF8"/>
-    <path d="M0 100 C120 60 220 140 330 100 S520 60 600 95 L600 120 L0 120 Z" fill="#7FAFDC" opacity=".55"/>
+    <path d="M0 80 C100 30 200 130 300 80 S500 30 600 70 L600 120 L0 120 Z" style="fill:var(--ls-gruen-hell)"/>
+    <path d="M0 100 C120 60 220 140 330 100 S520 60 600 95 L600 120 L0 120 Z" style="fill:var(--mid)" opacity=".35"/>
   </svg>
   <div class="in">
     <div class="logo">Gymnasium<br>Bruchhausen-Vilsen</div>
@@ -112,7 +112,7 @@ footer{max-width:1100px;margin:0 auto;padding:1rem;color:var(--muted);font-size:
 <section id="s-start" aria-labelledby="h-start">
   <div class="card">
     <h2 id="h-start">Kalorius, der Fast-Food-Gigant, greift an!</h2>
-    <p>Kalorius behauptet, sein Burger-Menü sei „perfekt für dich“. Wenn du das Ende der Einheit erreicht hast, kannst du beweisen, dass er sich irrt. Du kämpfst allein, ohne Namen und ohne Anmeldung.</p>
+    <p>Kalorius behauptet, sein Burger-Menü sei „perfekt für dich“. Beweise mit deinem Wissen aus dem Unterricht, dass er sich irrt. Du kämpfst allein, ohne Namen und ohne Anmeldung.</p>
     <h3>Das trainierst du</h3>
     <ul>
       <li>Ich ordne Nährstoffe ihrer Hauptaufgabe zu und weiß, welche Energie liefern.</li>
@@ -210,7 +210,7 @@ footer{max-width:1100px;margin:0 auto;padding:1rem;color:var(--muted);font-size:
 
 <footer>
   <button class="linkbtn" id="btn-teacher" type="button" data-lehrkraft>Lehrkraft-Ansicht</button>
-  <p>Es werden keine Namen oder persönlichen Daten erfasst, gespeichert oder gesendet. Dieses Material arbeitet ohne KI und ohne Netzwerkverbindung (außer dem Laden der Schriftart).</p>
+  <p>Es werden keine Namen oder persönlichen Daten erfasst, gespeichert oder gesendet. Dieses Material arbeitet ohne KI und sendet nichts ins Netz.</p>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
 
@@ -644,7 +644,7 @@ function teacherBody(){
  A.forEach(function(t,i){var a=t.teach(),bb=B[i].teach();h+='<tr><th scope="row">'+t.id+' '+t.title+'</th><td>AFB '+t.afb+'<br>'+t.komp+'</td><td>'+a.loes+'</td><td>'+(a.loes===bb.loes?'wie A':bb.loes)+'</td><td>'+a.erw+'</td><td>'+a.fehl+'</td></tr>';});
  h+='</tbody></table></div>';
  b.appendChild(el('div',{class:'card',html:h}));
- b.appendChild(el('div',{class:'card',html:'<h3>Zuordnung zu Kompetenzbereichen (von mir zu prüfen)</h3><p>Fachwissen: 1.1, 1.2 (Nährstoffe, Funktionen, Energielieferanten). Erkenntnisgewinnung: 2.1, 2.2 (Nachweise, Auswertung), 3.1, 3.2 (Energie berechnen). Bewertung: 4.1, 4.2, 4.3. Die Zuordnung zu konkreten Inhalten des Kerncurriculums habe ich nicht belegt; bitte selbst abgleichen.</p>'}));
+ b.appendChild(el('div',{class:'card',html:'<h3>Zuordnung zu Kompetenzbereichen</h3><p>Fachwissen: 1.1, 1.2 (Nährstoffe, Funktionen, Energielieferanten). Erkenntnisgewinnung: 2.1, 2.2 (Nachweise, Auswertung), 3.1, 3.2 (Energie berechnen). Bewertung: 4.1, 4.2, 4.3. Bitte mit dem Kerncurriculum und dem schuleigenen Arbeitsplan abgleichen.</p>'}));
  b.appendChild(el('div',{class:'actions'},[el('button',{class:'btn secondary',type:'button',id:'t-close',text:'Lehrkraft-Ansicht schließen',onclick:closeTeacher})]));
 }
 var lastScreen='s-start';

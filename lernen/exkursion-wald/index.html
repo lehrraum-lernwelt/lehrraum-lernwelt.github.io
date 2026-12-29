@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 .knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
 .chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
 .kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
-.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:1.625rem;background:var(--flaeche-2);max-width:100%}
 .seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
 .rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
@@ -97,7 +97,7 @@ button{font:inherit;color:inherit}
 .nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
 .nav-titel.sichtbar{opacity:1}
 @media (max-width:480px){.nav-titel{display:none}}
-.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf{grid-column:3;justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
 .rundknopf:hover{background:var(--schwebe)}
 .kopf{padding:1.1rem 0 .9rem}
 .pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
@@ -323,7 +323,7 @@ const SCHL={
      buche:{n:'Rotbuche',ic:'buche',g:'Laubbaum',ro:'p',t:'Junge Blätter sind am Rand fein behaart. Die Früchte heißen Bucheckern. Die Buche ist einer der häufigsten Laubbäume bei uns. Unter ihrem dichten Kronendach ist es im Sommer sehr dunkel.'},
      linde:{n:'Winterlinde',ic:'linde',g:'Laubbaum',ro:'p',t:'Auf der Blattunterseite sitzen in den Winkeln der Blattnerven kleine braune Haarbüschel. Die Blüten duften stark und werden von vielen Bienen besucht.'},
      birke:{n:'Hängebirke',ic:'birke',g:'Laubbaum',ro:'p',t:'Die weiße Rinde ist schon von Weitem zu erkennen. Die Birke wächst schnell und ist oft eine der ersten Baumarten auf freien Flächen.'},
-     hainbuche:{n:'Hainbuche',ic:'hainbuche',g:'Laubbaum',ro:'p',t:'Der Blattrand ist doppelt gesägt. Trotz ihres Namens ist die Hainbuche nicht mit der Rotbuche verwandt, sondern mit der Birke.'}}},
+     hainbuche:{n:'Hainbuche',ic:'hainbuche',g:'Laubbaum',ro:'p',t:'Der Blattrand ist doppelt gesägt. Trotz ihres Namens ist die Hainbuche nicht näher mit der Rotbuche verwandt, sondern mit der Birke.'}}},
  boden:{titel:'Bodentiere',hinweis:'Suche in der Laubstreu und unter Totholz. Fange die Tiere vorsichtig mit einem Pinsel oder einem Exhaustor (Saugrohr mit Gazefilter) und setze sie nach dem Bestimmen an derselben Stelle wieder aus.',start:'t1',
   q:{t1:{f:'Hat das Tier Beine?',a:[['Ja, es hat Beine.','t_assel','t2'],['Nein, es hat keine Beine.','t_wurm','t10']]},
      t2:{f:'Wie viele Beine hat das Tier?',a:[['Genau 6 Beine.','t_laufkaefer','t3'],['Mehr als 6 Beine.','t_assel','t4']]},
@@ -414,7 +414,7 @@ function mVor(){
   <li>Immer in der Gruppe bleiben und vereinbarte Treffpunkte und Zeiten einhalten.</li>
   <li>Tiere nur kurz und vorsichtig fangen und an derselben Stelle wieder aussetzen. Keine Pflanzen ausreißen, nur Blätter vom Boden sammeln.</li>
   <li>Bei Allergien (z. B. gegen Insektenstiche) vorher die Lehrkraft informieren.</li></ul>
-  <div class="merk"><strong>Für die Lehrkraft:</strong> Vor der Exkursion eine Gefährdungsbeurteilung nach den Vorgaben der Schule erstellen. Bei Schutzgebieten die Regeln vor Ort klären.</div>
+  <div class="merk" data-lehrkraft><strong>Für die Lehrkraft:</strong> Vor der Exkursion eine Gefährdungsbeurteilung nach den Vorgaben der Schule erstellen. Bei Schutzgebieten die Regeln vor Ort klären.</div>
   <h3>Datenschutz</h3><p class="klein">Tragt nur ein Gruppenkürzel ein (z. B. G3), keine Namen. Die Daten bleiben auf diesem Gerät, bis ihr sie selbst als Code weitergebt.</p>
   <div class="zeile"><button class="knopf" data-sub="eingeben">Zu den Messwerten ›</button></div></div></div>`;
 }

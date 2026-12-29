@@ -45,7 +45,7 @@ button{font:inherit;color:inherit}
 .modebtn{background:var(--teach);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 
 .intro{padding:12px 4px 8px}
-.intro h1{font-family:"Special Elite","Courier New",monospace;font-weight:400;font-size:clamp(2.1rem,7vw,3.1rem);letter-spacing:-.01em;margin-bottom:10px}
+.intro h1{font-family:"Special Elite","Courier New",monospace;font-weight:700;font-size:clamp(2.1rem,7vw,3.1rem);letter-spacing:-.01em;margin-bottom:10px}
 .intro .lead{font-size:1.08rem;max-width:36em}
 .how{margin-top:10px;background:var(--sheet);border-radius:10px;padding:10px 14px;border:1px solid var(--line)}
 .how summary{cursor:pointer;font-weight:700}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit}
 .cover{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px 16px 16px;min-height:200px;cursor:pointer;width:100%;font:inherit}
 .cover:hover{background:var(--folder2)}
 .cover .who{font-family:"Special Elite","Courier New",monospace;font-size:1.25rem}
-.cover .kurz{color:var(--muted);font-size:.95rem;flex:1}
+.cover .kurz{color:var(--ink);opacity:.85;font-size:.95rem;flex:1}
 .cover .dx{font-size:.95rem}
 .cover.final{background:var(--sheet)}
 .cover.final .tab{background:var(--sheet)}
@@ -206,7 +206,7 @@ const CASES = [
   kurz:"Busfahrer. Fühlt sich fit – aber das Messgerät schlägt Alarm.",
   situation:[
     "Herr Kaya ist Busfahrer. Er sitzt jeden Tag acht Stunden am Steuer. Im Stadtverkehr hat er oft Stress.",
-    "Mittags isst er meistens Pommes, Döner oder Currywurst. Sport macht er seit Jahren nicht mehr. Er ist übergewichtig.",
+    "Mittags isst er meistens Pommes, Burger oder Currywurst. Sport macht er seit Jahren nicht mehr. Er ist übergewichtig.",
     "Beim Betriebsarzt wird sein [[Blutdruck]] gemessen. Der Arzt runzelt die Stirn. Herr Kaya lacht: „Aber ich fühle mich doch gesund!“"
   ],
   befunde:["Blutdruck: 165/100 [[mmHg]]","Zum Vergleich: Bei Erwachsenen spricht man ab 140/90 mmHg von Bluthochdruck.","Übergewicht","Keine Beschwerden, keine Schmerzen"],
@@ -419,7 +419,7 @@ function homeView(){
   return `
   <section class="intro">
     <h1>Fallakten Kreislauf</h1>
-    <p class="lead">Vier Menschen, vier Notfälle im Kreislaufsystem. Ermittle wie eine Ärztin oder ein Arzt: Was ist im Körper passiert – und wie hätte man es verhindern können?</p>
+    <p class="lead">Vier Menschen, vier Fälle rund um Herz und Kreislauf. Ermittle wie eine Ärztin oder ein Arzt: Was ist im Körper passiert – und wie hätte man es verhindern können?</p>
     <details class="how"><summary>So gehst du vor</summary>
       <ol>
         <li>Öffne eine Akte. Lies die Situation und die Befunde.</li>
@@ -462,7 +462,7 @@ function teacherPanel(){
       <tr><td>10′</td><td>Sicherung: Ermittlungskette gemeinsam am Smartboard, Übertrag ins Heft</td></tr>
     </table></div>
     <p><b>Sensibler Umgang:</b> Manche SuS haben Angehörige mit Herzinfarkt oder Schlaganfall. Die Fälle sind erfunden. Keine Diagnosen über reale Personen stellen lassen. Die Inhalte sind fachlich vereinfacht und keine medizinische Beratung.</p>
-    <p><b>Ansicht:</b> Die Lehrkraft-Ansicht öffnet sich über den Link mit <code>#lehrkraft</code> am Ende und bleibt auf diesem Gerät aktiv, bis du oben zur Schüleransicht wechselst. Erwartungshorizonte sind nur hier sichtbar. Sie sind nicht geschützt: Wer den Link kennt, sieht sie.</p>
+    <p><b>Ansicht:</b> Die Lehrkraft-Ansicht öffnet sich nur, wenn du angemeldet bist, über den Link mit <code>#lehrkraft</code> am Ende. Sie wird nicht auf dem Gerät gemerkt. Das ist ein Sichtschutz, kein sicherer Schutz: Wer den Quelltext liest, findet die Erwartungshorizonte.</p>
   </section>`;
 }
 

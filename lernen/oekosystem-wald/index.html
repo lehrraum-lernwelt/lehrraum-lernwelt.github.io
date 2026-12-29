@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 .knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
 .chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
 .kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
-.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:1.625rem;background:var(--flaeche-2);max-width:100%}
 .seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
 .rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
@@ -97,7 +97,7 @@ button{font:inherit;color:inherit}
 .nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
 .nav-titel.sichtbar{opacity:1}
 @media (max-width:480px){.nav-titel{display:none}}
-.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf{grid-column:3;justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
 .rundknopf:hover{background:var(--schwebe)}
 .kopf{padding:1.1rem 0 .9rem}
 .pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
@@ -343,10 +343,10 @@ function netz(){
 function netzPanel(){
   const P=$('netzPanel'),m=S.nm;
   if(m==='erkunden'){const a=S.sel&&art(S.sel);
-    if(!a){P.innerHTML=`<span class="chip">Erkunden</span><h2>Ein Laubwald</h2><p>Jeder Pfeil bedeutet „wird gefressen von“. Er zeigt also, in welche Richtung Stoffe und Energie weitergegeben werden.</p><p>Tippe auf eine Art. Dann siehst du ihre <strong style="color:var(--fokus)">Nahrung</strong> und ihre <strong style="color:var(--unterrichten)">Fressfeinde</strong>.</p><div class="merk">Viele Nahrungsketten sind miteinander verknüpft. So entsteht ein <strong>Nahrungsnetz</strong>. Am Anfang jeder Kette stehen die Produzenten.</div>`;return}
+    if(!a){P.innerHTML=`<span class="chip">Erkunden</span><h2>Ein Laubwald</h2><p>Jeder Pfeil bedeutet „wird gefressen von“. Er zeigt also, in welche Richtung Stoffe und Energie weitergegeben werden.</p><p>Tippe auf eine Art. Dann siehst du ihre <strong style="color:color-mix(in srgb,var(--fokus) 65%,var(--text))">Nahrung</strong> und ihre <strong style="color:var(--unterrichten)">Fressfeinde</strong>.</p><div class="merk">Viele Nahrungsketten sind miteinander verknüpft. So entsteht ein <strong>Nahrungsnetz</strong>. Am Anfang jeder Kette stehen die Produzenten.</div>`;return}
     const n=nahrung(a.id),fe=feinde(a.id);
     P.innerHTML=`<span class="chip">${esc(ROLLEN[a.r][0])}</span><h2>${esc(a.n)}</h2><p>${esc(a.f)}</p>
-    ${a.r==='p'?'<p><strong>Nahrung:</strong> stellt sie selbst her (Fotosynthese).</p>':n.length?`<p><strong style="color:var(--fokus)">Nahrung:</strong> ${esc(liste(n))}</p>`:''}
+    ${a.r==='p'?'<p><strong>Nahrung:</strong> stellt sie selbst her (Fotosynthese).</p>':n.length?`<p><strong style="color:color-mix(in srgb,var(--fokus) 65%,var(--text))">Nahrung:</strong> ${esc(liste(n))}</p>`:''}
     <p><strong style="color:var(--unterrichten)">${a.r==='t'?'Wird genutzt von':'Fressfeinde'}:</strong> ${fe.length?esc(liste(fe)):'in diesem Netz keine'}</p>
     ${a.r!=='t'?'<p class="klein">Wenn es stirbt, wird es zu totem Material und damit zur Nahrung der Destruenten.</p>':''}
     <div class="zeile"><button class="knopf zweit klein" id="selAus">Auswahl aufheben</button></div>`;return}
@@ -420,7 +420,7 @@ $('netzPanel').addEventListener('click',e=>{const b=e.target.closest('button');i
 const STATIONEN=[{id:'prod',n:['Produzenten'],x:300,y:78,farbe:'var(--bibliothek)',hell:'var(--bibliothek-hell)'},{id:'kons',n:['Konsumenten'],x:505,y:190,farbe:'var(--unterrichten)',hell:'var(--unterrichten-hell)'},{id:'tot',n:['Totes Material'],x:420,y:355,farbe:'var(--linie-stark)',hell:'var(--flaeche-2)'},{id:'dest',n:['Destruenten'],x:180,y:355,farbe:'var(--lernen)',hell:'var(--lernen-hell)'},{id:'anorg',n:['Mineralstoffe,','Wasser, CO₂'],x:95,y:190,farbe:'var(--interaktion)',hell:'var(--interaktion-hell)'}];
 const KZONEN=[['prod','Produzenten','stellen energiereiche Stoffe her'],['kons','Konsumenten','fressen andere Lebewesen'],['tot','Totes Material','Laub, Totholz, Kot, tote Tiere'],['dest','Destruenten','zersetzen totes Material'],['anorg','Mineralstoffe, Wasser, CO₂','in Boden und Luft'],['energie','Energie','fließt durch, kein Kreislauf']];
 const KKARTEN=[['Buche','prod'],['Waldkräuter','prod'],['Reh','kons'],['Fuchs','kons'],['Kohlmeise','kons'],['Herbstlaub','tot','Herbstlaub ist abgestorben. Es ist kein lebender Produzent mehr.'],['Totholz','tot'],['Kot von Tieren','tot'],['Regenwurm','dest'],['Pilze','dest','Pilze betreiben keine Fotosynthese. Sie zersetzen totes Material.'],['Bakterien','dest'],['Mineralstoffe','anorg'],['Kohlenstoffdioxid','anorg','Kohlenstoffdioxid ist ein Stoff. Er wird bei der Fotosynthese immer wieder verwendet.'],['Wasser','anorg'],['Sonnenlicht','energie','Sonnenlicht ist Energie, kein Stoff. Es wird nicht wiederverwendet.'],['Wärme','energie','Wärme ist Energie, die das Ökosystem verlässt.']];
-const KQUIZ=[{q:'Was passiert, wenn es im Wald keine Destruenten gäbe?',a:0,o:['Laub und tote Tiere würden sich anhäufen, und den Pflanzen würden die Mineralstoffe fehlen.','Die Pflanzen hätten mehr Mineralstoffe zur Verfügung.','Nichts, denn Destruenten sind für den Wald unwichtig.'],e:'Destruenten schließen den Kreislauf. Ohne sie blieben die Stoffe im toten Material gebunden.'},
+const KQUIZ=[{q:'Was würde passieren, wenn es im Wald keine Destruenten gäbe?',a:0,o:['Laub und tote Tiere würden sich anhäufen, und den Pflanzen würden die Mineralstoffe fehlen.','Die Pflanzen hätten mehr Mineralstoffe zur Verfügung.','Nichts, denn Destruenten sind für den Wald unwichtig.'],e:'Destruenten schließen den Kreislauf. Ohne sie blieben die Stoffe im toten Material gebunden.'},
 {q:'Warum spricht man bei Stoffen von einem Kreislauf, bei der Energie aber nicht?',a:1,o:['Weil Energie von den Destruenten wieder in Sonnenlicht verwandelt wird.','Weil Stoffe immer wieder verwendet werden, Energie aber als Wärme verloren geht und ständig als Sonnenlicht nachkommen muss.','Weil Stoffe verschwinden und Energie im Wald bleibt.'],e:'Energie fließt durch das Ökosystem: Sie kommt als Licht herein und geht als Wärme hinaus.'}];
 const kart=i=>KKARTEN[i];
 function kreisSvg(){

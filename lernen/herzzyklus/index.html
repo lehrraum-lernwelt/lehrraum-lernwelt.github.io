@@ -937,10 +937,10 @@ document.querySelectorAll('.level button').forEach(b => b.addEventListener('clic
   applyLevel(lv);
 }));
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'sek1' || h === 'sek2') applyLevel(h === 'sek1' ? 1 : 2); });
-let lv0 = 2;
+let lv0 = 1; // steht bei Klasse 7; die Oberstufe wählt „Sek II“ oder ruft #sek2 auf
 const h0 = location.hash.slice(1);
 if (h0 === 'sek1' || h0 === 'sek2') lv0 = h0 === 'sek1' ? 1 : 2;
-else { try { if (localStorage.getItem('herz-level') === '1') lv0 = 1; } catch (e) {} }
+else { try { if (localStorage.getItem('herz-level') === '2') lv0 = 2; } catch (e) {} }
 applyLevel(lv0);
 requestAnimationFrame(frame);
 })();

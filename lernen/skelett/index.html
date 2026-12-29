@@ -286,7 +286,7 @@ function answerFind(id){
     fb = "Richtig! " + bt.i; fbCls = "ok";
   } else {
     tries++; miss(t); flash(id, "wrong");
-    if(tries >= 2){ done = true; setSel(t); const pr = bt.pl ? "Sie sind" : bt.a === "der" ? "Er ist" : bt.a === "die" ? "Sie ist" : "Es ist"; fb = das(B(id)) + " Gesucht " + (bt.pl ? "waren " : "war ") + bt.a + " " + bt.n + ". " + pr + " jetzt gelb markiert."; fbCls = "bad"; }
+    if(tries >= 2){ done = true; setSel(t); const pr = bt.pl ? "Sie sind" : bt.a === "der" ? "Er ist" : bt.a === "die" ? "Sie ist" : "Es ist"; fb = das(B(id)) + " Gesucht " + (bt.pl ? "waren " : "war ") + bt.a + " " + bt.n + ". " + pr + " jetzt orange markiert."; fbCls = "bad"; }
     else { fb = das(B(id)) + " Versuche es noch einmal."; fbCls = "bad"; }
   }
   render();
@@ -321,7 +321,7 @@ function render(){
     h += `<div class="card"><p class="prog">Aufgabe ${idx + 1} von ${order.length}</p>`;
     if(mode === "finden") h += `<p class="prompt">Tippe auf:<strong>${esc(Das(t))}</strong></p>`;
     else {
-      h += `<p class="prompt">Wie heißt der <strong>gelb markierte Knochen?</strong></p><div class="opts">` + opts.map(id => {
+      h += `<p class="prompt">Wie heißt der <strong>orange markierte Knochen?</strong></p><div class="opts">` + opts.map(id => {
         const cls = done && id === t.id ? "okb" : badOpts.includes(id) ? "badb" : "";
         return `<button class="btn ${cls}" data-opt="${id}" ${done || badOpts.includes(id) ? "disabled" : ""}>${esc(B(id).n)}</button>`;
       }).join("") + `</div>`;

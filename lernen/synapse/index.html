@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reizweiterleitung an der Synapse</title>
+<title>Erregungsübertragung an der Synapse</title>
 <meta name="description" content="Chemische Synapse (motorische Endplatte): Ablauf Schritt für Schritt, Synapsengifte, Gegengifte mit Bewertung und Frequenzdiagramm der postsynaptischen Aktionspotenziale.">
 <style>
 :root{
@@ -53,7 +53,7 @@ button,input,select,textarea{ font-family:inherit; font-size:inherit; color:inhe
 .vbar .lbl small{ display:block; font-weight:400; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; }
 .vwrap{ display:flex; justify-content:center; background:var(--panel); }
 .viewer.collapsed .vwrap,.viewer.collapsed .vinfo{ display:none; }
-#schema{ display:block; width:100%; height:auto; max-height:min(54vh,500px); }
+#schema{ display:block; width:100%; height:auto; max-height:min(60vh,620px); }
 @media (max-width:700px){ #schema{ max-height:38vh; } .vinfo{ font-size:.8rem; padding:4px 10px; min-height:28px; } .vbar .lbl{ font-size:.85rem; } }
 .vinfo{ padding:6px 12px; font-size:.88rem; min-height:32px; border-top:1px solid var(--line); background:var(--panel); color:var(--ink-soft); }
 .vinfo b{ color:var(--ink); }
@@ -271,7 +271,7 @@ ul.plain{ margin:4px 0 0; padding-left:1.2em; } ul.plain li{ margin:3px 0; }
 <body>
 <nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><script>if(/[?&]blatt(=|&|$)/.test(location.search))document.currentScript.parentNode.style.setProperty('display','none','important')</script><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a><script data-rueckweg>(function(){var m=/[?&]tafel=(frei|[0-9a-f]{8,64})(&|$)/.exec(location.search);if(!m)return;var z=(window.LEHRRAUM_START||'')+'/Lehrraum/#/tafel'+(m[1]==='frei'?'':'?klasse='+m[1]);function los(){var a=document.querySelector('a[href="../"]');if(!a)return;a.href=z;a.setAttribute('aria-label','Zurück zur Tafel');var w=document.createTreeWalker(a,4),t;while((t=w.nextNode()))t.nodeValue=t.nodeValue.replace(/Lernangebote/,'Tafel');a.addEventListener('click',function(e){e.preventDefault();window.close();setTimeout(function(){location.href=z},300)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',los):los()})()</script></nav>
 <header class="top">
-  <h1>Reizweiterleitung an der Synapse</h1>
+  <h1>Erregungsübertragung an der Synapse</h1>
   <p>Chemische Synapse an der motorischen Endplatte: Ablauf in neun Schritten, Synapsengifte, Gegengifte mit Bewertung und das Frequenzdiagramm der postsynaptischen Aktionspotenziale.</p>
 </header>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche">
@@ -353,7 +353,7 @@ const POISONS=[
  {id:'BoNT',name:'Botulinumtoxin',q:'Bakterium Clostridium botulinum (verdorbene Konserven); in sehr kleiner Dosis als Medikament',step:3,art:'zerschneidet SNARE-Proteine',
   w:'Das Toxin gelangt in die Nervenendigung und spaltet dort SNARE-Proteine (je nach Typ zum Beispiel SNAP-25). Vesikel und Membran können nicht mehr verschmelzen. Der Block hält Wochen bis Monate, bis neue SNARE-Proteine gebildet sind.',
   s:'Doppelbilder, hängende Lider, Schluckstörung, absteigende schlaffe Lähmung, Atemlähmung.'},
- {id:'CUR',name:'Curare (Tubocurarin)',q:'Pfeilgift südamerikanischer Pflanzen; Muskelrelaxantien vom Curare-Typ in der Narkose',step:6,art:'konkurriert mit ACh um den Rezeptor',
+ {id:'CUR',name:'Curare (Tubocurarin)',q:'Pfeilgift aus südamerikanischen Pflanzen; Muskelrelaxantien vom Curare-Typ in der Narkose',step:6,art:'konkurriert mit ACh um den Rezeptor',
   w:'Curare besetzt die ACh-Bindestellen des nikotinischen Rezeptors, öffnet den Kanal aber nicht (kompetitiver Antagonist). ACh kann nicht mehr binden, es entsteht kein ausreichendes EPP.',
   s:'Schlaffe Lähmung, zuerst Augen- und Gesichtsmuskeln, zuletzt das Zwerchfell.'},
  {id:'BGT',name:'α-Bungarotoxin',q:'Gift des Vielbindigen Kraits (Schlange)',step:6,art:'bindet fast irreversibel an den Rezeptor',
@@ -1263,10 +1263,10 @@ function renderInfo(){
   let h=`<div class="card"><h2>Legende zum Schema</h2><div class="legend">${sw.map(([v,t])=>`<div><span class="sw" style="background:var(${v})"></span><span>${t}</span></div>`).join('')}</div><p class="note">Die Nummern 1 bis 9 im Schema entsprechen den Schritten. Der gelbe Balken rechts unten zeigt das Membranpotenzial der Muskelfaser mit dem Schwellenwert. Die Darstellung folgt einer Lehrbuchabbildung: Wellenpfeile stehen für Aktionspotenzial (1) und EPSP (7).</p></div>`;
   h+=`<div class="card"><h2>Begriffe</h2><dl class="gl">${GLOS.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div>`;
   h+=`<div class="card"><h2>Annahmen und Grenzen des Modells</h2><ul class="plain"><li>Es wird eine einzelne Synapse der motorischen Endplatte simuliert, nicht eine ganze Muskelfaser oder ein Nerv.</li><li>Die Freisetzung von ACh ist zufällig (Quanten), die Rechnung ist aber mit festem Startwert wiederholbar.</li><li>Dosisstufen und Zeitfenster der Gegengifte sind Modellannahmen. Sie sollen Prinzipien zeigen, keine echten Mengen oder Zeiten.</li><li>Atropin wirkt an muskarinischen Rezeptoren. Weil nur die Endplatte simuliert wird, zeigt das Diagramm dafür keine Wirkung. Die Bewertung berücksichtigt den Nutzen an anderen Synapsen.</li><li>Mitochondrien, Ionenpumpen, Nervenleitung im Axon und Wechselwirkungen mit anderen Giften sind nicht enthalten.</li><li>Die Zuordnung der Gifte und Gegengifte ist auf Schulbuchniveau vereinfacht. Die App ersetzt keine medizinische Beratung und gibt keine Therapieempfehlung.</li></ul></div>`;
-  h+=`<div class="card"><h2>Aufgaben</h2><p class="note">Die Punktzahlen sind ein Vorschlag. Notengebung und Bewertungsmaßstab richten sich nach den Beschlüssen eurer Fachkonferenz.</p>`;
+  h+=`<div class="card"><h2>Aufgaben</h2><p class="note" data-lehrkraft>Die Punktzahlen sind ein Vorschlag. Notengebung und Bewertungsmaßstab richten sich nach den Beschlüssen eurer Fachkonferenz.</p>`;
   ITASKS.forEach((t,i)=>{ h+=`<details class="task"><summary><span class="badge">AFB ${t.afb}</span>${i+1}. ${esc(t.t)} <span class="badge">${t.p} P</span></summary><p><b>${t.op}:</b> ${esc(t.text)}</p>${t.load?`<div class="btnrow"><button type="button" class="btn" data-act="itask" data-load="${t.load}">Passende Einstellung laden</button></div>`:''}<details><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700">Erwartungshorizont</summary><div class="sol"><ul class="plain">${t.sol.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details></details>`; });
   h+='</div>';
-  h+=`<div class="card"><details class="mode"><summary>Hinweise für die Lehrkraft</summary><p><b>Einsatz:</b> Einstieg mit dem Ablauf (Reiter Ablauf), Erarbeitung eines Gifts je Gruppe (Reiter Gift), Bewertung der Gegengifte im Plenum (Matrix im Reiter Gegengift), Transfer mit den Notfall-Fällen.</p>
+  h+=`<div class="card"><details class="mode teacher"><summary>Hinweise für die Lehrkraft</summary><p><b>Einsatz:</b> Einstieg mit dem Ablauf (Reiter Ablauf), Erarbeitung eines Gifts je Gruppe (Reiter Gift), Bewertung der Gegengifte im Plenum (Matrix im Reiter Gegengift), Transfer mit den Notfall-Fällen.</p>
   <p><b>Typische Fehlvorstellungen:</b> „Ein Gegengift hebt jedes Gift auf“; „mehr ACh hilft immer“; „Atropin hilft an der Muskelendplatte“; „der Muskel fällt aus, weil das Aktionspotenzial im Nerv fehlt“. Das Frequenzdiagramm macht sichtbar, ob und ab welcher Frequenz die Übertragung zusammenbricht.</p>
   <p><b>Einordnung:</b> Die Zuordnung zu Kompetenzbereichen (Fachwissen, Erkenntnisgewinnung, Bewertung) und zu den Themenschwerpunkten des Zentralabiturs musst du am aktuellen Kerncurriculum und an den Vorgaben auf nibis.de prüfen.</p>
   <p><b>Bewertung:</b> Die Punktevorschläge sind unverbindlich. Notengebung bleibt deine Verantwortung und folgt den Fachkonferenzbeschlüssen.</p></details></div>`;

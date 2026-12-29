@@ -313,7 +313,7 @@ details.teacher .dbody{padding:0 1rem 1rem;max-width:72ch;}
         if(p.template==="eigen") html += '<h3>Faktoren festlegen</h3><p class="hint">Trage für jeden Faktor die normale Einstellung (Kontrolle) und die veränderte Einstellung ein.</p><div class="scroll"><table id="facEdit"></table></div><button class="btn small" id="addFac" type="button" style="margin-top:.5rem">+ Faktor</button><h3>Ansätze</h3>';
         html += '<div class="scroll"><table id="ansTable"></table></div>';
         html += '<div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn small" id="addAns" type="button">+ Versuchsansatz</button></div>';
-        html += '<p class="hint">Gelb markiert: Hier unterscheidet sich der Ansatz vom Kontrollansatz.</p><div id="ansCheck"></div>';
+        html += '<p class="hint">Orange markiert: Hier unterscheidet sich der Ansatz vom Kontrollansatz.</p><div id="ansCheck"></div>';
         break;
       case 3:
         html += '<h3>Material</h3><p class="hint">Hake ab, was du bereitgelegt hast.</p><div class="checklist" id="matList"></div>';

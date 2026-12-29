@@ -54,8 +54,8 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, .node:focus-
 :root[data-theme="dark"] .steps button[aria-current="step"] { color: #0f1624; }
 :root[data-theme="dark"] .steps button[aria-current="step"] small { color: #17223a; }
 
-.panel { display: flex; flex-direction: column; gap: 16px; }
-.panel h2 { font-size: 1.6rem; color: var(--accent); }
+.inhalt { display: flex; flex-direction: column; gap: 16px; }
+.inhalt h2 { font-size: 1.6rem; color: var(--accent); }
 .lead { color: var(--muted); max-width: 70ch; }
 .box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
 .box.q { border-left: 5px solid var(--accent); font-size: 1.1rem; }
@@ -156,8 +156,8 @@ textarea { min-height: 7em; resize: vertical; }
 
 <div class="wrap">
   <nav class="steps" id="steps" aria-label="Schritte"></nav>
-  <main class="panel" id="main" aria-live="polite"></main>
-  <div class="nav"><button class="btn ghost" id="prev">Zurück</button><button class="btn" id="next">Weiter</button></div>
+  <main class="inhalt" id="main" aria-live="polite"></main>
+  <div class="nav"><button class="btn ghost" id="prev">Zurück</button><button class="btn primary" id="next">Weiter</button></div>
   <p class="foot">Alle Messwerte sind fiktiv. Die Zusammenhänge (Löslichkeit von Sauerstoff, Fotosynthese, Zellatmung, Eutrophierung) sind fachlich realistisch. Diese Seite arbeitet ohne KI und ohne Datenübertragung. Eingaben bleiben nur in dieser Seite und sind nach dem Neuladen weg. Kopiere wichtige Texte vorher mit dem Knopf im letzten Schritt.</p>
 </div>
 
@@ -260,7 +260,7 @@ function r0() {
     <li><b>Hypothesen prüfen.</b> Vergiftung, Krankheit oder Hitze allein: Welche Karte spricht jeweils dagegen?</li>
     <li><b>Aufgaben bearbeiten.</b> Beschreibt, erklärt und beurteilt. Danach vergleicht ihr mit den anderen Gruppen.</li>
   </ol></div>
-  <div class="bar"><button class="btn" id="start">Los geht’s</button></div>`;
+  <div class="bar"><button class="btn primary" id="start">Los geht’s</button></div>`;
   $("#start").onclick = () => go(1);
 }
 
@@ -318,7 +318,7 @@ function r2() {
   <div class="gwrap"><div class="gcanvas" id="gc"><svg id="gs" aria-hidden="true"></svg><div id="gb"></div></div></div>
   <div class="gmsg" id="gmsg"></div>
   <div class="box detail" id="detail"><span class="gmsg">Tippe eine Karte an, um ihren Text hier zu lesen.</span></div>
-  <div class="bar"><button class="btn" id="gchk">Wirkungsgefüge prüfen</button><button class="btn ghost" id="ghint">Tipp</button></div>
+  <div class="bar"><button class="btn primary" id="gchk">Wirkungsgefüge prüfen</button><button class="btn ghost" id="ghint">Tipp</button></div>
   <div id="gfb"></div>`;
   drawChips(); drawNodes(); drawEdges();
   $("#chips").onclick = e => {
@@ -483,7 +483,7 @@ function r4() {
   <h2>Aufgaben</h2>
   <p class="lead">Aufgabe 3 ist euer Wirkungsgefüge aus Schritt 2. Die übrigen Aufgaben bearbeitet ihr hier einzeln.</p>
   ${TASKS.map(t => `<div class="box task"><h3><span class="tag">AFB ${t.afb}</span>Aufgabe ${t.n} · ${t.p} Punkte</h3><p>${mapK(t.q)}</p>${t.chart ? chartSVG() : ""}<textarea id="${t.k}" aria-label="Antwort zu Aufgabe ${t.n}"></textarea></div>`).join("")}
-  <div class="bar"><button class="btn" id="copy">Meine Antworten kopieren</button></div>
+  <div class="bar"><button class="btn primary" id="copy">Meine Antworten kopieren</button></div>
   <div id="cfb"></div>`;
   TASKS.forEach(t => { const el = $("#" + t.k); el.value = S.text[t.k] || ""; el.oninput = () => { S.text[t.k] = el.value; }; });
   $("#copy").onclick = async () => {

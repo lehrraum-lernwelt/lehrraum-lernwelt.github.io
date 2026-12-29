@@ -77,7 +77,7 @@ h1{font-size:clamp(1.5rem,1.1rem + 2vw,2.25rem);line-height:1.15;margin:0 0 6px;
 @keyframes flash{40%{filter:drop-shadow(0 0 6px var(--focus)) drop-shadow(0 0 2px var(--focus))}}
 .node.killed > :not(.lbl):not(.ring):not(.vdot){opacity:.4}.node.killed .vdot{opacity:0}.node.killed .cellbody{stroke-dasharray:4 3}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
-.diagram{display:block;width:100%;height:auto;max-height:calc(100dvh - 290px);margin:0 auto;touch-action:manipulation}
+.diagram{display:block;width:100%;height:auto;max-height:max(640px,calc(100dvh - 290px));margin:0 auto;touch-action:manipulation}
 @media (max-width:899px){.diagram{max-height:none}}
 /* SVG */
 .zone-label{font-size:12.5px;fill:var(--muted)}
@@ -354,7 +354,7 @@ var EL = {
   wunde:{title:"Eintrittspforte", group:"koerper",
     text:["Erreger gelangen nur dort in den Körper, wo die Barriere durchbrochen oder dünn ist: über Wunden, über die Schleimhäute von Nase, Mund und Augen oder über den Verdauungstrakt.","Typische Übertragungswege sind Tröpfcheninfektion (Husten, Niesen), Schmierinfektion (Hände, Gegenstände) und verunreinigte Lebensmittel."]},
   koerperzelle:{title:"Von Viren befallene Körperzelle", group:"koerper",
-    text:["Das Virus hat seine Erbinformation in die Körperzelle eingeschleust. Die Zelle produziert nun neue Viren, die weitere Zellen befallen.","Auf ihrer Oberfläche zeigt die befallene Zelle Virusbruchstücke (rotes Dreieck). Daran können T-Killerzellen sie erkennen. Antikörper erreichen die Viren im Zellinneren dagegen nicht."]},
+    text:["Das Virus hat seine Erbinformation in die Körperzelle eingeschleust. Die Zelle produziert nun neue Viren, die weitere Zellen befallen.","Auf ihrer Oberfläche zeigt die befallene Zelle Virusbruchstücke (pinkes Dreieck). Daran können T-Killerzellen sie erkennen. Antikörper erreichen die Viren im Zellinneren dagegen nicht."]},
   fresszelle:{title:"Fresszelle (Makrophage)", group:"uns",
     text:["Fresszellen sind weiße Blutzellen, die Fremdkörper und Erreger umfließen und in sich aufnehmen (Phagozytose). Im Inneren werden die Erreger verdaut.","Sie erkennen nur allgemein, dass etwas fremd ist – deshalb heißt diese Abwehr unspezifisch. Sie wirkt sofort, reicht bei vielen Erregern aber nicht aus.","Bruchstücke des Erregers (Antigene) präsentiert die Fresszelle auf ihrer Oberfläche und alarmiert so die spezifische Abwehr."],
     simple:"In vielen Schulbüchern präsentiert die Fresszelle das Antigen. In Wirklichkeit übernehmen vor allem dendritische Zellen diese Aufgabe.",

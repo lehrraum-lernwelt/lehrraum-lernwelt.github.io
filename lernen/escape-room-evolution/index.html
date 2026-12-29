@@ -296,7 +296,7 @@ function introHTML(){
     <div class="rule"><span class="ico" aria-hidden="true">🚪</span><div><b>Drei Ausgänge</b>Notausgang: alle fünf Labore gelöst. Haupttür: zusätzlich mindestens drei Siegel. Geheimgang: zusätzlich das Geheimlabor bestanden.</div></div>
   </div>
   <p>Arbeitet zu zweit oder zu dritt an einem Gerät. Haltet Papier und Stift bereit. Am Ende wartet eine Ausgangskarte, die ihr einzeln schriftlich beantwortet.</p>
-  <div class="actions"><button class="btn btn-signal" data-act="start" type="button">Station betreten</button></div>`;
+  <div class="actions"><button class="btn btn-signal primary" data-act="start" type="button">Station betreten</button></div>`;
 }
 
 /* ---------- Grundriss ---------- */
@@ -421,7 +421,7 @@ function roomHTML(r){
         return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${bs.v===i}" data-act="bradio" data-task="${b.id}" data-v="${i}" ${st.bonus?"disabled":""}><span class="mark"></span><span>${esc(o)}</span></button>`;
       }).join("")}
       ${st.bonus ? `<div class="feedback ${st.bonus==="ok"?"ok":"bad"}">${st.bonus==="ok" ? "Richtig – ihr erhaltet ein Siegel ★" : "Leider nicht richtig. Kein Siegel, aber die Erklärung hilft beim Wiederholen."}</div><div class="explain">${esc(b.explain)}</div>`
-        : `<div class="actions"><button class="btn btn-signal" data-act="bcheck" data-room="${r.id}" type="button">Antwort einloggen (ein Versuch)</button><button class="btn btn-ghost" data-act="map" type="button">Ohne Siegel zurück</button></div>`}
+        : `<div class="actions"><button class="btn btn-signal primary" data-act="bcheck" data-room="${r.id}" type="button">Antwort einloggen (ein Versuch)</button><button class="btn btn-ghost" data-act="map" type="button">Ohne Siegel zurück</button></div>`}
     </section>
     <div class="actions"><button class="btn btn-primary" data-act="map" type="button">Zurück zum Grundriss</button></div>`;
   }
@@ -441,7 +441,7 @@ function simHTML(){
     <div class="ctrl"><div><span>Populationsgröße</span><div class="chips">${nB}</div></div><div><span>Selektionsvorteil von A</span><div class="chips">${sB}</div></div></div>
     <canvas id="simc" width="800" height="500" aria-label="Diagramm der Allelfrequenz über 100 Generationen"></canvas>
     <div class="count" id="simcount">${sim.runs ? countHTML() : "Noch kein Durchlauf gestartet."}</div>
-    <div class="actions"><button class="btn btn-signal" data-act="simrun" type="button">10 Läufe starten</button></div>
+    <div class="actions"><button class="btn btn-signal primary" data-act="simrun" type="button">10 Läufe starten</button></div>
   </section>`;
 }
 function countHTML(){ return `<span>Einstellung: N = ${sim.lastN}, Vorteil ${sim.lastS} %</span><span>A fixiert (100 %): <b>${sim.fixed}</b></span><span>A verloren (0 %): <b>${sim.lost}</b></span><span>beide Allele noch vorhanden: <b>${10-sim.fixed-sim.lost}</b></span>`; }
@@ -499,7 +499,7 @@ function secretHTML(){
         let cls = ""; if (res){ if (i === (S.secret[q.id+"_r"])) cls = "correct"; else if (i === S.secret[q.id+"_v"] && res === "fail") cls = "incorrect"; }
         return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${(res ? S.secret[q.id+"_v"] : s.v)===i}" data-act="sradio" data-task="${q.id}" data-v="${i}" ${res?"disabled":""}><span class="mark"></span><span>${esc(o)}</span></button>`; }).join("")}
       ${res ? `<div class="feedback ${res==="ok"?"ok":"bad"}">${res==="ok"?"Richtig.":"Nicht richtig."}</div><div class="explain">${esc(q.explain)}</div>`
-        : `<div class="actions"><button class="btn btn-signal" data-act="scheck" data-task="${q.id}" type="button">Antwort einloggen (ein Versuch)</button></div>`}
+        : `<div class="actions"><button class="btn btn-signal primary" data-act="scheck" data-task="${q.id}" type="button">Antwort einloggen (ein Versuch)</button></div>`}
     </section>`;
   }).join("");
   const done = secretAnswered() === L.questions.length;
@@ -523,7 +523,7 @@ function exitHTML(){
       <h2>Die Ausgangsschleuse</h2>
       <p>Ein Tastenfeld leuchtet auf. Gebt die Code-Buchstaben in der Reihenfolge der Labore ein: Archiv, Genpool, Simulation, Inseln, Verhalten.</p>
       <input class="code-in" id="codein" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Code eingeben">
-      <div class="actions"><button class="btn btn-signal" data-act="code" type="button">Code eingeben</button></div>
+      <div class="actions"><button class="btn btn-signal primary" data-act="code" type="button">Code eingeben</button></div>
       <div class="feedback" id="codefb" role="status"></div>`;
   }
   if (!S.exit){

@@ -46,7 +46,7 @@ button,select{font:inherit;color:inherit}
 .chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
 .ebene{background:var(--bibliothek-hell);color:var(--text)}
 .kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
-.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:1.625rem;background:var(--flaeche-2);max-width:100%}
 .seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
 .rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
@@ -84,7 +84,7 @@ input[type=range]{width:100%;accent-color:var(--akzent);min-height:2.75rem}
 .nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
 .nav-titel.sichtbar{opacity:1}
 @media (max-width:480px){.nav-titel{display:none}}
-.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf{grid-column:3;justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
 .rundknopf:hover{background:var(--schwebe)}
 .kopf{padding:1.1rem 0 .6rem}
 .pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
@@ -335,7 +335,7 @@ function tabelle(){
   const zeilen=TID.map(t=>`<tr><td>${esc(TEILE[t].n)}</td>${ZID.map(z=>{const w=T[t+'-'+z],soll=ZELLEN[z].teile.includes(t)?'ja':'nein';let c=w||'';if(g&&w)c+=w===soll?' ok':' x';return `<td><button data-tz="${t}-${z}" class="${c}" aria-label="${esc(TEILE[t].n)} bei ${esc(ZELLEN[z].n)}: ${w||'offen'}">${w==='ja'?'ja':w==='nein'?'nein':'?'}</button></td>`}).join('')}</tr>`).join('');
   const alle=TID.every(t=>ZID.every(z=>T[t+'-'+z])),fehler=TID.reduce((s,t)=>s+ZID.filter(z=>T[t+'-'+z]&&T[t+'-'+z]!==(ZELLEN[z].teile.includes(t)?'ja':'nein')).length,0);
   $('vTabelle').innerHTML=`<h2>Vergleichstabelle</h2><p>Welche Bestandteile hat welche Zelle? Tippe auf ein Feld, um zwischen ja und nein zu wechseln. Schau dir dazu die drei Zellen oben an.</p>
-  <div style="overflow-x:auto"><table class="vtab"><tr><th>Bestandteil</th>${ZID.map(z=>`<th>${esc(ZELLEN[z].n)}</th>`).join('')}</tr>${zeilen}</table></div>
+  <div style="overflow-x:auto"><table class="vtab"><tr><th>Bestandteil</th>${ZID.map(z=>`<th>${esc(ZELLEN[z].n).replace('schleimhaut','&shy;schleimhaut')}</th>`).join('')}</tr>${zeilen}</table></div>
   <div class="zeile"><button class="knopf" id="tPruefen">Tabelle prüfen</button><button class="knopf leise klein" id="tNeu">Leeren</button></div>
   ${g?(alle&&!fehler?`<div class="rueck gut"><strong>Alles richtig!</strong></div><div class="merk"><strong>Merke:</strong> Pflanzen- und Tierzellen haben eine Zellmembran, Cytoplasma und einen Zellkern. Nur Pflanzenzellen haben eine Zellwand und eine große Vakuole. Chloroplasten gibt es nur in Pflanzenzellen, die Licht bekommen.</div>`:`<div class="rueck halb">${!alle?'Fülle zuerst alle Felder aus. ':''}${fehler?fehler+' Feld'+(fehler>1?'er sind':' ist')+' noch falsch. Tipp: Schau dir die Zelle noch einmal an und lies unter „Was fehlt hier?“.':''}</div>`):''}`;
 }
@@ -354,7 +354,7 @@ const MODELLE={
 schema:{n:'Schemazeichnung',u:'aus dem Schulbuch',text:'Eine vereinfachte Zeichnung einer Pflanzenzelle mit beschrifteten Bestandteilen.',
  teile:[],
  aus:[['Sie zeigt, welche Bestandteile eine Zelle hat.','gut'],['Die Bestandteile sind beschriftet und gut zu unterscheiden.','gut'],['Sie zeigt, wo die Bestandteile ungefähr liegen.','gut'],['Sie ist flach. Die echte Zelle ist räumlich.','grenze'],['Die Farben sind ausgedacht. Viele Bestandteile sind im Original farblos.','grenze'],['Sie zeigt nicht, dass sich das Cytoplasma bewegt.','grenze']]},
-pudding:{n:'Wackelpudding-Modell',u:'Modell einer Tierzelle',text:'Grüne Götterspeise in einem Gefrierbeutel, darin eine Pflaume.',
+pudding:{n:'Wackelpudding-Modell',u:'Modell einer Tierzelle',text:'Gelbe Götterspeise in einem Gefrierbeutel, darin eine Pflaume.',
  teile:[['Gefrierbeutel','membran'],['Götterspeise','cyto'],['Pflaume','kern']],
  aus:[['Das Modell ist räumlich wie eine echte Zelle.','gut'],['Das Cytoplasma ist zähflüssig wie Götterspeise.','gut'],['Der Zellkern liegt im Cytoplasma.','gut'],['Der Gefrierbeutel lässt keine Stoffe durch. Die Zellmembran schon.','grenze'],['Das Modell ist riesig. Eine echte Zelle ist mikroskopisch klein.','grenze'],['Das Modell lebt nicht und kann sich nicht teilen.','grenze']]},
 karton:{n:'Schuhkarton-Modell',u:'Modell einer Pflanzenzelle',text:'Ein Schuhkarton, innen mit Frischhaltefolie ausgekleidet, gefüllt mit Tapetenkleister. Darin liegen ein mit Wasser gefüllter Luftballon, eine Murmel und grüne Erbsen.',
@@ -363,7 +363,7 @@ karton:{n:'Schuhkarton-Modell',u:'Modell einer Pflanzenzelle',text:'Ein Schuhkar
 const MID=['schema','pudding','karton'];
 function modellBild(id,klein){
   if(id==='schema')return `<rect x="70" y="40" width="380" height="250" rx="28" fill="#eef4dc" stroke="#9cb077" stroke-width="11"/><rect x="112" y="80" width="296" height="170" rx="30" fill="#f8fbf1" stroke="#b9c99a" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="${115+i*42}" cy="60" rx="12" ry="7" fill="#4f9a3f"/><ellipse cx="${130+i*40}" cy="270" rx="12" ry="7" fill="#4f9a3f"/>`).join('')}<ellipse cx="92" cy="165" rx="16" ry="22" fill="#b9add0" stroke="#7d6f9a" stroke-width="2"/>${klein?'':'<text x="260" y="172" text-anchor="middle" font-size="18" fill="#8a9a6a" font-family="var(--schrift)">Vakuole</text><text x="260" y="318" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Schemazeichnung einer Pflanzenzelle</text>'}`;
-  if(id==='pudding')return `<path d="M120 70Q100 40 150 50L380 48Q420 45 410 80L420 250Q425 295 370 295L150 296Q95 298 100 250Z" fill="#9ed36f" fill-opacity=".75" stroke="#c9d6d8" stroke-width="5"/><path d="M150 50Q260 30 380 48" stroke="#e2eaec" stroke-width="10" fill="none"/><ellipse cx="270" cy="180" rx="42" ry="38" fill="#5a2a5e"/><ellipse cx="258" cy="168" rx="12" ry="9" fill="#8a5590" opacity=".7"/><ellipse cx="200" cy="120" rx="40" ry="14" fill="#fff" opacity=".35"/>${klein?'':'<text x="260" y="320" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Götterspeise im Gefrierbeutel mit einer Pflaume</text>'}`;
+  if(id==='pudding')return `<path d="M120 70Q100 40 150 50L380 48Q420 45 410 80L420 250Q425 295 370 295L150 296Q95 298 100 250Z" fill="#f3cf6b" fill-opacity=".75" stroke="#c9d6d8" stroke-width="5"/><path d="M150 50Q260 30 380 48" stroke="#e2eaec" stroke-width="10" fill="none"/><ellipse cx="270" cy="180" rx="42" ry="38" fill="#5a2a5e"/><ellipse cx="258" cy="168" rx="12" ry="9" fill="#8a5590" opacity=".7"/><ellipse cx="200" cy="120" rx="40" ry="14" fill="#fff" opacity=".35"/>${klein?'':'<text x="260" y="320" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Götterspeise im Gefrierbeutel mit einer Pflaume</text>'}`;
   return `<polygon points="60,110 380,110 460,60 140,60" fill="#d6b07a"/><polygon points="380,110 460,60 460,240 380,290" fill="#a9824e"/><rect x="60" y="110" width="320" height="180" fill="#c39a62"/><polygon points="76,120 370,120 440,76 150,76" fill="#f4f1e6" stroke="#cfd9db" stroke-width="3"/><ellipse cx="250" cy="100" rx="96" ry="22" fill="#7fb7e6" stroke="#5a92c4" stroke-width="2"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${100+i*30+(i%2)*8}" cy="${i%2?82:114}" r="7" fill="#5fa045" stroke="#3d7a2c"/>`).join('')}<circle cx="135" cy="98" r="11" fill="#c64a3a" stroke="#8a2a20"/>${klein?'':'<text x="260" y="320" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Schuhkarton-Modell, von oben geöffnet</text>'}`;
 }
 function M(){if(!S.m[S.modell])S.m[S.modell]={tz:{},tGepr:false,z:{},sel:null,gepr:false,reih:mische(MODELLE[S.modell].aus.map((_,i)=>i))};return S.m[S.modell]}
@@ -422,7 +422,7 @@ function falten(){
   $('falt').value=n;$('faltWert').textContent=n;
   $('fWerte').innerHTML=`<div><b>${fmt(Math.round(W/10))} cm</b><span>Breite des Raums</span></div><div><b>${fmt(Math.round(L/10))} cm</b><span>Länge der Fläche</span></div><div class="gross"><b>${fmt(Math.round(fakt*10)/10)}×</b><span>so viel Fläche</span></div>`;
 }
-const BSP=[['Wurzelhaare','Feine Ausstülpungen an der Wurzelspitze, oft Tausende an einer Pflanze.','wasser'],['Laubblatt','Flach und breit gebaut, mit großer Fläche zur Sonne.','licht'],['Interzellularräume im Blatt','Viele Lücken zwischen den Zellen des Schwammgewebes.','gas'],['Kiemen eines Fisches','Viele dünne, gefaltete Kiemenblättchen.','o2wasser'],['Lungenbläschen','Millionen winziger Bläschen am Ende der Bronchien.','o2luft'],['Darmzotten','Unzählige fingerförmige Ausstülpungen der Darmwand.','naehr'],['Heizkörper mit Rippen','Ein Gegenstand aus dem Alltag: viele dünne Bleche statt einer glatten Fläche.','waerme'],['Frotteehandtuch','Ein Gegenstand aus dem Alltag: viele kleine Schlingen statt glattem Stoff.','trocknen']];
+const BSP=[['Wurzelhaare','Feine Ausstülpungen kurz hinter der Wurzelspitze, oft Tausende an einer Pflanze.','wasser'],['Laubblatt','Flach und breit gebaut, mit großer Fläche zur Sonne.','licht'],['Interzellularräume im Blatt','Viele Lücken zwischen den Zellen des Schwammgewebes.','gas'],['Kiemen eines Fisches','Viele dünne, gefaltete Kiemenblättchen.','o2wasser'],['Lungenbläschen','Millionen winziger Bläschen am Ende der Bronchien.','o2luft'],['Darmzotten','Unzählige fingerförmige Ausstülpungen der Darmwand.','naehr'],['Heizkörper mit Rippen','Ein Gegenstand aus dem Alltag: viele dünne Bleche statt einer glatten Fläche.','waerme'],['Frotteehandtuch','Ein Gegenstand aus dem Alltag: viele kleine Schlingen statt glattem Stoff.','trocknen']];
 const FUNK={wasser:'Wasser und Mineralstoffe aus dem Boden aufnehmen',licht:'Möglichst viel Licht einfangen',gas:'Gase im Blatt verteilen',o2wasser:'Sauerstoff aus dem Wasser aufnehmen',o2luft:'Sauerstoff aus der Luft aufnehmen',naehr:'Nährstoffe aus der Nahrung aufnehmen',waerme:'Viel Wärme an die Luft abgeben',trocknen:'Viel Wasser aufsaugen'};
 function beispiele(){
   const B=S.bsp,g=S.bspGepr,alle=BSP.every((_,i)=>B[i]),fehler=BSP.filter((b,i)=>B[i]&&B[i]!==b[2]).length,opt=mischeFest(Object.keys(FUNK));

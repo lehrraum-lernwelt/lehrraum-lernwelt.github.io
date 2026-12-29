@@ -106,7 +106,7 @@ const A = [
   {n:"Fledermaus", w:true, k:"s", tip:"Sie hat Knochen in den Flügeln, im Rumpf und im Kopf.", why:"Die Fledermaus hat ein Knochenskelett mit Wirbelsäule, genau wie du.", m:["Fell aus Haaren","atmet mit der Lunge","die Jungen trinken Milch","kann fliegen"]},
   {n:"Delfin", w:true, k:"s", tip:"Er lebt im Wasser, hat aber ein Knochenskelett.", why:"Auch wenn er im Wasser lebt: Der Delfin hat eine Wirbelsäule.", m:["fast nackte Haut","atmet mit der Lunge und taucht dafür auf","die Jungen trinken Milch"]},
   {n:"Amsel", w:true, k:"v", tip:"Vögel haben leichte, hohle Knochen.", why:"Vögel haben ein Knochenskelett mit Wirbelsäule.", m:["Federn","atmet mit der Lunge","legt Eier mit harter Kalkschale","gleichwarm"]},
-  {n:"Pinguin", w:true, k:"v", tip:"Er kann nicht fliegen, hat aber Knochen wie andere Vögel.", why:"Der Pinguin ist ein Vogel und hat eine Wirbelsäule.", m:["Federn","atmet mit der Lunge","legt Eier mit harter Kalkschale","kann nicht fliegen, aber gut schwimmen"]},
+  {n:"Pinguin", w:true, k:"v", tip:"Er kann nicht fliegen, ist aber ein Vogel. Seine Knochen sind schwerer als bei der Amsel – das hilft beim Tauchen.", why:"Der Pinguin ist ein Vogel und hat eine Wirbelsäule.", m:["Federn","atmet mit der Lunge","legt Eier mit harter Kalkschale","kann nicht fliegen, aber gut schwimmen"]},
   {n:"Forelle", w:true, k:"f", tip:"Beim Fischessen findest du die Gräten.", why:"Die Forelle hat eine Wirbelsäule. Die Gräten gehören zu ihrem Skelett.", m:["Schuppen","atmet mit Kiemen","Flossen"]},
   {n:"Seepferdchen", w:true, k:"f", tip:"Es sieht seltsam aus, hat aber Knochen.", why:"Das Seepferdchen ist ein Fisch und hat eine Wirbelsäule.", m:["Knochenplatten unter der Haut","atmet mit Kiemen","Flossen"]},
   {n:"Grasfrosch", w:true, k:"l", tip:"Er hat lange Beinknochen zum Springen.", why:"Der Grasfrosch hat ein Knochenskelett mit Wirbelsäule.", m:["nackte, feuchte Haut","die Larven (Kaulquappen) leben im Wasser und atmen mit Kiemen","wechselwarm"]},
@@ -138,7 +138,7 @@ const pic = (a, gel) => { const b = BILD[a.n], zeig = gel && b.ws;
 
 function intro(){
   stage = 0;
-  app.innerHTML = `<div class="panel crit"><h3>Das Kriterium</h3><p>Wirbeltiere haben ein <strong>Innenskelett aus Knochen</strong>. Der wichtigste Teil davon ist die <strong>Wirbelsäule</strong>. Tiere ohne Wirbelsäule sind keine Wirbeltiere.</p></div>
+  app.innerHTML = `<div class="panel crit"><h3>Das Kriterium</h3><p>Wirbeltiere haben ein <strong>Innenskelett aus Knochen</strong> (bei Haien und Rochen aus Knorpel). Der wichtigste Teil davon ist die <strong>Wirbelsäule</strong>. Tiere ohne Wirbelsäule sind keine Wirbeltiere.</p></div>
   <div class="panel game"><h3>So geht’s</h3><p><strong>Runde 1:</strong> Entscheide für ${A.length} Tiere: Wirbeltier oder nicht?</p><p><strong>Runde 2:</strong> Ordne alle Wirbeltiere einer der fünf Wirbeltierklassen zu.</p><p class="muted">Wenn du nicht weiterweißt, tippe auf „Tipp“.</p><div class="row" style="margin-top:12px"><button class="btn primary" id="go">Runde 1 starten</button><button class="btn" id="go2">Gleich zu Runde 2</button></div></div>`;
   document.getElementById("go").onclick = () => startStage(1);
   document.getElementById("go2").onclick = () => startStage(2);

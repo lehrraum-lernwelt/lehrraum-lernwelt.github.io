@@ -44,7 +44,7 @@ header{padding:.5rem 0 1rem;}
 /* Zuchtziel */
 .goal{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:1rem;margin-bottom:1rem;}
 .goal-top{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between;}
-.seg{display:inline-flex;background:var(--surface-2);border:2px solid var(--line);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap;}
+.seg{display:inline-flex;background:var(--surface-2);border:2px solid var(--line);border-radius:1.6rem;padding:3px;gap:3px;flex-wrap:wrap;}
 .seg button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--ink);padding:.4rem .9rem;border-radius:999px;cursor:pointer;min-height:40px;}
 .seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface);}
 .goal-text{color:var(--muted);margin:.6rem 0 .8rem;}
@@ -147,7 +147,7 @@ details[open] summary::after{content:"–";}
     </div>
     <p class="goal-text" id="goalText"></p>
     <div class="tracks" id="tracks"></div>
-    <p class="hint" style="margin-top:.6rem">Der Punkt zeigt den Durchschnitt aller Tiere dieser Generation. Gelb ist der Zielbereich.</p>
+    <p class="hint" style="margin-top:.6rem">Der Punkt zeigt den Durchschnitt aller Tiere dieser Generation. Orange ist der Zielbereich.</p>
     <div class="reached" id="reached" role="status"></div>
   </section>
 
@@ -357,7 +357,7 @@ details[open] summary::after{content:"–";}
     });
     var r = el("reached");
     if(state.reachedAt!==null){
-      r.textContent = "Zuchtziel „"+GOALS[state.goal].label+"“ erreicht in Generation "+state.reachedAt+"! Alle Durchschnittswerte liegen im gelben Bereich.";
+      r.textContent = "Zuchtziel „"+GOALS[state.goal].label+"“ erreicht in Generation "+state.reachedAt+"! Alle Durchschnittswerte liegen im orangen Bereich.";
       r.classList.add("show");
     } else { r.classList.remove("show"); r.textContent=""; }
   }

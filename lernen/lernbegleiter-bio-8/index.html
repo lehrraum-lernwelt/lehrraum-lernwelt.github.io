@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 .knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
 .chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
 .kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
-.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:1.625rem;background:var(--flaeche-2);max-width:100%}
 .seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
 .rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
@@ -97,7 +97,7 @@ button{font:inherit;color:inherit}
 .nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
 .nav-titel.sichtbar{opacity:1}
 @media (max-width:480px){.nav-titel{display:none}}
-.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf{grid-column:3;justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
 .rundknopf:hover{background:var(--schwebe)}
 .kopf{padding:1.1rem 0 .9rem}
 .pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
@@ -145,9 +145,9 @@ textarea{width:100%;padding:.6rem .8rem;border:0;border-radius:var(--radius);bac
 .eintrag h3{font-size:1.05rem;margin:0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .eintrag p{margin:.25rem 0 0}
 .eintrag .bsp{color:var(--text-2);font-size:.9375rem}
-.chip.m{background:var(--interaktion-hell);color:var(--interaktion)}
-.chip.f{background:var(--bibliothek-hell);color:var(--bibliothek)}
-.chip.o{background:var(--lernen-hell);color:var(--lernen)}
+.chip.m{background:var(--interaktion-hell);color:color-mix(in srgb,var(--interaktion) 75%,var(--text))}
+.chip.f{background:var(--bibliothek-hell);color:color-mix(in srgb,var(--bibliothek) 75%,var(--text))}
+.chip.o{background:var(--lernen-hell);color:color-mix(in srgb,var(--lernen) 75%,var(--text))}
 .chip.a{background:var(--unterrichten-hell);color:var(--unterrichten)}
 mark{background:var(--akzent-hell);color:inherit;border-radius:.2rem;padding:0 .1rem}
 .lernkarte{min-height:15rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.5rem;border-radius:var(--radius-gross);background:var(--flaeche-2);margin-top:.8rem;cursor:pointer}
@@ -259,7 +259,7 @@ const G=[
 ['Palisadengewebe','f','Schicht aus langen, dicht stehenden Zellen unter der oberen Epidermis. Die Zellen enthalten besonders viele Chloroplasten. Hier läuft die meiste Fotosynthese ab.'],
 ['Schwammgewebe','f','Lockeres Gewebe im Blatt mit großen Lufträumen (Interzellularen). Durch diese Räume verteilen sich die Gase.'],
 ['Leitbündel','f','Die Blattadern. Sie transportieren Wasser und Mineralstoffe ins Blatt und Nährstoffe aus dem Blatt heraus.'],
-['Zellatmung','f','Vorgang in allen Lebewesen: Glukose wird mit Sauerstoff abgebaut, dabei wird Energie frei. Es entstehen Kohlenstoffdioxid und Wasser. Pflanzen atmen Tag und Nacht.'],
+['Zellatmung','f','Vorgang in fast allen Lebewesen: Glukose wird mit Sauerstoff abgebaut, dabei wird Energie frei. Es entstehen Kohlenstoffdioxid und Wasser. Pflanzen atmen Tag und Nacht.'],
 ['Glimmspanprobe','f','Nachweis für Sauerstoff: Ein glimmender Holzspan flammt in Sauerstoff hell auf.'],
 ['Kalkwasserprobe','f','Nachweis für Kohlenstoffdioxid: Klares Kalkwasser wird milchig trüb.'],
 ['Ökosystem','o','Ein Lebensraum zusammen mit allen Lebewesen, die darin leben, und ihren Beziehungen, z. B. ein Wald oder ein Bach.','Ökosystem = Biotop + Biozönose'],

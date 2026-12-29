@@ -65,6 +65,7 @@ svg{display:block;width:100%;height:auto;}
 .controls button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600;}
 .speed{display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--muted);}
 .speed input{width:110px;}
+input{accent-color:var(--accent);}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
 .chips label{display:flex;align-items:center;gap:6px;background:var(--chip);padding:6px 12px;border-radius:999px;font-size:.92rem;cursor:pointer;}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
@@ -97,20 +98,30 @@ details.facts li + li{margin-top:5px;}
 .epi{fill:var(--epi);} .bm{fill:var(--bm);} .endo{fill:var(--endo);}
 .plasma{fill:var(--plasma);}
 .lbl,.lbl-strong,.ca{paint-order:stroke;stroke:#fff;stroke-opacity:.8;stroke-width:3px;stroke-linejoin:round;}
-.lbl{fill:var(--muted);font-size:10px;font-family:inherit;}
-.lbl-strong{fill:var(--text);font-size:12px;font-weight:600;}
+.lbl{fill:var(--muted);font-size:13px;font-family:inherit;}
+.lbl-strong{fill:var(--text);font-size:15px;font-weight:600;}
 .lbl-wall[y="289"]{paint-order:stroke;stroke:#fff;stroke-opacity:.85;stroke-width:3px;stroke-linejoin:round;}
-.lbl-wall{fill:var(--wall-text);font-size:9.5px;}
+.lbl-wall{fill:var(--wall-text);font-size:12.5px;font-weight:600;}
 .p-o2{fill:var(--o2);stroke:#0f4f9c;} .p-co2{fill:var(--co2);stroke:#8a5200;} .p-hco3{fill:var(--hco3);stroke:#58338a;} .p-cl{fill:var(--cl);stroke:#1a663a;}
 .p-o2,.p-co2,.p-hco3,.p-cl{stroke-width:.6;}
 .tracked{stroke:var(--text);stroke-width:1;}
 .trail{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 3;}
 .trail.o2{stroke:var(--o2);} .trail.co2{stroke:var(--co2);}
-.ca{fill:var(--text);font-size:9px;font-weight:700;}
+.ca{fill:var(--text);font-size:12px;font-weight:700;}
 .phase-bg{fill:var(--surface);stroke:var(--line);}
-.phase-t{fill:var(--text);font-size:12px;font-weight:700;}
-.phase-s{fill:var(--muted);font-size:9px;}
+.phase-t{fill:var(--text);font-size:15px;font-weight:700;}
+.phase-s{fill:var(--muted);font-size:12px;}
 .steps p{margin:10px 0 0;font-size:.93rem;color:var(--muted);}
+.quizkopf{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--muted);}
+.quizfrage{margin:6px 0 12px !important;font-size:1.05rem !important;font-weight:600;color:var(--text) !important;}
+.antworten{display:grid;gap:8px;}
+.antworten button{font:inherit;text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;}
+.antworten button:hover:not(:disabled){background:var(--chip);}
+.antworten button:disabled{cursor:default;}
+.antworten button.ok{border-color:var(--ok);background:var(--ok-bg);font-weight:600;}
+.antworten button.nein{border-color:var(--err);background:var(--err-bg);}
+.rueck{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--chip);}
+.quizknopf{margin-top:12px;font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);cursor:pointer;}
 @media (prefers-reduced-motion: reduce){ .seg button{transition:none;} }
 </style>
 <link rel="stylesheet" href="../schriften/schriften.css">
@@ -121,7 +132,7 @@ details.facts li + li{margin-top:5px;}
 <nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><script>if(/[?&]blatt(=|&|$)/.test(location.search))document.currentScript.parentNode.style.setProperty('display','none','important')</script><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a><script data-rueckweg>(function(){var m=/[?&]tafel=(frei|[0-9a-f]{8,64})(&|$)/.exec(location.search);if(!m)return;var z=(window.LEHRRAUM_START||'')+'/Lehrraum/#/tafel'+(m[1]==='frei'?'':'?klasse='+m[1]);function los(){var a=document.querySelector('a[href="../"]');if(!a)return;a.href=z;a.setAttribute('aria-label','Zurück zur Tafel');var w=document.createTreeWalker(a,4),t;while((t=w.nextNode()))t.nodeValue=t.nodeValue.replace(/Lernangebote/,'Tafel');a.addEventListener('click',function(e){e.preventDefault();window.close();setTimeout(function(){location.href=z},300)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',los):los()})()</script></nav>
 <main>
   <h1>Gasaustausch in der Alveole</h1>
-  <p class="sub">Wie Sauerstoff ins Blut gelangt und Kohlenstoffdioxid ausgeatmet wird.</p>
+  <p class="sub">Wie Sauerstoff in den Lungenbläschen (Alveolen) ins Blut gelangt und Kohlenstoffdioxid ausgeatmet wird.</p>
 
   <div class="seg" role="group" aria-label="Niveau">
     <button type="button" data-mode="basis" class="on">Basis (Sek. I)</button>
@@ -133,7 +144,7 @@ details.facts li + li{margin-top:5px;}
   </div>
 
   <figure class="stage">
-    <svg id="scene" viewBox="0 0 400 452" role="img" aria-label="Animierter Querschnitt durch eine Alveole und eine Lungenkapillare. Sauerstoff diffundiert aus der Alveole in die roten Blutkörperchen, Kohlenstoffdioxid diffundiert aus dem Blut in die Alveole und wird ausgeatmet.">
+    <svg id="scene" viewBox="0 0 400 474" role="img" aria-label="Animierter Querschnitt durch eine Alveole und eine Lungenkapillare. Sauerstoff diffundiert aus der Alveole in die roten Blutkörperchen, Kohlenstoffdioxid diffundiert aus dem Blut in die Alveole und wird ausgeatmet.">
       <defs>
         <linearGradient id="venArt" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stop-color="#5b3a8c" stop-opacity="0.22"/>
@@ -172,25 +183,36 @@ details.facts li + li{margin-top:5px;}
       <g id="gO2"></g>
 
       <g id="gLabels">
-        <text class="lbl" x="243" y="14">Bronchiole</text>
-        <text class="lbl" x="243" y="27">Ein- und Ausatmung</text>
-        <text class="lbl-strong" x="200" y="140" text-anchor="middle">Alveole (Atemluft)</text>
-        <text class="lbl" x="200" y="156" text-anchor="middle">pO₂ ≈ 100 mmHg, pCO₂ ≈ 40 mmHg</text>
-        <path class="zeiger" d="M345 286H352V306"/><circle cx="352" cy="306" r="1.800" fill="#8a5a4c"/>
-        <text class="lbl-wall" x="342" y="289" text-anchor="end">Blut-Luft-Schranke, ca. 0,5 µm</text>
-        <text class="lbl-strong" x="6" y="433">venös</text>
-        <text id="venT" class="lbl" x="6" y="446">pO₂ ≈ 40, pCO₂ ≈ 46 mmHg</text>
-        <text class="lbl-strong" x="394" y="433" text-anchor="end">arteriell</text>
-        <text class="lbl" x="394" y="446" text-anchor="end">pO₂ ≈ 100, pCO₂ ≈ 40 mmHg</text>
-        <text class="lbl" x="200" y="433" text-anchor="middle">Blutfluss ➜</text>
-        <text id="contactT" class="lbl" x="200" y="446" text-anchor="middle">Kontaktzeit ≈ 0,75 s</text>
-        <text class="lbl-wall" x="200" y="415.5" text-anchor="middle">Kapillarwand</text>
+        <text class="lbl" x="246" y="17">Bronchiole</text>
+        <text class="lbl" x="246" y="33">Ein- und Ausatmung</text>
+        <text class="lbl-strong" x="200" y="140" text-anchor="middle" data-nur="basis">Luft im Lungenbläschen</text>
+        <text class="lbl" x="200" y="158" text-anchor="middle" data-nur="basis">mehr O₂, weniger CO₂ als im Blut</text>
+        <text class="lbl-strong" x="200" y="140" text-anchor="middle" data-nur="erweitert">Alveole (Atemluft)</text>
+        <text class="lbl" x="200" y="158" text-anchor="middle" data-nur="erweitert">pO₂ ≈ 100 mmHg, pCO₂ ≈ 40 mmHg</text>
+        <path class="zeiger" d="M345 285H352V306"/><circle cx="352" cy="306" r="1.800" fill="#8a5a4c"/>
+        <text class="lbl-wall" x="341" y="289" text-anchor="end" data-nur="basis">sehr dünne Wand</text>
+        <text class="lbl-wall" x="341" y="289" text-anchor="end" data-nur="erweitert">Blut-Luft-Schranke, ca. 0,5 µm</text>
+        <text class="lbl-strong" x="6" y="434" data-nur="basis">vom Körper</text>
+        <text class="lbl" x="6" y="451" data-nur="basis">weniger O₂</text>
+        <text class="lbl" x="6" y="467" data-nur="basis">mehr CO₂</text>
+        <text class="lbl-strong" x="394" y="434" text-anchor="end" data-nur="basis">zum Herzen</text>
+        <text class="lbl" x="394" y="451" text-anchor="end" data-nur="basis">mehr O₂</text>
+        <text class="lbl" x="394" y="467" text-anchor="end" data-nur="basis">weniger CO₂</text>
+        <text class="lbl-strong" x="6" y="434" data-nur="erweitert">venös</text>
+        <text id="venO" class="lbl" x="6" y="451" data-nur="erweitert">pO₂ ≈ 40 mmHg</text>
+        <text id="venC" class="lbl" x="6" y="467" data-nur="erweitert">pCO₂ ≈ 46 mmHg</text>
+        <text class="lbl-strong" x="394" y="434" text-anchor="end" data-nur="erweitert">arteriell</text>
+        <text class="lbl" x="394" y="451" text-anchor="end" data-nur="erweitert">pO₂ ≈ 100 mmHg</text>
+        <text class="lbl" x="394" y="467" text-anchor="end" data-nur="erweitert">pCO₂ ≈ 40 mmHg</text>
+        <text class="lbl" x="200" y="438" text-anchor="middle">Blutfluss ➜</text>
+        <text id="contactT" class="lbl" x="200" y="455" text-anchor="middle"></text>
+        <text class="lbl-wall" x="200" y="417" text-anchor="middle">Kapillarwand</text>
       </g>
       <g id="gPhase">
         <g id="strom" class="strom"><path d="M200 4V30M191 21L200 31L209 21"/></g>
-        <rect class="phase-bg" x="6" y="6" width="128" height="38" rx="8"/>
-        <text id="phaseT" class="phase-t" x="16" y="23">Einatmen ↓</text>
-        <text class="phase-s" x="16" y="37">Diffusion läuft weiter</text>
+        <rect class="phase-bg" x="6" y="6" width="144" height="44" rx="9"/>
+        <text id="phaseT" class="phase-t" x="15" y="25">Einatmen ↓</text>
+        <text class="phase-s" x="15" y="42">Diffusion läuft weiter</text>
       </g>
     </svg>
   </figure>
@@ -219,16 +241,26 @@ details.facts li + li{margin-top:5px;}
     <span><svg class="mol p-co2" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-co2"/></svg>Kohlenstoffdioxid (CO₂)</span>
     <span class="ext" hidden><svg class="mol p-hco3" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-hco3"/></svg>Hydrogencarbonat (HCO₃⁻)</span>
     <span class="ext" hidden><svg class="mol p-cl" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-cl"/></svg>Chlorid (Cl⁻)</span>
-    <span><span class="ery-swatch"></span>Erythrozyt: sauerstoffarm bis sauerstoffreich</span>
+    <span><span class="ery-swatch"></span>Rotes Blutkörperchen (Erythrozyt): sauerstoffarm bis sauerstoffreich</span>
   </div>
+
+  <section class="steps">
+    <h2>Dein Auftrag</h2>
+    <ol>
+      <li>Tippe auf „Weg verfolgen“. Beschreibe den Weg eines Sauerstoff- und eines Kohlenstoffdioxid-Teilchens.</li>
+      <li>Achte auf die roten Blutkörperchen: Wie verändert sich ihre Farbe von links nach rechts?</li>
+      <li>Schalte von „Ruhe“ auf „Belastung“ um. Nenne zwei Unterschiede.</li>
+      <li>Teste dich danach unten im Quiz.</li>
+    </ol>
+  </section>
 
   <section class="steps">
     <h2>Ablauf</h2>
     <ol id="stepsBasis">
-      <li>Beim Einatmen gelangt frische Luft mit viel Sauerstoff in die Alveole.</li>
-      <li>Sauerstoff diffundiert vom hohen Partialdruck in der Alveole (ca. 100 mmHg) zum niedrigen im Blut (ca. 40 mmHg) durch die sehr dünne Blut-Luft-Schranke.</li>
-      <li>In den roten Blutkörperchen bindet Sauerstoff an Hämoglobin. Das Blut wird hellrot und fließt zum Herzen und weiter in den Körper.</li>
-      <li>Kohlenstoffdioxid nimmt den umgekehrten Weg: vom Blut (ca. 46 mmHg) in die Alveole (ca. 40 mmHg). Von dort wird es ausgeatmet.</li>
+      <li>Beim Einatmen gelangt frische Luft mit viel Sauerstoff in die Lungenbläschen.</li>
+      <li>Im Lungenbläschen ist mehr Sauerstoff als im ankommenden Blut. Teilchen verteilen sich von selbst dorthin, wo weniger von ihnen sind. Das nennt man <strong>Diffusion</strong>. So wandert Sauerstoff durch die sehr dünne Wand ins Blut.</li>
+      <li>In den roten Blutkörperchen bindet Sauerstoff an den roten Blutfarbstoff Hämoglobin. Das Blut wird hellrot, fließt zum Herzen und weiter in den Körper.</li>
+      <li>Kohlenstoffdioxid nimmt den umgekehrten Weg: Im ankommenden Blut ist mehr davon als im Lungenbläschen. Es diffundiert in die Luft und wird ausgeatmet.</li>
     </ol>
     <ol id="stepsExt" hidden>
       <li>Treibende Kraft ist das Partialdruckgefälle: O₂ von ca. 100 auf 40 mmHg, CO₂ von ca. 46 auf 40 mmHg.</li>
@@ -238,13 +270,25 @@ details.facts li + li{margin-top:5px;}
       <li>HCO₃⁻ strömt im Austausch gegen Cl⁻ in die Erythrozyten (Umkehr des Hamburger-Shifts). Die Carboanhydrase (CA) bildet daraus CO₂ und H₂O.</li>
       <li>CO₂ diffundiert in die Alveole und wird ausgeatmet. Die O₂-Bindung an Hb erleichtert zusätzlich die CO₂-Abgabe (Haldane-Effekt).</li>
     </ol>
-    <p>Wichtig: Der Gasaustausch läuft beim Ein- und beim Ausatmen ununterbrochen weiter. Die Atmung erneuert nur einen Teil der Luft in der Alveole und hält so das Partialdruckgefälle aufrecht.</p>
+    <p data-nur="basis">Wichtig: Der Gasaustausch läuft beim Ein- und beim Ausatmen ohne Pause weiter. Jeder Atemzug bringt frische Luft nach. So bleibt im Lungenbläschen immer mehr Sauerstoff als im Blut.</p>
+    <p data-nur="erweitert">Wichtig: Der Gasaustausch läuft beim Ein- und beim Ausatmen ununterbrochen weiter. Die Atmung erneuert nur einen Teil der Luft in der Alveole und hält so das Partialdruckgefälle aufrecht.</p>
     <p id="loadNote"></p>
+  </section>
+
+  <section class="steps" id="quiz" aria-labelledby="quizH">
+    <h2 id="quizH">Teste dich</h2>
+    <div id="quizInhalt" aria-live="polite"></div>
   </section>
 
   <details class="facts">
     <summary>Hintergrundwissen</summary>
-    <ul>
+    <ul data-nur="basis">
+      <li>Deine Lunge enthält mehrere Hundert Millionen Lungenbläschen. Ausgebreitet wäre ihre Fläche rund 100 m² groß – mehr als eine Spielfeldhälfte beim Volleyball (81 m²). Je größer die Fläche, desto mehr Gas kann gleichzeitig hindurch.</li>
+      <li>Die Wand zwischen Luft und Blut ist meist dünner als ein tausendstel Millimeter.</li>
+      <li>Die Lunge wird beim Ausatmen nie ganz leer: Rund 2,5–3 Liter Luft bleiben darin (Erwachsene in Ruhe).</li>
+      <li>Ein rotes Blutkörperchen kann viele Hundert Millionen Sauerstoff-Teilchen aufnehmen. Im Modell sind es nur vier.</li>
+    </ul>
+    <ul data-nur="erweitert">
       <li>Die Lunge enthält mehrere Hundert Millionen Alveolen mit einer Gasaustauschfläche von rund 100 m² (Angaben schwanken je nach Quelle).</li>
       <li>Die Diffusionsstrecke zwischen Luft und Blut beträgt meist weniger als 1 µm, an den dünnsten Stellen nur etwa 0,2 µm.</li>
       <li>CO₂ diffundiert etwa 20-mal leichter durch Gewebe als O₂. Deshalb genügt ihm ein kleines Druckgefälle von nur ca. 6 mmHg.</li>
@@ -267,8 +311,8 @@ function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const
 
 const G={capTop:316,capBot:396,capMid:356,memTop:300,memBot:316,ax0:44,ax1:356,ay0:66,ay1:290};
 const LOADS={
-  ruhe:{eryV:24,spawn:2.8,pre:3,inh:2.6,exh:2.6,amp:0.035,vent:1,o2out:4,poolMax:30,co2:2,hco3:1,ven:'pO₂ ≈ 40, pCO₂ ≈ 46 mmHg',contact:'Kontaktzeit ≈ 0,75 s'},
-  belastung:{eryV:60,spawn:1.1,pre:1,inh:1.1,exh:1.1,amp:0.075,vent:2.4,o2out:5,poolMax:50,co2:3,hco3:3,ven:'pO₂ ≈ 20, pCO₂ ≈ 60 mmHg',contact:'Kontaktzeit ≈ 0,3 s'}
+  ruhe:{eryV:24,spawn:2.8,pre:3,inh:2.6,exh:2.6,amp:0.035,vent:1,o2out:4,poolMax:30,co2:2,hco3:1,venO:'pO₂ ≈ 40 mmHg',venC:'pCO₂ ≈ 46 mmHg',contact:'Kontaktzeit ≈ 0,75 s',tempo:'fließt langsam'},
+  belastung:{eryV:60,spawn:1.1,pre:1,inh:1.1,exh:1.1,amp:0.075,vent:2.4,o2out:5,poolMax:50,co2:3,hco3:3,venO:'pO₂ ≈ 20 mmHg',venC:'pCO₂ ≈ 60 mmHg',contact:'Kontaktzeit ≈ 0,3 s',tempo:'fließt schneller'}
 };
 const L=()=>LOADS[S.load];
 const O2_SLOTS=[[-7,-3.5],[7,-3.5],[-7,4],[7,4]];
@@ -312,6 +356,29 @@ const CAP={
     goneBlood:'Das Teilchen hat den Ausschnitt verlassen.'
   }
 };
+
+/* Klasse 7/8: dieselben Schritte ohne Partialdrücke und ohne Fachwörter der Oberstufe */
+const CAP_BASIS={
+  o2:{
+    inflow:'O₂ strömt mit der eingeatmeten Luft in das Lungenbläschen.',
+    wander:'O₂ bewegt sich frei in der Luft des Lungenbläschens. Hier gibt es viel Sauerstoff.',
+    toMembrane:'O₂ wandert zur Wand. Dahinter im Blut ist weniger Sauerstoff.',
+    cross:'O₂ diffundiert durch die sehr dünne Wand ins Blut.',
+    toEry:'O₂ wandert durch das Blutplasma in ein rotes Blutkörperchen.',
+    gone:'O₂ hat den Ausschnitt mit dem sauerstoffreichen Blut verlassen – auf dem Weg zum Herzen.'
+  },
+  co2:{
+    boundCO2:'CO₂ kommt mit dem Blut aus dem Körper. Dort ist es bei der Zellatmung entstanden.',
+    toMem:'CO₂ wandert zur Wand. Dahinter in der Luft ist weniger CO₂.',
+    crossUp:'CO₂ diffundiert durch die sehr dünne Wand in das Lungenbläschen.',
+    drift:'CO₂ ist jetzt in der Luft des Lungenbläschens.',
+    exhale:'CO₂ wird mit der Luft ausgeatmet.',
+    exhale2:'CO₂ wird mit der Luft ausgeatmet.',
+    driftWait:'CO₂ sammelt sich im Lungenbläschen, bis du ausatmest. Aus dem Blut kommt trotzdem weiter CO₂ nach.',
+    pushBack:'Einströmende Frischluft schiebt CO₂ zurück in das Lungenbläschen.'
+  }
+};
+const bildtext=(art,k)=>(S.mode==='basis'&&CAP_BASIS[art][k])||CAP[art][k];
 
 function makeEry(x){
   const g=mk('g',{},gEry);
@@ -468,8 +535,8 @@ function update(dt){
   for(const p of parts)updatePart(p,dt);
   for(const p of parts){
     if(!p.dead)continue;
-    if(p===track.o2){$('capO2').textContent=p.state==='o2exhale2'?CAP.o2.exhaled:CAP.o2.gone;track.o2=null;track.lastO2='gone';}
-    if(p===track.co2){$('capCO2').textContent=(p.state==='exhale2')?CAP.co2.gone:CAP.co2.goneBlood;track.co2=null;track.lastCO2='gone';}
+    if(p===track.o2){$('capO2').textContent=bildtext('o2',p.state==='o2exhale2'?'exhaled':'gone');track.o2=null;track.lastO2='gone';}
+    if(p===track.co2){$('capCO2').textContent=bildtext('co2',p.state==='exhale2'?'gone':'goneBlood');track.co2=null;track.lastCO2='gone';}
     for(const tr of trails)if(tr.p===p&&tr.fade===null)tr.fade=3;
     p.el.remove();if(p.lbl)p.lbl.remove();
   }
@@ -507,12 +574,12 @@ function updateCaptions(){
   const ext=S.mode==='erweitert';
   if(track.o2){
     let k=track.o2.state; if(k==='bound'&&ext)k='boundExt';
-    if(k!==track.lastO2){track.lastO2=k;$('capO2').textContent=CAP.o2[k]||'';}
+    if(k!==track.lastO2){track.lastO2=k;$('capO2').textContent=bildtext('o2',k)||'';}
   }
   if(track.co2){
     let k=track.co2.state;
     if(k==='drift'&&S.cycle&&phase==='inhale')k='driftWait';
-    if(k!==track.lastCO2&&CAP.co2[k]){track.lastCO2=k;$('capCO2').textContent=CAP.co2[k];}
+    if(k!==track.lastCO2&&CAP.co2[k]){track.lastCO2=k;$('capCO2').textContent=bildtext('co2',k);}
   }
 }
 
@@ -582,11 +649,65 @@ $('tCycle').addEventListener('change',e=>{
 });
 function applyLoadUI(){
   const b=S.load==='belastung', ext=S.mode==='erweitert';
-  $('venT').textContent=L().ven;$('contactT').textContent=L().contact;
-  $('loadNote').textContent=b
-    ?'Belastung: Das Herz pumpt bis zu fünfmal so viel Blut pro Minute. Die Erythrozyten kommen sauerstoffärmer an (Sättigung bis ca. 25 %) und nehmen mehr O₂ auf. Trotz kürzerer Kontaktzeit sind sie am Ende wieder fast voll beladen. Schnelleres und tieferes Atmen hält die Luft in der Alveole frisch.'+(ext?' Bei Ausdauersportlern kann die arterielle O₂-Sättigung unter Maximalbelastung leicht sinken, weil die Kontaktzeit dann sehr kurz wird.':'')
-    :'Ruhe: Das venöse Blut ist noch zu etwa drei Vierteln mit O₂ beladen. Jeder Erythrozyt nimmt deshalb nur wenig O₂ auf. Der Rest ist eine Reserve für Belastung.';
+  $('venO').textContent=L().venO;$('venC').textContent=L().venC;$('contactT').textContent=ext?L().contact:L().tempo;
+  $('loadNote').textContent=!ext
+    ?(b?'Belastung: Deine Muskeln verbrauchen mehr Sauerstoff. Das Blut kommt sauerstoffärmer in der Lunge an und nimmt dort mehr Sauerstoff auf. Das Herz schlägt schneller, und du atmest schneller und tiefer. So kommt genug frische Luft nach.'
+       :'Ruhe: Das ankommende Blut enthält noch etwa drei Viertel des Sauerstoffs, den es tragen kann. Dieser Rest ist eine Reserve für Belastung.')
+    :(b?'Belastung: Das Herz pumpt bis zu fünfmal so viel Blut pro Minute. Die Erythrozyten kommen sauerstoffärmer an (Sättigung bis ca. 25 %) und nehmen mehr O₂ auf. Trotz kürzerer Kontaktzeit sind sie am Ende wieder fast voll beladen. Schnelleres und tieferes Atmen hält die Luft in der Alveole frisch. Bei Ausdauersportlern kann die arterielle O₂-Sättigung unter Maximalbelastung leicht sinken, weil die Kontaktzeit dann sehr kurz wird.'
+       :'Ruhe: Das venöse Blut ist noch zu etwa drei Vierteln mit O₂ beladen. Jeder Erythrozyt nimmt deshalb nur wenig O₂ auf. Der Rest ist eine Reserve für Belastung.');
 }
+
+/* ---------- Quiz: je Niveau eigene Fragen; a[0] ist immer die richtige Antwort, gemischt wird beim Anzeigen ---------- */
+const FRAGEN={
+  basis:[
+    {q:'Welchen Weg nimmt Sauerstoff in der Lunge?',a:['Aus der Luft im Lungenbläschen ins Blut','Aus dem Blut in die Luft im Lungenbläschen','Aus dem Herzen direkt ins Lungenbläschen'],e:'Sauerstoff wandert ins Blut, Kohlenstoffdioxid in die Gegenrichtung.'},
+    {q:'Warum wandert Sauerstoff von selbst ins Blut?',a:['Im Lungenbläschen ist mehr Sauerstoff als im ankommenden Blut','Das Herz saugt den Sauerstoff an','Die Lunge presst den Sauerstoff durch die Wand'],e:'Teilchen verteilen sich dorthin, wo weniger von ihnen sind. Diese Diffusion braucht keine Pumpe.'},
+    {q:'Wie verändert sich das Blut von links nach rechts im Bild?',a:['Es wird hellrot, weil Sauerstoff an Hämoglobin bindet','Es wird dunkler, weil Kohlenstoffdioxid hineinkommt','Es bleibt gleich, nur die Luft verändert sich'],e:'Hämoglobin in den roten Blutkörperchen bindet den Sauerstoff. Mit Sauerstoff ist es heller rot.'},
+    {q:'Du läufst schnell. Wie kommt das Blut jetzt in der Lunge an?',a:['Mit weniger Sauerstoff als in Ruhe','Mit mehr Sauerstoff als in Ruhe','Ohne rote Blutkörperchen'],e:'Die arbeitenden Muskeln haben mehr Sauerstoff verbraucht. Deshalb nimmt das Blut in der Lunge mehr davon auf.'},
+    {q:'„Beim Ausatmen macht der Gasaustausch Pause.“ Stimmt das?',a:['Nein, es bleibt immer Luft im Lungenbläschen und der Austausch läuft weiter','Ja, beim Ausatmen ist das Lungenbläschen leer','Ja, das Blut steht beim Ausatmen still'],e:'Die Lunge wird nie ganz leer, und das Blut fließt immer weiter.'},
+    {q:'Bei einer schweren Lungenentzündung kann sich Flüssigkeit in den Lungenbläschen sammeln. Was ist die Folge?',a:['Der Weg für den Sauerstoff wird länger, es gelangt weniger ins Blut','Der Sauerstoff gelangt schneller ins Blut','Nur das Ausatmen verändert sich'],e:'Diffusion klappt nur über sehr kurze Wege gut. Deshalb ist die dünne Wand so wichtig.'}
+  ],
+  erweitert:[
+    {q:'Für CO₂ beträgt das Partialdruckgefälle nur etwa 6 mmHg. Warum reicht das aus?',a:['CO₂ diffundiert etwa 20-mal leichter durch Gewebe als O₂','CO₂ wird aktiv unter ATP-Verbrauch transportiert','CO₂ ist kleiner und leichter als O₂'],e:'Entscheidend ist die viel bessere Löslichkeit von CO₂ im Gewebe. Das CO₂-Molekül ist sogar schwerer als O₂.'},
+    {q:'In welcher Form erreicht der größte Teil des CO₂ die Lunge?',a:['Als Hydrogencarbonat im Blutplasma','An die Häm-Gruppe des Hämoglobins gebunden','Als Gasbläschen im Blutplasma'],e:'Rund 70 % werden als HCO₃⁻ transportiert. Carbamino-CO₂ bindet an den Proteinanteil, nicht an die Häm-Gruppe.'},
+    {q:'Welche Aufgabe hat die Carboanhydrase in der Lungenkapillare?',a:['Sie beschleunigt die Bildung von CO₂ und H₂O aus Kohlensäure','Sie bindet O₂ an Hämoglobin','Sie tauscht HCO₃⁻ gegen Cl⁻ aus'],e:'Aus HCO₃⁻ und H⁺ entsteht H₂CO₃, das in CO₂ und H₂O zerfällt. Den Ionenaustausch übernimmt ein Transportprotein der Membran.'},
+    {q:'Was beschreibt der Haldane-Effekt in der Lunge?',a:['Bindet Hämoglobin O₂, gibt es CO₂ und H⁺ leichter ab','Bindet Hämoglobin CO₂, nimmt es O₂ leichter auf','Steigt der pH-Wert, zerfällt Hämoglobin'],e:'Die O₂-Aufnahme fördert so die CO₂-Abgabe.'},
+    {q:'Unter Belastung sinkt die Kontaktzeit auf etwa 0,3 s. Warum wird das Blut trotzdem fast vollständig gesättigt?',a:['In Ruhe ist das Gleichgewicht schon nach etwa 0,25 s erreicht','Die Blut-Luft-Schranke löst sich unter Belastung auf','Hämoglobin bindet dann acht statt vier O₂'],e:'Ein Drittel von 0,75 s sind 0,25 s: In Ruhe besteht eine Zeitreserve, die unter Belastung genutzt wird.'},
+    {q:'Im Hochgebirge ist der O₂-Partialdruck der Luft geringer. Was folgt daraus für den Gasaustausch?',a:['Das Partialdruckgefälle für O₂ wird kleiner, es diffundiert langsamer','Das Partialdruckgefälle für O₂ wird größer, es diffundiert schneller','Nichts, denn der O₂-Anteil der Luft bleibt bei 21 %'],e:'Der Anteil bleibt gleich, aber der Luftdruck sinkt und mit ihm der Partialdruck.'}
+  ]
+};
+const Q={nr:0,richtig:0};
+function neuesQuiz(){Q.nr=0;Q.richtig=0;zeigeFrage(false);}
+function bau(tag,cls,text,ziel){const x=document.createElement(tag);if(cls)x.className=cls;x.textContent=text;ziel.appendChild(x);return x;}
+function zeigeFrage(fokus){
+  const liste=FRAGEN[S.mode], box=$('quizInhalt');box.textContent='';
+  if(Q.nr>=liste.length){
+    const n=liste.length,r=Q.richtig;
+    const f=bau('p','quizfrage',r+' von '+n+' richtig. '+(r===n?'Stark, alles richtig!':r>=n-2?'Gut gemacht!':'Schau dir die Animation und den Ablauf noch einmal an und versuche es dann erneut.'),box);
+    f.tabIndex=-1;if(fokus)f.focus();
+    bau('button','btn primary quizknopf','Noch einmal',box).addEventListener('click',()=>{neuesQuiz();});
+    return;
+  }
+  const fr=liste[Q.nr], kopf=bau('div','quizkopf','',box);
+  bau('span','','Frage '+(Q.nr+1)+' von '+liste.length,kopf);bau('span','',Q.richtig+' richtig',kopf);
+  const f=bau('p','quizfrage',fr.q,box);f.tabIndex=-1;if(fokus)f.focus();
+  const wahl=bau('div','antworten','',box), folge=fr.a.map((x,i)=>i);
+  for(let i=folge.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[folge[i],folge[j]]=[folge[j],folge[i]];}
+  folge.forEach(i=>{
+    const k=bau('button','',fr.a[i],wahl);k.type='button';k.dataset.i=i;
+    k.addEventListener('click',()=>{
+      const ok=i===0;if(ok)Q.richtig++;
+      wahl.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.i==='0'){x.classList.add('ok');x.textContent='✓ '+x.textContent;}});
+      if(!ok){k.classList.add('nein');k.textContent='✗ '+k.textContent;}
+      kopf.lastChild.textContent=Q.richtig+' richtig';
+      const r=bau('div','rueck','',box);bau('strong','',ok?'Richtig! ':'Noch nicht. ',r);r.append(fr.e);
+      const w=bau('button','btn primary quizknopf',Q.nr+1<liste.length?'Nächste Frage':'Ergebnis',box);w.type='button';
+      w.addEventListener('click',()=>{Q.nr++;zeigeFrage(true);});w.focus({preventScroll:true});
+    });
+  });
+}
+function zeigeNiveau(){document.querySelectorAll('[data-nur]').forEach(x=>{if(x.dataset.nur===S.mode)x.removeAttribute('hidden');else x.setAttribute('hidden','');});}
+
 document.querySelectorAll('.seg button[data-load]').forEach(b=>b.addEventListener('click',()=>{
   S.load=b.dataset.load;
   document.querySelectorAll('.seg button[data-load]').forEach(x=>x.classList.toggle('on',x===b));
@@ -598,6 +719,7 @@ document.querySelectorAll('.seg button[data-mode]').forEach(b=>b.addEventListene
   const ext=S.mode==='erweitert';
   $('stepsBasis').hidden=ext;$('stepsExt').hidden=!ext;
   document.querySelectorAll('.legend .ext').forEach(el=>el.hidden=!ext);
+  zeigeNiveau();neuesQuiz();
   reset();
 }));
 
@@ -610,6 +732,7 @@ function loop(ts){
   if(S.running&&!document.hidden){update(dt*S.speed);render();}
   requestAnimationFrame(loop);
 }
+zeigeNiveau();neuesQuiz();
 reset();
 requestAnimationFrame(loop);
 })();

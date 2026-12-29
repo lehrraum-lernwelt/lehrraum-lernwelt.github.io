@@ -79,7 +79,7 @@ svg text{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif}
 .eye{fill:var(--ink)}
 .cheek{fill:var(--berry);opacity:0}
 .happy .cheek{opacity:.55}
-.c-lab{font-size:19px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.c-lab{font-size:18px;letter-spacing:-.02em;font-weight:700;fill:var(--ink);text-anchor:middle}
 
 @keyframes pop{from{transform:scale(.15);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes draw{from{stroke-dasharray:200;stroke-dashoffset:200}to{stroke-dasharray:200;stroke-dashoffset:0}}
@@ -203,10 +203,10 @@ footer{margin-top:2rem;color:var(--muted);font-size:.95rem}
       <div class="card">
         <ul class="legend">
           <li><span class="sw" aria-hidden="true">1</span><span>Ein Kennzeichen des Lebendigen. Tippe darauf für Details. Die Zahl zeigt die Reihenfolge beim Aufbauen.</span></li>
-          <li><span class="sw sun" aria-hidden="true"></span><span>Gelb: Das hast du gerade ausgewählt.</span></li>
+          <li><span class="sw sun" aria-hidden="true"></span><span>Orange: Das hast du gerade ausgewählt.</span></li>
           <li><span class="sw seen" aria-hidden="true">✓</span><span>Grüner Haken: Das hast du dir schon angesehen.</span></li>
           <li><span class="sw ghostsw" aria-hidden="true">?</span><span>Gestrichelt: Noch verdeckt. Tippe auf „Weiter“.</span></li>
-          <li><span class="sw fall" aria-hidden="true">!</span><span>Rosa Kasten: Denkfalle, ein häufiger Irrtum.</span></li>
+          <li><span class="sw fall" aria-hidden="true">!</span><span>Heller Kasten mit !: Denkfalle, ein häufiger Irrtum.</span></li>
           <li><span class="sw vereinf" aria-hidden="true">✂️</span><span>Gestrichelter Kasten: Vereinfacht erklärt. Genaueres lernst du später.</span></li>
           <li><span class="sw ok" aria-hidden="true">✓</span><span>Im Lebendig-Check: Trifft zu.</span></li>
           <li><span class="sw teil" aria-hidden="true">~</span><span>Im Lebendig-Check: Ähnlich, ruht oder nur teilweise.</span></li>
@@ -354,7 +354,7 @@ footer{margin-top:2rem;color:var(--muted);font-size:.95rem}
   el("circle", {"class":"cheek", cx:-30, cy:-8, r:7}, faceG);
   el("circle", {"class":"cheek", cx:30, cy:-8, r:7}, faceG);
   var mouth = el("path", {"class":"face", d:"M -16 -6 Q 0 6 16 -6"}, faceG);
-  var cl = el("text", {"class":"c-lab", x:0, y:32}, centerG);
+  var cl = el("text", {"class":"c-lab", x:0, y:26}, centerG);
   cl.textContent = "Lebewesen";
 
   var nodes = K.map(function(k, i){

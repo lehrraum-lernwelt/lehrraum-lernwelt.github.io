@@ -23,7 +23,7 @@ header p{margin:0;color:var(--muted);max-width:62ch;}
 @media (min-width:600px){.controls{grid-template-columns:1fr 1fr;}}
 .ctl{display:grid;gap:4px;}
 .ctl .lbl{display:flex;justify-content:space-between;gap:8px;}
-.val{font-weight:700;font-variant-numeric:tabular-nums;}
+.val{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;}
 input[type=range]{width:100%;accent-color:var(--accent);}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;}
 .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none;}
@@ -85,6 +85,8 @@ td.hint{color:var(--warn);white-space:normal;min-width:170px;}
 .s-ruler{fill:var(--grid);stroke:var(--line);}
 .s-text{fill:var(--ink);font-family:inherit;}
 .s-small{fill:var(--muted);font-size:12px;font-family:inherit;}
+.apparatus .s-small{font-size:14px;}
+@media (max-width:620px){.apparatus .s-small{font-size:19px;}}
 .s-temp{fill:var(--temp);}
 .s-panel{fill:var(--panel);stroke:var(--glass);stroke-width:1.5;}
 .s-mean{fill:var(--accent);} .s-meanline{fill:none;stroke:var(--accent);stroke-width:2.5;}
@@ -105,7 +107,7 @@ td.hint{color:var(--warn);white-space:normal;min-width:170px;}
 
   <div class="layout">
     <section class="bench" id="aufbau" aria-label="Versuchsaufbau">
-      <svg id="app" class="apparatus" viewBox="0 0 600 300" role="img" aria-label="Versuchsaufbau: Lampe, Becherglas mit Wasserpest und Thermometer">
+      <svg id="app" class="apparatus" viewBox="14 0 640 300" role="img" aria-label="Versuchsaufbau: Lampe, Becherglas mit Wasserpest und Thermometer">
         <defs>
           <linearGradient id="beamGrad" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" style="stop-color:var(--lamp);stop-opacity:.9"/>
@@ -123,7 +125,7 @@ td.hint{color:var(--warn);white-space:normal;min-width:170px;}
         <g id="thermo"></g>
         <g id="ruler"></g>
         <g id="lampG"></g>
-        <text id="co2Text" x="500" y="270" text-anchor="middle" class="s-small"></text>
+        <text id="co2Text" x="652" y="34" text-anchor="end" class="s-small"></text>
         <text id="cnt" x="20" y="34" class="s-text" font-size="20" font-weight="700"></text>
         <rect id="timebar" x="20" y="44" height="6" rx="3" width="0" class="s-lamp"/>
       </svg>
@@ -149,7 +151,7 @@ td.hint{color:var(--warn);white-space:normal;min-width:170px;}
       </div>
 
       <div class="actions" id="measureBtns">
-        <button class="btn" id="btnAuto">Messen: 1 Minute im Zeitraffer</button>
+        <button class="btn primary" id="btnAuto">Messen: 1 Minute im Zeitraffer</button>
         <button class="btn ghost" id="btnSelf">Selbst zählen (30 Sekunden)</button>
       </div>
       <div class="actions hidden" id="tapPanel">
@@ -221,7 +223,7 @@ td.hint{color:var(--warn);white-space:normal;min-width:170px;}
         <h3>Mögliche Fehlerquellen</h3>
         <p class="small">Kreuze an, was bei deinem Versuch eine Rolle spielen könnte. Öffne die Erklärungen.</p>
         <div class="options" id="fehlerOptions"></div>
-        <div class="actions"><button class="btn" id="btnProt">Protokoll als Text kopieren</button></div>
+        <div class="actions"><button class="btn primary" id="btnProt">Protokoll als Text kopieren</button></div>
         <div class="status" id="protStatus" aria-live="polite"></div>
         <textarea id="protBox" class="copybox hidden" readonly aria-label="Protokoll als Text"></textarea>
       </div>
@@ -317,7 +319,7 @@ function drawApparatus(){
   if(s.filter){const cx=(xf+455)/2;$('filterG').innerHTML=`<rect x="${cx-8}" y="92" width="16" height="76" rx="3" class="s-water" style="stroke:var(--glass);stroke-width:1.5"/>`+(s.d>=20?`<text x="${cx}" y="84" text-anchor="middle" class="s-small">Wärmeschutz</text>`:'');}else $('filterG').innerHTML='';
   $('lampG').innerHTML=`<g transform="translate(${xf},0)"><rect x="-40" y="150" width="7" height="96" class="s-ink"/><rect x="-62" y="244" width="52" height="8" rx="3" class="s-ink"/><polygon points="-72,112 -6,94 -6,166 -72,148" class="s-ink"/><ellipse cx="-6" cy="130" rx="7" ry="31" class="${s.light?'s-lamp':'s-off'}"/><polygon points="0,262 -7,252 7,252" class="s-lamp" transform="translate(0,-4)"/></g>`;
   const Ta=tempActual(s),h=Math.min(170,Math.max(4,Ta/50*170));
-  $('thermo').innerHTML=`<rect x="526" y="50" width="8" height="178" rx="4" class="s-panel"/><rect x="528" y="${224-h}" width="4" height="${h}" class="s-temp"/><circle cx="530" cy="230" r="7" class="s-temp"/><text x="574" y="118" text-anchor="middle" class="s-small">gemessen</text><text x="574" y="140" text-anchor="middle" class="s-text" font-size="17" font-weight="700">${fmt(Ta)} °C</text>`;
+  $('thermo').innerHTML=`<rect x="526" y="50" width="8" height="178" rx="4" class="s-panel"/><rect x="528" y="${224-h}" width="4" height="${h}" class="s-temp"/><circle cx="530" cy="230" r="7" class="s-temp"/><text x="554" y="118" class="s-small">gemessen</text><text x="554" y="144" class="s-text" font-size="22" font-weight="700">${fmt(Ta)} °C</text>`;
   $('co2Text').textContent=CO2[s.co2].short;
   drawPlant();
 }

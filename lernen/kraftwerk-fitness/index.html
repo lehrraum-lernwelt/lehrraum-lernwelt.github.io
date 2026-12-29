@@ -9,12 +9,12 @@
 /* VOICE: knapper Trainer-Ton, deutsch, aufmunternd, nie marktschreierisch
    IDEA: Trainingskarte an der Studiowand – jede Übung wird von einer Linienfigur vorgeturnt
    PICTURE: animierte Linien-Athleten mit Kurzhantel, Kettlebell und Boxsack
-   COLOUR+TYPE: Kobaltblau als Feld, Weiß, Signalorange; Barlow Condensed + Barlow
+   COLOUR+TYPE: Dunkelgrün als Feld, Weiß, Signalorange; Barlow Condensed + Barlow
    LAYOUT: App-Hülle mit Tabs unten, Vollbild-Player fürs Training */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1013);--sf:light-dark(#f3f3f0,#1a1c21);--sf2:light-dark(#e8e8e3,#24272e);
 --ink:light-dark(#15171b,#f1f1ee);--mut:light-dark(#5c616b,#a4a9b3);--line:light-dark(#d9d9d3,#30333b);
---band:light-dark(#1f3fd1,#1a2f9e);--bandink:#fff;--acc:#ff5a2e;--acc2:light-dark(#d9420f,#ff7a52);
+--band:light-dark(#0f5c47,#0d4a39);--bandink:#fff;--acc:#ff5a2e;--acc2:light-dark(#d9420f,#ff7a52);
 --fig:light-dark(#15171b,#f1f1ee);--figfar:light-dark(#9aa0aa,#5d626c);--ok:light-dark(#11804f,#39c785)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +32,7 @@ button{cursor:pointer}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:end}
 .hero p{margin:10px 0 22px;max-width:44ch;opacity:.92;font-size:17px}
 .herofig{display:flex;justify-content:flex-end;gap:0}
-.herofig svg{width:min(48%,240px);height:auto;--fig:#fff;--figfar:rgba(255,255,255,.45);--line:rgba(255,255,255,.35)}
+.herofig svg{width:min(48%,240px);height:auto;--band:rgba(255,255,255,.8);--fig:#fff;--figfar:rgba(255,255,255,.45);--line:rgba(255,255,255,.35)}
 .sync{font-size:13px;opacity:.85}
 @media(max-width:640px){.band{padding-top:14px}.hero{grid-template-columns:1fr;gap:0}.hero p{font-size:15px;margin:6px 0 4px}.hero h1{font-size:40px}.herofig{justify-content:center}.herofig svg{width:36%}}
 main{padding:22px 0 30px}

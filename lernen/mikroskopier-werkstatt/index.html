@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
 .chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
 .kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.4rem 0 .45rem .25rem}
-.seg{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);width:max-content;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:1.625rem;background:var(--flaeche-2);width:max-content;max-width:100%}
 .seg button{min-height:2.75rem;padding:.35rem 1.1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer;color:var(--text)}
 .seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
 .zwei{display:grid;gap:1.25rem;align-items:start}
@@ -75,7 +75,7 @@ button{font:inherit;color:inherit}
 @media (max-width:480px){.nav-titel{display:none}}
 .nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-titel.sichtbar{opacity:1}
-.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)}
+.rundknopf{grid-column:3;justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)}
 .rundknopf:hover{background:var(--schwebe)}
 .kopf{padding:1.25rem 0 .5rem}
 .pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
